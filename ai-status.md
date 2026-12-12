@@ -73,7 +73,7 @@ modules) — but only **Module 0** is written.
 
 ## 5. Loose ends
 
-- `~/soper/plan10` is **not under git** yet (the p9p hi-DPI tree is).
+- The tree is under git (`saxeum/plan10`); the p9p hi-DPI tree is separate.
 - No *standing* agent watcher exists: the `log`-blocking primitive is documented
   but the loop that watches and acts is not built.
 - Phase 1 course modules 1..21 are unwritten.
