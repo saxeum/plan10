@@ -17,7 +17,7 @@ acme is **not** kernel-mounted here — `ls /mnt/acme` finds nothing. It is a 9P
 service reached through a Unix socket:
 
     $ 9pserve -u unix!$NAMESPACE/acme        # the server end
-    $ NAMESPACE=/tmp/ns.george
+    $ NAMESPACE=/tmp/ns.$USER
     $ 9p -a "unix!$NAMESPACE/acme" read index
 
 ## 2. What the agent can do (all verified 2026-12-12)

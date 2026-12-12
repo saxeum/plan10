@@ -102,7 +102,7 @@ whole course keeps returning to.
 **Break it (negative test).** Unset the name space and watch the coupling:
 
 ```sh
-unset NAMESPACE; namespace       # → /tmp/ns.george.:0   (defaults to $DISPLAY!)
+unset NAMESPACE; namespace       # → /tmp/ns.$USER.:0   (defaults to $DISPLAY!)
 9p ls font                       # → connection refused / not found
 ```
 

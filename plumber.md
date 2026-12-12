@@ -198,7 +198,7 @@ seemail sendmail …` — one file per `plumb to` destination[1].
 **2. Send a message by hand.**
 
 ```sh
-plumb /home/george/The-PDF-Skill.pdf           # writes to plumb/send
+plumb $HOME/The-PDF-Skill.pdf           # writes to plumb/send
 pgrep -a evince | tail -1                      # a new evince appeared
 ```
 

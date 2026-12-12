@@ -53,7 +53,7 @@ for free.**
 `9pserve addr` performs four jobs:
 
 1. **Announce.** Claim the address `addr` and listen there. The address is a
-   dial string, e.g. `unix!/tmp/ns.george/acme` (a Unix-domain socket) or
+   dial string, e.g. `unix!/tmp/ns.$USER/acme` (a Unix-domain socket) or
    `tcp!host!port`.
 2. **Accept many, serialise to one.** Each client that connects gets its own
    9P stream, but all of them are folded into a **single conversation** with the
@@ -107,16 +107,16 @@ box:
 ```
 $ ps -o pid,args -C 9pserve
   PID COMMAND
-1838533 9pserve -u unix!/tmp/ns.george/acme
+1838533 9pserve -u unix!/tmp/ns.$USER/acme
 ```
 
 And `lsof` shows both halves of its job — the **listening** socket and the
 connected client stream:
 
 ```
-$ lsof -U | grep ns.george/acme
-9pserve  1838533  george  3u  unix ... /tmp/ns.george/acme  (LISTEN)
-9pserve  1838533  george  7u  unix ... /tmp/ns.george/acme  (CONNECTED)
+$ lsof -U | grep ns.$USER/acme
+9pserve  1838533  $USER  3u  unix ... /tmp/ns.$USER/acme  (LISTEN)
+9pserve  1838533  $USER  7u  unix ... /tmp/ns.$USER/acme  (CONNECTED)
 ```
 
 `fd 0` and `fd 1` of that process are the pipe back to acme; `fd 3` is the

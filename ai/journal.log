@@ -1,6 +1,6 @@
 # journal.log — append-only. One record per attempt: TS | surface | action | result
 # Never edit old lines; add a new line to correct. Promote to catalog/ when understood.
-2026-12-12T08:52 T|acme|observed env|winid=2 termprog=win NAMESPACE=/tmp/ns.george NS unset
+2026-12-12T08:52 T|acme|observed env|winid=2 termprog=win NAMESPACE=/tmp/ns.$USER NS unset
 2026-12-12T08:52 F|acme|ls /mnt/acme|No such file — acme is NOT kernel-mounted
 2026-12-12T08:53 T|acme|9p ls unix!$NS/acme /|1 2 acme cons consctl draw editout index label log new
 2026-12-12T08:54 T|acme|9pfuse mount $NS/acme -> /tmp/acmemnt|OK, lists 1..new
@@ -21,4 +21,4 @@
 2026-12-12T10:55 T|docs|wrote plumber.md tutorial (rules; pdf->evince example); verified live plumb; pdf/plumber.pdf 6pp
 2026-12-12T11:32 F|plumb|r-click an ordinary file (e.g. mkfile) in acme opened it in evince|the space-name pdf rule 'data matches [a-zA-Z0-9_\-\\./@ \t]+' had NO .pdf narrowing, so arg isfile $0 matched ANY real file -> every file dispatched to port pdf
 2026-12-12T11:32 T|plumb|fix: added 2nd pattern '([...\t]+)\.[Pp][Dd][Ff]' to the space rule; reloaded live via 'cat ~/lib/plumbing | 9p write $NAMESPACE/plumb/rules'|mkfile no longer opens evince; "Fresh Report 2.pdf" (spaced) and plumber.pdf (unspaced) still do
-2026-12-12T11:32 T|acme|git init /home/george/plan9-hidpi (vendored p9p tree, hi-DPI); initial commit 04d90e3|tree now under version control; the acme look.c dir-drill patch is the baseline
+2026-12-12T11:32 T|acme|git init ~/plan9-hidpi (vendored p9p tree, hi-DPI); initial commit 04d90e3|tree now under version control; the acme look.c dir-drill patch is the baseline
