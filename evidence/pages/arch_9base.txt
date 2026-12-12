@@ -1,0 +1,44 @@
+URL: https://archlinux.org/packages/extra/x86_64/9base/
+TITLE: 🐴 Arch Linux - 9base 6-9 (x86_64)
+
+Arch Linux
+Home Packages Forums Wiki GitLab Security AUR Download
+9base 6-9
+Package Actions
+Source Files / View Changes
+Bug Reports / Add New Bug
+Search Wiki / Manual Pages
+Security Issues
+Download From Mirror
+Architecture:	x86_64
+Repository:	Extra
+Description:	Port of various original Plan9 tools to unix
+Upstream URL:	https://tools.suckless.org/9base
+License(s):	custom
+Provides:	plan9
+Conflicts:	9rc-devel, plan9port
+Maintainers:	Lukas Fleischer
+
+Package Size:	729.2 KB
+Installed Size:	4.2 MB
+Last Packager:	Antonio Rojas
+Build Date:	2024-09-06 18:42 UTC
+Signed By:	Antonio Rojas
+Signature Date:	2024-09-06 18:43 UTC
+Last Updated:	2024-09-06 18:45 UTC
+Dependencies (1)
+sh (bash)
+Required By (0)
+Package Contents
+
+View the file list for 9base
+
+Links to so-names
+
+View the soname list for 9base
+
+Copyright © 2002-2026 Judd Vinet, Aaron Griffin and Levente Polyák.
+
+The Arch Linux name and logo are recognized trademarks. Some rights reserved.
+
+The registered trademark Linux® is used pursuant to a sublicense from LMI, the exclusive licensee of Linus Torvalds, owner of the mark on a world-wide basis.

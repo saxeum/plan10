@@ -1,0 +1,6 @@
+SLUG                           SURFACE    VERIFIED     INTENT
+acme-connect                   acme       2026-12-12   Locate and talk to the acme file server (it is a 9P 
+acme-layout-not-scriptable     acme       2026-12-12   do NOT try to script window LAYOUT (close col right 
+acme-new-window-write          acme       2026-12-12   Create a NEW acme window and put text in its body
+acme-read-index                acme       2026-12-12   Enumerate open windows and their ids/sizes
+acme-watch-log                 acme       2026-12-12   React to window create/zerox/delete events (an event

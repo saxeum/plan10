@@ -1,0 +1,99 @@
+URL: https://packages.debian.org/trixie/diod
+TITLE: 🐴 Debian -- Details of package diod in trixie
+
+PACKAGES
+
+About Debian
+Getting Debian
+Support
+Developers' Corner
+ / packages / trixie (stable) / admin / diod
+ 
+package names
+descriptions
+source package names
+package contents
+  all options
+[  bullseye  ] [  bookworm  ] [  trixie  ] [  sid  ]
+[ Source: diod  ]
+Package: diod (1.0.24-5.1 and others)
+Links for diod
+Debian Resources:
+Bug Reports
+Developer Information
+Debian Changelog
+Copyright File
+Debian Patch Tracker
+Download Source Package diod:
+[diod_1.0.24-5.1.dsc]
+[diod_1.0.24.orig.tar.gz]
+[diod_1.0.24-5.1.debian.tar.xz]
+Maintainer:
+Євгеній Мещеряков (QA Page)
+External Resources:
+Homepage [github.com]
+Similar packages:
+libio-aio-perl
+nfs-ganesha-mount-9p
+unburden-home-dir
+davfs2
+desproxy
+9mount
+tiger-otheros
+cvs
+liblinux-inotify2-perl
+syncache
+I/O forwarding server for 9P
+
+diod is an I/O forwarding server that implements a variant of the 9P protocol from (9P2000.L) the Plan 9 operating system. When paired with a modern version of the v9fs Linux 9P client, diod allows a file system to be exported over a TCP/IP network in a manner similar to NFS.
+
+The file system that is exported can itself be NFS or a parallel file system like Lustre or GPFS. This can be done with minimal loss of distributed semantics because the v9fs client (when used with appropriate mount options) has no page or directory cache - all I/O operations trigger a network request. The page cache effectively moves to the server system, with diod appearing as a multi-threaded user application accessing the file system in the usual way through the VFS.
+
+Tags: Implemented in: C, Networking: Server, Role: Program, Interface Toolkit: Ncurses TUI
+
+Other Packages Related to diod
+depends
+	
+recommends
+	
+suggests
+	
+enhances
+dep: libc6 (>= 2.34) [not arm64]
+GNU C Library: Shared libraries
+also a virtual package provided by libc6-udeb
+dep: libc6 (>= 2.38) [arm64]
+dep: libcap2 (>= 1:2.10)
+POSIX 1003.1e capabilities (library)
+dep: liblua5.1-0
+Shared library for the Lua interpreter version 5.1
+dep: libmunge2 (>= 0.5.8)
+authentication service for credential -- library package
+dep: libncurses6 (>= 6)
+shared libraries for terminal handling
+dep: libtinfo6 (>= 6)
+shared low-level terminfo library for terminal handling
+dep: libwrap0 (>= 7.6-4~)
+Wietse Venema's TCP wrappers library
+dep: lsb-base
+transitional package for Linux Standard Base init script functionality
+Download diod
+Architecture	Version	Package Size	Installed Size	Files
+amd64	1.0.24-5.1	209.0 kB	1,521.0 kB	[list of files]
+arm64	1.0.24-5.1+b1	195.1 kB	1,754.0 kB	[list of files]
+armel	1.0.24-5.1	168.4 kB	1,384.0 kB	[list of files]
+armhf	1.0.24-5.1	173.0 kB	976.0 kB	[list of files]
+i386	1.0.24-5.1	223.6 kB	1,692.0 kB	[list of files]
+ppc64el	1.0.24-5.1	214.1 kB	2,073.0 kB	[list of files]
+riscv64	1.0.24-5.1	218.8 kB	1,317.0 kB	[list of files]
+s390x	1.0.24-5.1	191.1 kB	1,544.0 kB	[list of files]
+
+This page is also available in the following languages (How to set the default document language):
+
+Български (Bəlgarski) dansk Deutsch suomi français 한국어 (Hangul) magyar Italiano 日本語 (Nihongo) Nederlands polski Português (br) Русский (Russkij) slovensky svenska Türkçe українська (ukrajins'ka) 中文 (Zhongwen,简) 中文 (Zhongwen,繁)
+
+See our contact page to get in touch.
+
+Content Copyright © 1997 - 2026 SPI Inc.; See license terms. Debian is a trademark of SPI Inc. Learn more about this site.
+
+This service is sponsored by MIT Computer Science & Artificial Intelligence Lab.

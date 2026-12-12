@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 620" width="940" height="620" font-family="JetBrains Mono, ui-monospace, 'Nimbus Mono PS', 'Courier New', monospace">
+<rect width="940" height="620" fill="#020617"/>
+<rect width="940" height="620" fill="url(#grid)"/>
+
+<defs>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+  </pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<text x="40" y="52" fill="#e2e8f0" font-size="22" font-weight="700">plan10 — the per-process name space, and where it breaks</text>
+<text x="40" y="76" fill="#94a3b8" font-size="12">nsrun composes namespaces; 9P-over-FUSE is the unprivileged path</text>
+<circle cx="900" cy="46" r="6" fill="#34d399"/>
+<circle cx="900" cy="46" r="6" fill="#34d399" opacity="0.4"><animate attributeName="r" values="6;12;6" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.4;0;0.4" dur="2.4s" repeatCount="indefinite"/></circle>
+<rect x="50" y="120" width="250" height="430" rx="8" fill="#0f172a"/><rect x="50" y="120" width="250" height="430" rx="8" fill="rgba(30,41,59,0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="70" y="148" fill="#94a3b8" font-size="12.5" font-weight="700" text-anchor="start">session name space</text>
+<rect x="66" y="164" width="218" height="44" rx="8" fill="#0f172a"/><rect x="66" y="164" width="218" height="44" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+<text x="80" y="191" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">/  (root bind)</text>
+<rect x="66" y="222" width="218" height="44" rx="8" fill="#0f172a"/><rect x="66" y="222" width="218" height="44" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+<text x="80" y="249" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">/tmp</text>
+<rect x="66" y="280" width="218" height="44" rx="8" fill="#0f172a"/><rect x="66" y="280" width="218" height="44" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+<text x="80" y="307" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">/net   (netsrv)</text>
+<rect x="66" y="338" width="218" height="44" rx="8" fill="#0f172a"/><rect x="66" y="338" width="218" height="44" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+<text x="80" y="365" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">/srv   (srvfs)</text>
+<rect x="66" y="396" width="218" height="44" rx="8" fill="#0f172a"/><rect x="66" y="396" width="218" height="44" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+<text x="80" y="423" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">/dev, /proc</text>
+<rect x="66" y="454" width="218" height="44" rx="8" fill="#0f172a"/><rect x="66" y="454" width="218" height="44" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+<text x="80" y="481" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">/n/&lt;remote&gt; (9P)</text>
+<rect x="345" y="240" width="170" height="150" rx="8" fill="#0f172a"/><rect x="345" y="240" width="170" height="150" rx="8" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="430" y="276" fill="#34d399" font-size="16" font-weight="700" text-anchor="middle">nsrun</text>
+<text x="430" y="300" fill="#e2e8f0" font-size="11" font-weight="400" text-anchor="middle">unshare(1)</text>
+<text x="430" y="320" fill="#e2e8f0" font-size="11" font-weight="400" text-anchor="middle">mount ns</text>
+<text x="430" y="340" fill="#e2e8f0" font-size="11" font-weight="400" text-anchor="middle">user ns</text>
+<text x="430" y="360" fill="#e2e8f0" font-size="11" font-weight="400" text-anchor="middle">overlayfs</text>
+<line x1="300" y1="315" x2="345" y2="315" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="560" y="120" width="330" height="300" rx="8" fill="#0f172a"/><rect x="560" y="120" width="330" height="300" rx="8" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="580" y="148" fill="#22d3ee" font-size="12.5" font-weight="700" text-anchor="start">child process name space (private)</text>
+<rect x="576" y="166" width="298" height="34" rx="8" fill="#0f172a"/><rect x="576" y="166" width="298" height="34" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+<text x="590" y="188" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">· private / view (bind + union)</text>
+<rect x="576" y="210" width="298" height="34" rx="8" fill="#0f172a"/><rect x="576" y="210" width="298" height="34" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+<text x="590" y="232" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">· writable scratch layer</text>
+<rect x="576" y="254" width="298" height="34" rx="8" fill="#0f172a"/><rect x="576" y="254" width="298" height="34" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+<text x="590" y="276" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">· inherited or fresh /net</text>
+<rect x="576" y="298" width="298" height="34" rx="8" fill="#0f172a"/><rect x="576" y="298" width="298" height="34" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+<text x="590" y="320" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">· own /dev, own mounts</text>
+<line x1="515" y1="290" x2="560" y2="290" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="560" y="440" width="330" height="110" rx="8" fill="#0f172a"/><rect x="560" y="440" width="330" height="110" rx="8" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.5"/>
+<text x="578" y="468" fill="#fb7185" font-size="12.5" font-weight="700" text-anchor="start">⚠ the crack</text>
+<text x="578" y="492" fill="#e2e8f0" font-size="11" font-weight="400" text-anchor="start">v9fs kernel client lacks</text>
+<text x="578" y="510" fill="#e2e8f0" font-size="11" font-weight="400" text-anchor="start">FS_USERNS_MOUNT → a 9P mount</text>
+<text x="578" y="528" fill="#e2e8f0" font-size="11" font-weight="400" text-anchor="start">cannot be done unprivileged.</text>
+<text x="578" y="546" fill="#fbbf24" font-size="11" font-weight="400" text-anchor="start">→ use FUSE (9pfuse) instead.</text>
+<text x="50" y="586" fill="#94a3b8" font-size="10.5">SHIPPED / works today · PARTIAL / caveat · BUILD / new work · BLOCKED / needs kernel</text>
+</svg>

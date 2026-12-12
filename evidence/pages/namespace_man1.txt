@@ -1,0 +1,32 @@
+URL: https://9fans.github.io/plan9port/man/man1/namespace.html
+TITLE: 🐴 namespace(1) - Plan 9 from User Space
+
+
+	
+	NAMESPACE(1)	NAMESPACE(1)
+	
+
+NAME
+
+	namespace – print name space directory
+
+SYNOPSIS
+
+	namespace
+
+DESCRIPTION
+
+	Namespace prints the directory representing the current name space. See intro(4).
+
+SOURCE
+
+	/usr/local/plan9/src/cmd/namespace.c
+
+SEE ALSO
+
+	getns(3), intro(4)
+
+	
+
+		
+	

@@ -1,0 +1,63 @@
+URL: https://en.wikipedia.org/wiki/Plan_9_from_User_Space
+TITLE: 🐴 Plan 9 from User Space - Wikipedia
+
+Jump to content
+Main menu
+Search
+Donate
+Create account
+Log in
+Contents hide
+(Top)
+External links
+Plan 9 from User Space
+2 languages
+Article
+Talk
+Read
+Edit
+View history
+Save
+Tools
+Appearance hide
+From Wikipedia, the free encyclopedia
+	
+This article includes a list of references, related reading, or external links, but its sources remain unclear because it lacks inline citations. Please help improve this article by introducing more precise citations. (October 2013) (Learn how and when to remove this message)
+Plan 9 from User Space
+Written in	ANSI C
+Operating system	Unix-like
+Website	9fans.github.io/plan9port/
+Repository	
+github.com/9fans/plan9port 
+
+Plan 9 from User Space (also plan9port or p9p) is a port of many Plan 9 from Bell Labs libraries and applications to Unix-like operating systems. Currently it has been tested on a variety of operating systems, including Linux, macOS, FreeBSD, NetBSD, OpenBSD, Solaris and SunOS. The project's name is a reference to the 1950s Ed Wood film Plan 9 from Outer Space.
+
+A number of key applications have been ported, as have programs used by the system itself, along with the requisite libraries from Plan 9. All of these have been made to work on top of a Unix-like environment instead of their native Plan 9. Some of the most significant ported components are:
+
+rc – The Plan 9 shell
+sam – A text editor
+acme – A combination of text editor and graphical shell especially useful to programmers
+mk – A tool for building software, analogous to the traditional Unix make utility
+plumber – An interprocess messaging facility
+Venti – A network storage system that permanently stores data blocks
+External linksedit
+	Free and open-source software portal
+Official website
+
+	
+
+This Unix-related article is a stub. You can help Wikipedia by adding missing information.
+
+Categories: Free system softwarePlan 9 from Bell LabsUnix softwareUnix stubs
+This page was last edited on 28 November 2026, at 18:02 (UTC). Page was rendered with Parsoid.
+Text is available under the Creative Commons Attribution-ShareAlike 4.0 License; additional terms may apply. By using this site, you agree to the Terms of Use and Privacy Policy. Wikipedia® is a registered trademark of the Wikimedia Foundation, Inc., a non-profit organization.
+Privacy policy
+About Wikipedia
+Disclaimers
+Contact Wikipedia
+Legal & safety contacts
+Code of Conduct
+Developers
+Statistics
+Cookie statement
+Mobile view

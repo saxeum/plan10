@@ -1,0 +1,14 @@
+URL: https://aur.archlinux.org/packages?O=0&K=9p
+TITLE: 🐴 Oh noes!
+
+Oh noes!
+
+Access Denied: error code 4d1dbaddfcc0f385.
+
+Go home
+
+Protected by Anubis From Techaro. Made with ❤️ in 🇨🇦.
+
+Mascot design by CELPHASE.
+
+This website is running Anubis version v1.28.2.

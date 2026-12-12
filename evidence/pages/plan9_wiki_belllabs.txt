@@ -1,0 +1,622 @@
+URL: https://en.wikipedia.org/wiki/Plan_9_from_Bell_Labs
+TITLE: 🐴 Plan 9 from Bell Labs - Wikipedia
+
+Jump to content
+Main menu
+Search
+Donate
+Create account
+Log in
+Contents hide
+(Top)
+History
+Toggle History subsection
+Design concepts
+Toggle Design concepts subsection
+Software for Plan 9
+Toggle Software for Plan 9 subsection
+Reception
+Toggle Reception subsection
+Descendants of Plan 9 from Bell Labs
+Toggle Descendants of Plan 9 from Bell Labs subsection
+Plan 9 Foundation
+Toggle Plan 9 Foundation subsection
+License
+See also
+References
+External links
+Plan 9 from Bell Labs
+29 languages
+Article
+Talk
+Read
+Edit
+View history
+Save
+Tools
+Appearance hide
+From Wikipedia, the free encyclopedia
+Plan 9 from Bell Labs
+
+Glenda, the Plan 9 mascot in a space suit, drawn by Renée French[1][2]
+
+rio, default user interface of Plan 9 from Bell Labs
+
+Developer	Plan 9 Foundation, succeeding Bell Labs
+Written in	Dialect of ANSI C
+Working state	Current[3][4]
+Source model	Open source
+Initial release	1992; 34 years ago (universities) / 1995; 31 years ago (general public)
+Latest release	Fourth Edition / March 23, 2021; 5 years ago[5]
+Latest preview	9Legacy / November 29, 2026; 12 days ago[6]
+Repository	9p.io/sources/plan9/sys[7]
+Marketing target	Operating systems research, networked environments, general-purpose use
+Available in	English
+Supported platforms	x86 / Vx32, x86-64, ARM, RISC-V, MIPS
+Historical: AT&T Hobbit[8], DEC Alpha, Motorola 68020[9], SPARC, PowerPC
+Kernel type	Monolithic[10]
+Influenced	Inferno
+Influenced by	Research Unix, Cambridge Distributed Computing System[11]
+Default
+user interface	rio / rc
+License	2021: MIT[12][13]
+2014: GPL-2.0-only[14]
+2002: LPL-1.02[15]
+2000: Plan 9 OSL[16][17][18][19]
+Succeeded by	9Legacy (Official)
+Derivatives and forks (Unofficial)
+Official website	p9f.org
+
+Plan 9 from Bell Labs is an operating system designed by the Computing Science Research Center (CSRC) at Bell Labs in the mid-1980s, built on the UNIX concepts first developed there in the late 1960s. Since 2000, Plan 9 has been free and open-source. The final official release was in early 2021 as the Plan 9 Foundation now recommends the use of 9legacy.
+
+Under Plan 9, UNIX's everything is a file metaphor is extended via a pervasive network-centric (distributed) filesystem, and the cursor-addressed, terminal-based I/O at the heart of UNIX is replaced by a windowing system and graphical user interface without cursor addressing (although rc, the Plan 9 shell, is text-based). Plan 9 also introduced capability-based security and a log-structured file system called Fossil that provides snapshotting and versioned file histories.
+
+The name Plan 9 from Bell Labs is a reference to the Ed Wood 1957 cult science fiction Z-movie Plan 9 from Outer Space.[20] The system continues to be used and developed by operating system researchers and hobbyists.[21]
+
+Historyedit
+Screenshot of Plan 9 installation
+AT&T research originsedit
+
+Plan 9 from Bell Labs was originally developed, starting in the late 1980s,[9] by members of the Computing Science Research Center at Bell Labs, the same group that originally developed Unix and the C programming language.[22] The Plan 9 team was initially led by Rob Pike, Ken Thompson, Dave Presotto, and Tom Duff with support from Dennis Ritchie as head of the Computing Techniques Research Department.[23] Phil Winterbottom would join the team in 1990, after completing the Topsy operating system and its Meshix kernel while a fellow at City University, London.[24][25] The 1990s would see many notable researchers also contribute to the project, including Lorinda Cherry, Brian Kernighan, Doug McIlroy, and Bjarne Stroustrup.[26]
+
+Plan 9 replaced Unix as Bell Labs's primary platform for next generation operating systems research,[27] of which was first made public in 1990 at the Summer conference of the UK Unix Users Group.[28] It explored several changes to the original Unix model that facilitated the use and programming of the system, notably in distributed multi-user environments. After several years of development and internal use, Bell Labs shipped the operating system to universities in 1992. Three years later, Plan 9 was made available for commercial parties by AT&T via the book publisher Harcourt Brace. With source licenses costing $350, AT&T targeted the embedded systems market rather than the computer market at large. Ritchie commented that the developers did not expect to do "much displacement" given how established other operating systems had become.[29]
+
+Lucent—Nokia era of uncertaintyedit
+
+In the late 1990s, Bell Labs' new owner Lucent Technologies dropped commercial support for the project, as by early 1996, Plan 9 had been placed "on the back burner" by AT&T in favor of Inferno, intended to be a rival to Sun Microsystems' Java platform.[30] Inferno had been started in 1995, following an abortive attempt by AT&T in 1994 to port Plan 9 to its then up-and-coming flagship cable box.[31]
+
+In 2000, a third release was distributed under an open-source license,[22] of which details were first revealed by Rob Pike at the University of Arizona in January 1995,[32] that was followed by a fourth release, under a new free software license in 2002.[33] The details of this release were first revealed by Rob Pike, this time on the 9fans mailing list in March 2001, and this release would serve as the base of the final Bell Labs installation image in 2015.[34][35]
+
+A user and development community, including current and former Bell Labs personnel, had worked to produce minor daily issues of Plan 9 in the form of ISO images from 2005 until early 2015, of which were formerly hosted by Bell Labs, alongside a repository of externally developed applications and tools for Plan 9.[36][35][37] This decade of uncertainty, following the closure of the Computing Science Research Center in 2005[38] and the Alcatel and Lucent merger in 2006,[39] would see Plan 9 ported to x86-64 hardware through the work of then-present and former Bell Labs researchers Russ Cox, Ron Minnich, Jim Mckie, and Dave Presotto who were assisted by Charles Forsyth of Vita Nuova as he would develop the Plan 9 compiler suite targeting compatible x86-64 hardware.[31][40][41] Research work relating to the further development of Plan 9 would feature at various editions of the International Workshop on Plan 9[42][43] and by 2011, the two most widely used variants of Plan 9 outside of the official edition would appear; these were 9front and 9legacy.[44][45] Minnich and Forsyth would also complete a port of Plan 9hpc to Power64 in 2012, with the work showcased as NIX in the Bell Labs Technical Journal.[46] The decade of 2005–2015 would end with Nokia working to acquire Alcatel-Lucent in 2015, leading to Nokia obtaining Bell Labs in 2016.[47][48]
+
+In 2018, Nokia Bell Labs moved on to later projects and official development of Plan 9 stopped,[49] leaving behind an archived development source tree that remains accessible over the 9P and HTTP protocols and was used to update existing 4th edition installations of Plan 9 from Bell Labs.[50] The OS research from these later projects, related to congestion management, would be featured in the penultimate volume of the Bell Labs Technical Journal in 2019, before publication of the journal ceased in 2020.[51]
+
+Plan 9 Foundation, renewed developmentedit
+
+Official development of Plan 9 would resume in the 2020s through the Plan 9 Foundation's support of the 9legacy project, when copyright of Plan 9 transferred from Bell Labs to the Plan 9 Foundation on March 23, 2021.[13][52][53]
+
+Semi-official development of Plan 9 also continues on the 9front fork that has provided the system with Wi-Fi drivers, audio drivers, USB support and built-in game emulator, along with other features that are demonstrated at the annual International Workshop on Plan 9.[54][45][55] Geoff Collyer, a Plan 9 maintainer and former Bell Labs researcher, would later publish his Plan 9 work on his personal homepage, which includes the 64-bit 9k kernel and a RISC-V port; this work would be featured at the 11th International Workshop on Plan 9, held in 2025 at the National Conservatory of Arts and Crafts, Paris, France.[31]
+
+Date	Release	Comment
+1992	Plan 9 1st edition	Released by Bell Labs to universities
+1995	Plan 9 2nd edition	Released by Bell Labs for non-commercial purposes[56]
+2000	Plan 9 3rd ed. (Brazil)	Released by Lucent Technologies under an open source license
+2002	Plan 9 4th edition	Released by Lucent Technologies under a new free software license
+2012	Plan 9 9Legacy	Released by the Plan 9 community and used by the Plan 9 Foundation
+Design conceptsedit
+
+Plan 9 from Bell Labs is like the Quakers: distinguished by its stress on the 'Inner Light,' noted for simplicity of life, in particular for plainness of speech. Like the Quakers, Plan 9 does not proselytize.
+
+— Sape J. Mullender, Pierre G. Jansen.
+Real Time in a Real Operating System[57]
+
+Plan 9 is a distributed operating system, designed to make a network of heterogeneous and geographically separated computers function as a single system.[58] In a typical Plan 9 installation, users work at terminals running the window system rio, and they access CPU servers which handle computation-intensive processes. Permanent data storage is provided by additional network hosts acting as file servers and archival storage.[59]
+
+Its designers state that,
+
+[t]he foundations of the system are built on two ideas: a per-process name space and a simple message-oriented file system protocol.
+
+— Pike et al.[60]
+
+The first idea (a per-process name space) means that, unlike on most operating systems, processes (running programs) each have their own view of the namespace, corresponding to what other operating systems call the file system; a single path name may refer to different resources for different processes. The potential complexity of this setup is controlled by a set of conventional locations for common resources.[61][62]
+
+This first idea would be further extended on at the kernel level through the multi-core NIX variant of Plan 9 to isolate the kernel and applications across multiple processor cores, ensuring that time-sharing no longer occurs between the operating system and its applications, instead, the kernel and applications run in parallel on separate cores.[46]
+
+The second idea (a message-oriented filesystem) means that processes can offer their services to other processes by providing virtual files that appear in the other processes' namespace. The client process's input/output on such a file becomes inter-process communication between the two processes. This way, Plan 9 generalizes the Unix notion of the filesystem as the central point of access to computing resources. It carries over Unix's idea of device files to provide access to peripheral devices (mice, removable media, etc.) and the possibility to mount filesystems residing on physically distinct filesystems into a hierarchical namespace, but adds the possibility to mount a connection to a server program that speaks a standardized protocol and treat its services as part of the namespace.
+
+For example, the original window system, called 8½, exploited these possibilities as follows. Plan 9 represents the user interface on a terminal by means of three pseudo-files: mouse, which can be read by a program to get notification of mouse movements and button clicks; cons, which can be used to perform textual input/output; and bitblt, writing to which enacts graphics operations (see bit blit). The window system multiplexes these devices: when creating a new window to run some program in, it first sets up a new namespace in which mouse, cons and bitblt are connected to itself, hiding the actual device files to which it itself has access. The window system thus receives all input and output commands from the program and handles these appropriately, by sending output to the actual screen device and giving the currently focused program the keyboard and mouse input.[59] The program does not need to know if it is communicating directly with the operating system's device drivers, or with the window system; it only has to assume that its namespace is set up so that these special files provide the kind of input and accept the kind of messages that it expects.
+
+Plan 9's distributed operation relies on the per-process namespaces as well, allowing client and server processes to communicate across machines in the way just outlined. For example, the cpu command starts a remote session on a computation server. The command exports part of its local namespace, including the user's terminal's devices (mouse, cons, bitblt), to the server, so that remote programs can perform input/output using the terminal's mouse, keyboard and display, combining the effects of remote login and a shared network filesystem.[59][60]
+
+9P protocoledit
+Main article: 9P (protocol)
+
+All programs that wish to provide services-as-files to other programs speak a unified protocol, called 9P. Compared to other systems, this reduces the number of custom programming interfaces. 9P is a generic, medium-agnostic, byte-oriented protocol that provides for messages delivered between a server and a client.[63] The protocol is used to refer to and communicate with processes, programs, and data, including both the user interface and the network.[64] With the release of the 4th edition, it was modified and renamed 9P2000.[33]
+
+Unlike most other operating systems, Plan 9 does not provide special application programming interfaces (such as Berkeley sockets, X resources or ioctl system calls) to access devices.[63] Instead, Plan 9 device drivers implement their control interface as a file system, so that the hardware can be accessed by the ordinary file input/output operations read and write. Consequently, sharing the device across the network can be accomplished by mounting the corresponding directory tree to the target machine.[20]
+
+Union directories and namespacesedit
+
+Plan 9 allows the user to collect the files (called names) from different directory trees in a single location. The resulting union directory behaves as the concatenation of the underlying directories (the order of concatenation can be controlled); if the constituent directories contain files having the same name, a listing of the union directory (ls or lc) will simply report duplicate names.[65] Resolution of a single path name is performed top-down: if the directories top and bottom are unioned into u with top first, then u/name denotes top/name if it exists, bottom/name only if it exists and top/name does not exist, and no file if neither exists. No recursive unioning of subdirectories is performed, so if top/subdir exists, the files in bottom/subdir are not accessible through the union.[66]
+
+A union directory can be created by using a sequence of bind commands:
+
+bind /arm/bin /bin
+bind -a /acme/bin/arm /bin
+bind -b /usr/alice/bin /bin
+
+In the example above, /arm/bin is mounted at /bin, the contents of /arm/bin replacing the previous contents of /bin. Acme's bin directory is then union mounted after /bin, and Alice's personal bin directory is union mounted before. When a file is requested from /bin, it is first looked for in /usr/alice/bin, then in /arm/bin, and then finally in /acme/bin/arm.
+
+The separate process namespaces thus usually replace the notion of a search path in the shell. A path environment variable ($path) still exists in the rc shell (the shell mainly used in Plan 9); however, rc's path environment variable conventionally only contains the /bin and . directories and modifying the variable is discouraged, instead, adding additional commands should be done by binding several directories together as a single /bin.[67][59] Unlike in Plan 9, the path environment variable of Unix shells should be set to include the additional directories whose executable files need to be added as commands.[68]
+
+Furthermore, the kernel can keep separate mount tables for each process,[57] and can thus provide each process with its own file system namespace. Processes' namespaces can be constructed independently, and the user may work simultaneously with programs that have heterogeneous namespaces.[60] Namespaces may be used to create an isolated environment similar to chroot, but in a more secure way.[63]
+
+Plan 9's union directory architecture inspired 4.4BSD and Linux union file system implementations,[65] although the developers of the BSD union mounting facility found the non-recursive merging of directories in Plan 9 "too restrictive for general purpose use".[66]
+
+Special virtual filesystemedit
+/procedit
+Listing processes with list contents of directory (ls, lc) command[69] in /proc
+Main article: procfs
+
+Instead of having system calls specifically for process management, Plan 9 provides the /proc file system. Each process appears as a directory containing information and control files which can be manipulated by the ordinary file IO system calls.[11]
+
+The file system approach allows Plan 9 processes to be managed with simple file management tools such as ls and cat; however, the processes cannot be copied and moved as files.[11]
+
+/netedit
+
+Plan 9 does not have specialised system calls or ioctls for accessing the networking stack or networking hardware. Instead, the /net file system is used. Network connections are controlled by reading and writing control messages to control files. Sub-directories such as /net/tcp and /net/udp are used as an interface to their respective protocols.[11]
+
+Unicodeedit
+Further information: UTF-8 and Comparison of Unicode encodings
+
+To reduce the complexity of managing character encodings, Plan 9 uses Unicode throughout the system. The initial Unicode implementation was ISO/IEC 10646-1:1993. Ken Thompson invented UTF-8, which became the native encoding in Plan 9. The entire system was converted to general use in 1992.[70] UTF-8 preserves backwards compatibility with traditional null-terminated strings, enabling more reliable information processing and the chaining of multilingual string data with Unix pipes between multiple processes. Using a single UTF-8 encoding with characters for all cultures and regions eliminates the need for switching between code sets.[71]
+
+Combining the design conceptsedit
+
+Though interesting on their own, the design concepts of Plan 9 were supposed to be most useful when combined. For example, to implement a network address translation (NAT) server, a union directory can be created, overlaying the router's /net directory tree with its own /net. Similarly, a virtual private network (VPN) can be implemented by overlaying in a union directory a /net hierarchy from a remote gateway, using secured 9P over the public Internet. A union directory with the /net hierarchy and filters can be used to sandbox an untrusted application or to implement a firewall.[63] In the same manner, a distributed computing network can be composed with a union directory of /proc hierarchies from remote hosts, which allows interacting with them as if they are local.
+
+When used together, these features allow for assembling a complex distributed computing environment by reusing the existing hierarchical name system.[11]
+
+Software for Plan 9edit
+Further information: List of Plan 9 applications
+
+As a benefit from the system's design, most tasks in Plan 9 can be accomplished by using ls, cat, grep, cp and rm utilities in combination with the rc shell (the default Plan 9 shell).
+
+Factotum is an authentication and key management server for Plan 9. It handles authentication on behalf of other programs such that both secret keys and implementation details need only be known to Factotum.[72]
+
+Graphical programsedit
+Plan 9 running acme and rc
+
+Unlike Unix, Plan 9 was designed with graphics in mind.[64] After booting, a Plan 9 terminal will run the Rio windowing system, in which the user can create new windows displaying rc.[73] Graphical programs invoked from this shell replace it in its window.
+
+Rio has since been extended to support other themes alongside more conventional UI icons through the development of the Lola[74] and Nile windowing system forks which can be optionally installed on 9legacy.[75]
+
+The plumber which first appeared in the third edition of Plan 9 and is implemented as a file server, provides an inter-process communication mechanism which allows system-wide hyperlinking.[76]
+
+Sam and acme are Plan 9's text editors.[77]
+
+Storage systemedit
+
+Plan 9 supports the Kfs, Paq, Cwfs, FAT, and Fossil file systems. The last was designed at Bell Labs specifically for Plan 9 and provides snapshot storage capability. It can be used directly with a hard drive or backed with Venti, an archival file system and permanent data storage system.
+
+Ori Bernstein of the Plan 9 Foundation has proposed a new filesystem called GEFS that is a blend of features from Cwfs and Fossil, inspired by HAMMER as an updated everyday use replacement for Fossil.[55] GEFS has additionally been ported to OpenBSD.[78]
+
+Software developmentedit
+
+The distribution package for Plan 9 includes special compiler variants and programming languages, and provides a tailored set of libraries along with a windowing user interface system specific to Plan 9.[79] The bulk of the system is written in a dialect of C (ANSI C with some extensions and some other features left out). The compilers for this language were custom built with portability in mind; according to their author, they "compile quickly, load slowly, and produce medium quality object code".[80] The Plan 9 compilers have since been updated to include support for bitfields as used in C99, allowing for easier porting of POSIX compliant code to Plan 9.[81]
+
+A concurrent programming language called Alef was available in the first two editions, but was then dropped for maintenance reasons and replaced by a threading library for C.[82][83] The Go programming language is also available for the latest Plan 9 variants.[84]
+
+Unix compatibilityedit
+
+Though Plan 9 was supposed to be a further development of Unix concepts, compatibility with preexisting Unix software was never the goal for the project. Many command-line utilities of Plan 9 share the names of Unix counterparts, but work differently.[69]
+
+Plan 9 can support POSIX applications and can emulate the Berkeley socket interface through the ANSI/POSIX Environment (APE) that implements an interface close to ANSI C and POSIX, with some common extensions (the native Plan 9 C interfaces conform to neither standard). It also includes a POSIX-compatible shell. APE's authors claim to have used it to port the X Window System (X11) to Plan 9, although they did not ship X11 "because supporting it properly is too big a job".[85] As of 2026, APE has since been extended through the APExp project which has added utilities from the GNU project along with library code from Musl and OpenBSD, allowing code previously written in C11 to be reused on Plan 9.[86] Linux binaries can be used with the help of a "linuxemu" (Linux emulator) application; however, it is still a work in progress.[87] Vice versa, the Vx32 virtual machine allows a slightly modified Plan 9 kernel to run as a user process in Linux, supporting unmodified Plan 9 programs.[88]
+
+Receptionedit
+Comparison to contemporary operating systemsedit
+
+In 1991, Plan 9's designers compared their system to other early nineties operating systems in terms of size, showing that the source code for a minimal ("working, albeit not very useful") version was less than one-fifth the size of a Mach microkernel without any device drivers (5899 or 4622 lines of code for Plan 9, depending on metric, vs. 25530 lines). The complete kernel comprised 18000 lines of code.[59] (According to a 2006 count, the kernel was then some 150,000 lines, but this was compared against more than 4.8 million in Linux.[63])
+
+Within the operating systems research community, as well as the commercial Unix world, other attempts at achieving distributed computing and remote filesystem access were made concurrently with the Plan 9 design effort. These included the Network File System and the associated vnode architecture developed at Sun Microsystems, and more radical departures from the Unix model such as the Sprite OS from UC Berkeley. Sprite developer Brent Welch points out that the SunOS vnode architecture is limited compared to Plan 9's capabilities in that it does not support remote device access and remote inter-process communication cleanly, even though it could have, had the preexisting UNIX domain sockets (which "can essentially be used to name user-level servers") been integrated with the vnode architecture.[61]
+
+One critique of the "everything is a file", communication-by-textual-message design of Plan 9 pointed out limitations of this paradigm compared to the typed interfaces of Sun's object-oriented operating system, Spring:
+
+Plan 9 constrains everything to look like a file. In most cases the real interface type comprises the protocol of messages that must be written to, and read from, a file descriptor. This is difficult to specify and document, and prohibits any automatic type checking at all, except for file errors at run time. (...) [A] path name relative to a process' implicit root context is the only way to name a service. Binding a name to an object can only be done by giving an existing name for the object, in the same context as the new name. As such, interface references simply cannot be passed between processes, much less across networks. Instead, communication has to rely on conventions, which are prone to error and do not scale.
+
+— Roscoe; emphasis in the original.[89]
+
+A later retrospective comparison of Plan 9, Sprite and a third contemporary distributed research operating system, Amoeba, found that
+
+the environments they [Amoeba and Sprite] build are tightly coupled within the OS, making communication with external services difficult. Such systems suffer from the radical departure from the UNIX model, which also discourages portability of already existing software to the platform (...). The lack of developers, the very small range of supported hardware and the small, even compared to Plan 9, user base have also significantly slowed the adoption of those systems (...). In retrospect, Plan 9 was the only research distributed OS from that time which managed to attract developers and be used in commercial projects long enough to warrant its survival to this day.
+
+— Mirtchovski, Simmonds and Minnich[90]
+
+Impactedit
+The wmii X window manager was inspired by acme, a text editor from the Plan 9 project.[91]
+
+Plan 9 demonstrated that an integral concept of Unix—that every system interface could be represented as a set of files—could be successfully implemented in a modern distributed system.[73] Some features from Plan 9, like the UTF-8 character encoding of Unicode, have been implemented in other operating systems. Unix-like operating systems such as Linux have implemented 9P2000, Plan 9's protocol for accessing remote files, and have adopted features of rfork, Plan 9's process creation mechanism.[92] Additionally, in Plan 9 from User Space, several of Plan 9's applications and tools, including acme and its predecessor sam, have been ported to Unix and Linux systems and have achieved some level of popularity. Several projects seek to replace the GNU operating system programs surrounding the Linux kernel with the Plan 9 operating system programs.[93][94] The 9wm window manager was inspired by 8½, the older windowing system of Plan 9;[95] wmii is also heavily influenced by Plan 9.[91] In computer science research, Plan 9 has been used as a grid computing platform[96][90] and as a vehicle for research into ubiquitous computing without middleware.[97] In commerce, Plan 9 underlies Coraid storage systems. However, Plan 9 has never approached Unix in popularity, and has been primarily a research tool:
+
+[I]t looks like Plan 9 failed simply because it fell short of being a compelling enough improvement on Unix to displace its ancestor. Compared to Plan 9, Unix creaks and clanks and has obvious rust spots, but it gets the job done well enough to hold its position. There is a lesson here for ambitious system architects: the most dangerous enemy of a better solution is an existing codebase that is just good enough.
+
+— Eric S. Raymond[20]
+
+Other factors that contributed to low adoption of Plan 9 include the lack of commercial backup, the low number of end-user applications, and the lack of device drivers.[73][77]
+
+Inferno, through its hosted capabilities,[98] has been a vehicle for bringing Plan 9 technologies to other systems as a hosted part of heterogeneous computing grids.[99][100][101]
+
+Several projects work to extend Plan 9, including 9legacy, which inherited patches from the now defunct 9atom project, and 9front. These forks augment Plan 9 with additional hardware drivers and software, including an improved version of the Upas e-mail system, the Go compiler, Mercurial version control system support (and now also a git implementation), and other programs.[102][103] Plan 9 was ported to the Raspberry Pi single-board computer.[104][105] The discontinued Harvey project attempted to replace the custom Plan 9 C compiler with GCC, to leverage modern development tools such as GitHub and Coverity, and speed up development.[106]
+
+Since Windows 10 version 1903, the Windows Subsystem for Linux implements the Plan 9 Filesystem Protocol as a server and the host Windows operating system acts as a client.[107]
+
+Descendants of Plan 9 from Bell Labsedit
+Infernoedit
+
+Inferno is a Bell Labs developed descendant of Plan 9, and shares many design concepts and even source code in the kernel, particularly around devices and the Styx/9P2000 protocol. Inferno shares with Plan 9, the Unix heritage from Bell Labs and the Unix philosophy as Inferno was intended to be a broader commercialization of the newer concepts introduced with Plan 9; portions of the Inferno kernel contains code originally developed for the internal Brazil effort which later became Plan 9 3rd edition.[108][40] Many of the command line tools in Inferno were Plan 9 tools that were translated to Limbo.[109] Vita Nuova Holdings has held the rights to Inferno since 2000[110] and Inferno is currently maintained by Charles Forsyth[111] who now sits on the board of the Plan 9 Foundation as a director.[112] Inferno is compiled with a modified version of the Plan 9 compiler suite; this modified suite is now the basis for a updated version of the Plan 9 compiler suite.[113]
+
+9Legacyedit
+
+9legacy is a continuation of Plan 9 from Bell Labs.[114] It first appeared in 2011 as a set of patches to extend the Bell Labs Plan 9 distribution and create an alternative distribution.[44] It is now promoted by the Plan 9 Foundation as the de facto successor to the original Bell Labs Plan 9 distribution.[115] The 9legacy distribution is primarily maintained by David du Colombier[116] who is also a board director of the Plan 9 Foundation.[117]
+
+Derivatives and forksedit
+9front[118] is a fork of Plan 9. It was started to remedy a perceived lack of devoted development resources inside Bell Labs, and has accumulated various fixes and improvements; It is also noted for its many breaking differences between 9legacy.[119] Two of its main contributors are involved with the Plan 9 Foundation board; Ron Minnich is the president of the Plan 9 Foundation while Ori Bernstein sits on the board as a director.[120][112]
+NIX[121] is a fork of Plan9 aimed at multicore systems and cloud computing;[122][123] It is derived from the Plan 9 variant used on the Blue Gene supercomputer that previously operated at Sandia National Laboratories.[46]
+Principia Softwarica[124] is a fork intended to repurpose Plan 9 towards use in teaching operating system theory.[125]
+Plan B[126] designed to work in distributed environments where the set of available resources is different at different points in time. Originally based on the third edition Plan 9 kernel, Plan B was moved into user space to run on current Plan 9 systems.[115][127][128]
+R9[129] is a reimplementation of the Plan 9 kernel on Rust (although there is no port of the Rust programming language compiler to Plan 9).
+Discontinued derivatives and forksedit
+9atom[130] augmented the Plan 9 distribution with the addition of a 386 PAE kernel, an amd64 cpu and terminal kernel, nupas, extra pc hardware support, IL and Ken's fs.[131] Its home page hasn't been updated since 2013, and very little is known about its development or community.
+Akaros[132] was designed for many-core architectures and large-scale SMP systems.
+Harvey OS[133] was an effort to get the Plan 9 code working with gcc and clang.
+JehanneOS[134] was an experimental OS derived from Plan 9. Its userland and modules are mostly derived from 9front, its build system from Harvey OS, and its kernel is a fork of the 9k 64-bit Plan9 kernel. It is no longer available.
+node9[135] was a scripted derivative of Plan9/Inferno that replaces the Limbo programming language and DIS virtual machine with the Lua language and LuaJit virtual machine. It also replaces the Inferno per-platform hosted I/O with Node.js' libuv eventing and I/O for consistent, cross-platform hosting. It's a proof-of-concept that demonstrates that a distributed OS can be constructed from per-process namespaces and generic cloud elements to construct a single-system-image of arbitrary size.
+Potential successor to Plan 9 from Bell Labs 4th Editionedit
+
+Plan 9 Foundation board director Charles Forsyth has proposed scrapping 9legacy and merging parts of 9legacy into 9front as a means of completing the next official release of Plan 9 from Bell Labs,[119] thus achieving the stated aim of the Plan 9 Foundation to have a unified release which would succeed Plan 9 from Bell Labs 4th Edition.[136]
+
+Plan 9 Foundationedit
+
+When Plan 9 was first released to universities in 1992 and the wider public in 1995, outside involvement was almost exclusively co-ordinated over the 9fans mailing list in collaboration with Bell Labs researchers.[137] In 2005, the Bell Labs Computing Sciences Research Center was shut down by Lucent Technologies leading to a need for other ways to foster outside involvement;[38] The following year would see the creation of the first International Workshop on Plan 9 which was held over the days of December 4–5, 2006.[138] Plan 9 development would continue at Bell labs in conjunction with the mailing list and the International Workshop of Plan 9 would continue until the 8th edition held in 2013.[31][139]
+
+In 2020, The Plan 9 Foundation was founded by former researchers who had worked at Bell Labs to take over the Plan 9 development, trademarks, copyrights, mailing lists, and events from Bell Labs and ensure that future development and events would be sustainably managed with further outside involvement.[31][136] The transfer was completed in 2021[52] and the Plan 9 Foundation would restore the International Workshop on Plan 9 where the 9th edition was held at the University of Waterloo, Ontario in 2023.[140]
+
+The Plan 9 Foundation continues its founding mission[136] and will be holding the 13th edition of the International Workshop on Plan 9 on 13–16 May 2027 at the Czech Technical University, Prague.[141] The Plan 9 Foundation additionally makes available, the minutes of its latest board meetings on the 9fans mailing list.[142]
+
+International Workshop on Plan 9edit
+
+The complete set of International Workshop on Plan 9 Editions are listed here. (US states listed here are abbreviated.)
+
+Edition	Location	Date	Comment
+1st	King Juan Carlos University, Madrid, Spain	December 4–5, 2006	Inaugural International Workshop on Plan 9[138]
+2nd	Bell Labs, Murray Hill. NJ	December 3–4, 2007	Proceedings feature slides created by Dennis Ritchie[42]
+3rd	University of Thessaly, Volos, Greece	October 30–31, 2008	Proceedings feature a port of Inferno to the Nintendo DS[143][144]
+4th	University of Georgia, Athens, GA	October 21–23, 2009	Proceedings feature the face of Peter J. Weinberger[145]
+5th	Seattle, WA	October 11–13, 2010	Sponsored by the US Department of Energy[43]
+6th	King Juan Carlos University, Madrid, Spain	October 20–21, 2011	Proceedings dedicated to the memory of Dennis Ritchie[146]
+7th	Alcatel-Lucent, Dublin, Ireland	November 14–16, 2012	Held at the former satellite campus of Bell Labs;[147] Deadlines had to be extended[148]
+8th	Coraid, Athens, GA	October 30–November 1, 2013	Final workshop to be held before hiatus[139]
+9th	University of Waterloo, Ontario, Canada	April 21–23, 2023	First workshop to be held after creation of the Plan 9 Foundation[140]
+10th	Drexel University, Philadelphia, PA	April 12–14, 2024	Noted for Brian L. Stuart of Inferno fame; Sponsored by the Plan 9 Foundation[149]
+11th	National Conservatory of Arts and Crafts, Paris, France	May 22–24, 2025	Proceedings illustrated by Tomáš Rodr[150]
+12th	University of Victoria, Victoria, Canada	May 7–10, 2026	Proceedings yet to be published in full[151]
+13th	Czech Technical University, Prague, Czech Republic	May 13–16, 2027	Accepted Papers to be announced in February 2027[141]
+Licenseedit
+
+Starting with the release of Fourth edition in April 2002,[33] the full source code of Plan 9 from Bell Labs is freely available under Lucent Public License 1.02, which is considered to be an open-source license by the Open Source Initiative (OSI), free software license by the Free Software Foundation, and it passes the Debian Free Software Guidelines.[63]
+
+In February 2014, the University of California, Berkeley, was authorized by the current Plan 9 copyright holder – Alcatel-Lucent – to release all Plan 9 software previously governed by the Lucent Public License, Version 1.02 under the GPL-2.0-only.[152]
+
+On March 23, 2021, ownership of Plan 9 transferred from Bell Labs to the Plan 9 Foundation,[153] and all previous releases have been relicensed to the MIT License.[13]
+
+See alsoedit
+	Free and open-source software portal
+Alef (programming language)
+Rendezvous (Plan 9)
+Inferno (operating system)
+Referencesedit
+ "Plan 9 from Bell Labs".
+ Lucent Technologies (2006). "Glenda, the Plan 9 Bunny". Retrieved 2008-12-02.
+ "Plan 9 Foundation: Activities". plan9foundation.org. Retrieved 23 March 2021.
+ "9legacy". 9legacy.org. Retrieved 23 March 2021.
+ "Plan 9 Checksums". Plan 9 Foundation. Retrieved 2026-08-24. Tue March 23 00:00:00 GMT 2021 ... plan9.iso.bz2
+ "9Legacy Checksums". 9Legacy Project. Retrieved 2026-11-30. Sun Nov 29 10:12:26 GMT 2026 ... 9legacy-new.iso.bz2
+ "GPLv2 source code".
+ Synder, J.H; Locanthi, Bart N.; Mckie, Jim B. (October 1994). Low-Power Software for Low-Power People. 1994 IEEE Symposium on Low Power Electronics. IEEE. pp. 32–35. doi:10.1109/LPE.1994.573193.  HoBo3: It uses three processors, a 25MHz AT&T Hobbit RISC microprocessor and two 50MHz AT&T DSP3210 signal processor ICs; The OS we ported to this hardware is Plan 9 from Bell Labs
+ Pike, Rob; Presotto, David L; Thompson, Ken; Trickey, Howard (13 July 1990). Plan 9 from Bell Labs (PDF). Proceedings of the Summer 1990 UKUUG Conference. London. pp. 1–9.
+ Crawford, Diane (1999). "Forum". Communications of the ACM. 42 (8). Association for Computing Machinery (ACM): 11–15. doi:10.1145/310930.310939. ISSN 0001-0782. S2CID 263897745.
+ Pike, R.; Presotto, D.; Dorward, S.; Flandrena, B.; Thompson, K.; Trickey, H.; Winterbottom, P. "Plan 9 from Bell Labs". Bell Labs. Lucent Technologies. Retrieved 2016-02-26.
+ "Plan 9 License". p9f.org. Archived from the original on 14 June 2021. Retrieved 14 June 2021.
+ Sorace, Anthony. "Transfer of Plan 9 to the Plan 9 Foundation". marc.info. Archived from the original on 13 April 2021. Retrieved 2020-04-14.
+ "Plan9License". akaros.cs.berkeley.edu. Archived from the original on 13 February 2014. Retrieved 14 June 2021. The University of California, Berkeley, has been authorised by Alcatel-Lucent to release all Plan 9 software previously governed by the Lucent Public License, Version 1.02 under the GNU General Public License, Version 2.
+ "Lucent Public License Version 1.02". plan9.bell-labs.com. Archived from the original on 3 October 2003. Retrieved 14 June 2021.
+ "Plan 9 Open Source License - Version 1.4 - 09/10/02". plan9.bell-labs.com. Archived from the original on 18 December 2002. Retrieved 14 June 2021.
+ "Plan 9 Open Source License - Version 1.2 - 10/29/00". plan9.bell-labs.com. Archived from the original on 6 December 2000. Retrieved 14 June 2021.
+ "Plan 9 Open Source License - Version 1.1 - 09/20/00". plan9.bell-labs.com. Archived from the original on 26 October 2000. Retrieved 14 June 2021.
+ "Plan 9 Open Source License Agreement". plan9.bell-labs.com. Archived from the original on 16 August 2000. Retrieved 14 June 2021.
+ Raymond, Eric S. (2003-09-17). "Plan 9: The Way the Future Was". The Art of UNIX Programming. Addison-Wesley. ISBN 0-13-142901-9. Retrieved 2007-05-07.
+ Holwerda, Thom (13 October 2025). "9front Release released". OSnews. Retrieved 25 August 2025.
+ "Brand new Plan 9 OS to open up source" (Press release). Lucent Technologies, CNN. 12 June 2000.
+ Syed, Ali (1990-05-11). "UKUUG Technical Conference". Newsgroup: comp.arch. Retrieved 2026-12-10. The founding fathers of the UNIX system make up the nine current or former members of Bell Laboratories speaking at the UKUUG conference. Rob Pike, Ken Thompson, Dave Presotto and Tom Duff have been conducting research into a successor to the UNIX system entitled Plan 9 from Bell Labs which will be announced for the first time at this conference; Friday 13th July 1990 14:30 Meshix: A UNIX-like Operating System for Distributed Machines Phil Winterbottom and Tim Wilkinson, City University London, UK.
+ Winterbottom, P.; Osmon, P. (1990-03-22). Topsy: an extensible Unix multicomputer. UK IT 1990 Conference. Southampton University. pp. 164–176.
+ Winterbottom, Philip; Wilkinson, Tim (13 July 1990). Meshix: A UNIX-like Operating System for Distributed Machines. Proceedings of the Summer 1990 UKUUG Conference. London. pp. 260–268. Topsy is a new message passing multicomputer architecture. It comprises a fully Unix compatible distributed kernel, called Meshix resting on a message based software system which in turn relies on new, high speed, communications hardware. A brief overview of the machine architecture and operating system is presented. We then discuss the implementation of the distributed le servers and their impact on cache policies and the virtual memory system.
+ McIlroy, Doug (Mar 1995). "Preface". Bell Labs (2nd ed.). Lucent Technologies. Retrieved 2016-02-26.
+ Proven, Liam (2022-03-29). "The weird world of non-C operating systems". www.theregister.com. Retrieved 2022-09-01.
+ "Bell Labs Starts With Clean Slate on Plan 9 Distributed UNIX Environment" (Press release). Computergram International, UK Unix Users Group. 22 July 1990.
+ Lee, Yvonne L. (24 July 1995). "AT&T Bell Labs ships Plan 9 OS for embedded systems". InfoWorld.
+ Pontin, Jason (19 February 1996). "AT&T reveals plans for Java competitor". InfoWorld. p. 3.
+ Collyer, Geoff (22 May 2025). What I saw at the evolution of Plan 9 (PDF). Proceedings of the 11th International Workshop on Plan 9. Paris. pp. 50–59.
+ Davis, Jim (1995-01-25). "Re: Any mention of Brazil?". 9fans. Retrieved 2026-12-09. jdavis!cs!arziona!edu - Rob Pike spoke here Monday about Brazil; The main points that I recall were dropping streams and replacing it with a simpler queued io system, because that's faster and the flexibility of pushing streams modules wasn't being used in practice, and changing the way video display worked so that you can send images directly to the frame buffer, bypassing the window manager. Also Brazil uses the concurrent language Alef. He's a very good speaker and you shouldn't miss a chance to hear him.
+ Loli-Queru, Eugenia (2002-04-29). "Bell Labs Releases New Version of Plan 9". OSNews. Retrieved 2011-12-31.
+ Pike, Rob (2001-03-28). "9fans update". 9fans. Retrieved 2026-12-09. This is likely to be the last shipment using the original protocol; the next release will probably be called the 4th edition and will use the new version of 9P.
+ "Plan 9 Checksums". Plan 9 Foundation. Retrieved 14 October 2026. Thu Jan 6 11:50:11 EST 2005... Sat January 10 04:04:55 EST 2015 ... plan9.iso.bz2
+ "Plan 9 — Additional Software". 2009. Retrieved 2016-03-06.
+ "How to contribute". Bell Labs. Lucent Technologies. Retrieved 2011-11-30.
+ "Unix Review > Dept. 1127: going, Going, GONE!". www.unixreview.com. Archived from the original on 27 October 2005. Retrieved 9 August 2026.
+ "Alcatel to acquire Lucent in $13.4 billion deal" (Press release). Lucent Technologies, Associated Press. 2006-04-02.
+ Development, PodBean. "Episode 17 - Plan 9 and Inferno OS | The Living in the Future Podcast". www.livinginthefuture.rocks. Retrieved 11 August 2026.
+ "Install from CD fails". 9fans - Topicbox. 2006-04-21. Retrieved 2026-12-08.
+ "Second International Workshop on Plan 9". 2e.iwp9.org. December 2007. Retrieved 6 December 2026. Dennis Ritchie's slides for his invited talk can be found here.
+ "5th International Workshop on Plan 9". 5e.iwp9.org. October 2010. Retrieved 6 December 2026. We would like to thank the United States Department of Energy for funding the conference facilities and Ron Minnich for his sponsorship.
+ Colombier, David du (7 November 2011). "9fans Topicbox - FS for sharing between Linux and Plan 9". 9fans.topicbox.com. Retrieved 10 October 2026.
+ Proven, Liam. "New version of Plan 9 fork 9front released". The Register. Retrieved 2026-12-05.
+ Ballesteros, Francisco J.; Evans, Noah; Forsyth, Charles; Guardiola, Gorka; McKie, Jim; Minnich, Ron; Soriano-Salvador, Enrique (September 2012). "NIX: A Case for a Manycore System for Cloud Computing". Bell Labs Technical Journal. 17 (2): 41–54. doi:10.1002/bltj.21543.
+ Lawrance, Sophie (2015-11-02), Nokia / Alcatel-Lucent's SEP portfolio: A tale of two mergers, Bristows
+ "Nokia celebrates first day of combined operations with Alcatel-Lucent" (Press release). Nokia. 2016-01-14.
+ "Plan 9 from Bell Labs's /sources/plan9/sys". 9p.io. 2026. Jul 15 2018:src
+ "Staying up to date". Bell Labs. Lucent Technologies. Retrieved 2019-07-24.
+ Thottan, Marina; Di Martino, Catello; Kim, Young-Jin; Atkinson, Gary; Choi, Nakjung; Mohanasamy, Nishok; Jagadeesan, Lalita; Mendiratta, Veena; Simsarian, Jesse E.; Kozicki, Bartek (2019-07-12). "The network OS: Carrier-grade SDN control of multi-domain, multi-layer networks". Bell Labs Technical Journal. 24: 1–26. doi:10.15325/BLTJ.2018.2856598. ISSN 1538-7305. We define the requirements for a carrier-grade network operating system (OS) and describe a prototype system (NetUNIX) that can control heterogeneous networks at large scale and ensure high service reliability.
+ Weldon, Marcus (23 March 2021). "Plan 9 from Bell Labs in Cyberspace!". Nokia Bell Labs. Retrieved 23 March 2021.
+ Sharwood, Simon. "Bell Labs transfers copyright of influential 'Plan 9' OS to new foundation". The Register. Retrieved 2021-03-24.
+ "FQA 1 - Introduction To 9front". fqa.9front.org. Retrieved 2018-02-15.
+ Bernstein, Ori (April 2023). GEFS, A Good Enough File System (PDF). Proceedings of the 9th International Workshop on Plan 9. Waterloo, Ontario. pp. 35–45.
+ "Announcement of the first release to general public". 9 fans. 1995-07-16. Archived from the original on 2008-07-06.
+ Mullender, Sape J.; Jansen, Pierre G. (2004-02-26). "Real Time in a Real Operating System". In Herbert, Andrew J.; Spärck Jones, Karen (eds.). Computer systems: theory, technology, and applications: a tribute to Roger Needham. Springer Science+Business Media. p. 211. ISBN 978-0-387-20170-2. Retrieved 2011-12-24.
+ Hancock, Brian (2003). "Reinventing Unix: an introduction to the Plan 9 operating system". Library Hi Tech. 21 (4). MCB UP: 471–76. doi:10.1108/07378830310509772.
+ Presotto, Dave; Pike, Rob; Thompson, Ken; Trickey, Howard. Plan 9, A Distributed System. Proc. Spring 1991 EurOpen Conference.
+ Pike, R.; Presotto, D.; Thompson, K.; Trickey, H.; Winterbottom, P. "The Use of Name Spaces in Plan 9". Bell Labs. doi:10.1145/155848.155861. Retrieved 25 August 2026.
+ Welch, Brent (1994). "A comparison of three distributed file system architectures: Vnode, Sprite, and Plan 9". Computing Systems. 7 (2): 175–199.
+ namespace(4) – Plan 9 Programmer's Manual, Volume 1
+ Pereira, Uriel M. (2006). The Unix Spirit set Free: Plan 9 from Bell Labs (AVI). FOSDEM. Retrieved 2011-12-02.
+Uriel. "The Unix Spirit set Free: Plan 9 from Bell Labs" (PDF). Bell Labs. Archived from the original (PDF) on 2007-11-28. Retrieved 2007-11-14.
+ Minnich, Ron (2005). "Why Plan 9 is not dead yet And What we can learn from it" (PDF). Los Alamos National Laboratory. Archived from the original (PDF) on 2016-02-25. Retrieved 2016-02-26.
+ Valerie, Aurora (2009-03-25). "Union file systems: Implementations, part I". LWN.net. Retrieved 2011-12-05.
+ Pendry, Jan-Simon; McKusick, Marshall Kirk (1995). Union Mounts in 4.4BSD-Lite. Proc. Winter USENIX Conf.
+ Duff, Tom. "18". Rc — The Plan 9 Shell. Plan 9, 4th edition. (PDF);
+ 1003.1-2024 - IEEE/Open Group Standard for Information Technology--Portable Operating System Interface (POSIX™) Base Specifications, Issue 8, IEEE, 14 June 2024, p. 1590, doi:10.1109/IEEESTD.2024.10555529, A relative path shall be interpreted in relation to the working directory determined by any prior actions.
+ "UNIX to Plan 9 command translation". Bell Labs. Lucent Technologies. Retrieved 2011-12-02.
+ Pike, Rob (2003-04-30). "UTF-8 History". Retrieved 2006-04-27.
+ Lunde, Ken (Jan 1999). CJKV information processing. O'Reilly Media. p. 466. ISBN 978-1-56592-224-2. Retrieved 2011-12-23.
+ Cox, R.; Grosse, E.; Pike, R.; Presotto, D.; Quinlan, S. "Security in Plan 9". Bell Labs. Lucent Technologies. Retrieved 2016-02-26.
+ Hudson, Andrew (2006-07-19). "Investigating the Plan 9 Operating System". OSNews. Retrieved 2011-12-31.
+ Papenhoff, Angelo (May 2025). Lola: A new Window System for Plan 9. Proceedings of the 11th International Workshop on Plan 9. Paris, France. pp. 60–65.
+ Sorace, Anthony (May 2025). Nile: A More Transparent Window System. Proceedings of the 11th International Workshop on Plan 9. Paris, France. pp. 66–72.
+ Pike, Rob (February 2000). Plumbing and other Utilities (PDF). 2000 USENIX Annual Technical Conference. San Diego, California USA.
+ "An interview with Russ Cox". The Setup. Uses this. 2011-04-09. Archived from the original on 2011-12-28. Retrieved 2012-01-01.
+ Larabel, Michael (16 September 2026). "Crash-Safe & Copy-On-Write GEFS As The "Good Enough File-System" For OpenBSD". Phoronix. Retrieved 14 October 2026.
+ Dixon, Rod (2004). Open source software law. Artech House. p. 213. ISBN 978-1-58053-719-3. Retrieved 2011-12-25.
+ Thompson, Ken (February 1992). "A new C Compiler" (PDF). Australian UNIX Systems User Group Newsletter. 13 (1). Kensington, AU: AUUG: 31–41. ISSN 1035-7521. Retrieved 2011-12-25.
+ Amoson, Jonas (May 2025). Static Initialization of Bitfields in the Plan 9 C Compilers. Proceedings of the 11th International Workshop on Plan 9. Paris, France. pp. 75–77.
+ Pike, Rob. "Rio: Design of a Concurrent Window System" (PDF). Retrieved 8 March 2013.
+ thread(2) – Plan 9 Programmer's Manual, Volume 1
+ Shah, Bakul (24 January 2025). "9fans Topicbox - Can I still install golang on Plan9?". 9fans.topicbox.com. Retrieved 14 October 2026.
+ Trickey, Howard. "APE – The ANSI/POSIX Environment". Bell Labs. Lucent Technologies. Retrieved 2016-02-26.
+ Staal, Jens. "APExp POSIX/musl coverage assessment". APExp GitHub. Retrieved 21 November 2026.
+ "Linux emulation". Bell Labs. Lucent Technologies. Retrieved 2016-02-26.
+ Ford, Bryan; Cox, Russ (2008). Vx32: Lightweight, User-level Sandboxing on the x86. USENIX Annual Tech. Conf. pp. 293–306.
+ Roscoe, Timothy (1995). The Structure of a Multi-Service Operating System (PDF) (Ph.D.). University of Cambridge. pp. 22–23.
+ Mirtchovski, Andrey; Simmonds, Rob; Minnich, Ron (2004). Plan 9—an integrated approach to grid computing. Proc. 18th Int'l Parallel and Distributed Processing Symp. IEEE. doi:10.1109/IPDPS.2004.1303349.
+ "window manager improved 2". suckless.org. Archived from the original on 2011-12-31. Retrieved 2012-01-02. [wmii] has a 9p filesystem interface and supports classic and tiling (acme-like) window management.
+ Torvalds, Linus (1999). "The Linux edge". Open Sources: Voices from the Open Source Revolution. O'Reilly. ISBN 1-56592-582-3.
+ "Glendix: Bringing the beauty of Plan 9 to Linux". Retrieved 2011-12-01.
+ "Optional installation and overlays for 'Plan 9'". Gentoo Linux. 28 November 2013. Retrieved 26 August 2026.
+ "The 9wm Window Manager". 9wm. Retrieved 2012-01-02. 9wm is an X window manager which attempts to emulate the Plan 9 window manager 8-1/2 as far as possible within the constraints imposed by X.
+ "9grid". Bell Labs. Lucent Technologies. Retrieved 25 August 2026.
+ Ballesteros, Francisco J.; Guardiola, Gorka; Soriano, Enrique; Leal Algara, Katia (2005). Traditional systems can work well for pervasive applications. A case study: Plan 9 from Bell Labs becomes ubiquitous. IEEE Intl' Conf. on Pervasive Computing and Communications. doi:10.1109/PERCOM.2005.49.
+ "A simple data grid using the Inferno operating system". Library Hi Tech. 27 (3). MSU Sprague Library: 382–392. 4 September 2009. doi:10.1108/07378830910988513. Retrieved 26 August 2026.
+ "Rutgers University Libraries Install Inferno Data Grid" (Press release). Vita Nuova. 12 May 2004. doi:10.1108/el.2004.26322dab.022. Retrieved 26 August 2026.
+ "Vita Nuova Supplies Inferno Grid to Evotec OAI" (Press release). Vita Nuova. 2004-05-18. Retrieved 2026-09-03.
+ "The University of York Department of Biology install Vita Nuova's Inferno Data Grid" (Press release). Vita Nuova. 2004-05-04. Retrieved 2026-09-03.
+ "9atom". Archived from the original on 2013-07-26. Retrieved 2011-11-11.
+ "9FRONT.ORG THE PLAN FELL OFF". Retrieved 2021-10-14.
+ Hayward, David (2013-05-09). "Raspberry Pi operating systems: 5 reviewed and rated". TechRadar. Archived from the original on June 7, 2013. Retrieved 2014-04-20.
+ "How to install Plan 9 on a Raspberry Pi". eLinux. Retrieved 2014-11-16.
+ Jurado, Álvaro; Fernández, Rafael; du Colombier, David; Minnich, Ron; Nyrhinen, Aki; Floren, John. Harvey (PDF). USENIX ATC BOF session.
+ "What's new for WSL in Windows 10 version 1903?". Windows Command Line Tools For Developers. February 16, 2019.
+ Dorward, Sean M.; Pike, Rob; Presotto, David Leo; Ritchie, Dennis M.; Trickey, Howard W.; Winterbottom, Philip (1997). "The Inferno™ operating system". Bell Labs Technical Journal. 2 (1): 5–18. doi:10.1002/bltj.2028. ISSN 1538-7305.
+ Peppé, Roger (2006). "Program Development under Inferno" (PDF). Vita Nuova. Retrieved 2 September 2026.
+ "York firm hits Internet gold". York Press. 28 June 2000. Retrieved 27 August 2026.
+ "Charles Forsyth (Terzarima Systems)". www.terzarima.net. Retrieved 7 August 2026.
+ "Plan 9 Foundation: Board of Directors". plan9foundation.org. Retrieved 8 October 2026.
+ Padioleau, Yoann (2026-05-07). Goken: The Plan 9 Toolchain Reborn (PDF). 12th International Workshop On Plan 9, Works-in-Progress. Victoria, BC. p. 2.
+ "9legacy Introduction". 9legacy.org. Retrieved 8 October 2026.
+ "Download". Plan 9 wiki. 9p.io. Retrieved 15 June 2023.
+ "9legacy - About". 9legacy.org. Retrieved 8 October 2026.
+ "David du Colombier". david.du-colombier.eu. Retrieved 8 October 2026.
+ "9FRONT.ORG THE PLAN FELL OFF". 9front.org.
+ K, Yaroslav (8 May 2026). "9fans Topicbox - Back‑port of git9 to 4e / 9legacy (RFC)". 9fans.topicbox.com. Retrieved 10 October 2026.
+ "9front who". Retrieved 8 October 2026.
+ "Nix-OS on Github". 23 January 2025. Retrieved 3 September 2026.
+ "NIX-os". 23 June 2011. Retrieved 3 September 2026.
+ "NIX Experience". 10 January 2025. Retrieved 3 September 2026.
+ Padioleau, Yoann (22 August 2026), aryx/principia-softwarica, retrieved 25 August 2026
+ Padioleau, Yoann (2026-05-08). "Principia Softwarica: Plan 9 Code Explained" (PDF). 12th International Workshop on Plan 9. Victoria, BC: 1–2.
+ "Plan B". 26 November 2020.
+ Ballesteros, Francisco J.; Muzquiz, Gorka Guardiola; Algara, Katia Leal; Soriano, Enrique; de las Heras Quirós, Pedro; Castro, Eva M.; Leonardo, Andres; Arévalo, Sergio (February 2004). "Plan B: Boxes for networked resources". Journal of the Brazilian Computer Society. 10 (1): 33–44. doi:10.1007/BF03192352. S2CID 6766935.
+ Ballesteros, F.J.; Soriano, E.; Leal, K.; Guardiola, G. (2006). "Plan B: An Operating System for Ubiquitous Computing Environments". Fourth Annual IEEE International Conference on Pervasive Computing and Communications (PERCOM'06). pp. 126–135. doi:10.1109/PERCOM.2006.43. ISBN 0-7695-2518-0. S2CID 1730651. Retrieved 15 June 2023.
+ "r9" on GitHub
+ "9atom". ArchiveOS. 2021-08-27. Retrieved 25 August 2026.
+ "9atom". quanstro.net. Archived from the original on 9 June 2018. Retrieved 15 June 2023.
+ "Akaros". akaros.org.
+ Harvey-OS/harvey, Harvey OS, 2021, retrieved 25 August 2026
+ "JehanneOS is moving". Jehanne. 26 February 2022.
+ "node9". GitHub. 14 January 2022.
+ "Plan 9 foundation - Activities". plan9foundation.org. Retrieved 9 October 2026.
+ Kotsopoulos, Steve (2 November 1995). "Plan 9 from AT&T Bell Labs - Frequently Asked Questions". 9fans. Retrieved 9 December 2026.
+ Ballesteros, Francisco J. (2006). "IWP9 2006 - Call for Papers" (PDF). 1e.iwp9.org. Retrieved 9 October 2026.
+ "IWP9 2013". 8e.iwp9.org. 2013. Retrieved 9 October 2026. 30 Oct — 1 Nov 2013
+ Proceedings of the 9th International Workshop on Plan 9 (PDF). 9th International Workshop on Plan 9. Waterloo, Ontario, Canada. April 2023. pp. preface. It was held from the 21st to the 23rd of April of 2023 at the University of Waterloo. We, the organizing committee, are happy to offer this workshop again after a long hiatus.
+ "IWP9 2027 - Scope". iwp9.org. 2027. Retrieved 9 October 2026. January, 2027: Submission Deadline; February, 2027: Papers announced
+ Klein, Edouard (26 August 2026). "9fans Topicbox - Plan 9 Foundation meeting minutes, Jan-May 2026". 9fans.topicbox.com. Retrieved 10 October 2026.
+ Proceedings of the 3th International Workshop on Plan 9 (PDF). 3rd International Workshop on Plan 9. University of Thessaly, Volos, Greece. October 2008.
+ Peiró, Salva (September 2008). Inferno DS: Inferno Port to the Nintendo DS (PDF). Proceedings of the 3rd International Workshop on Plan 9. pp. 33–37.
+ Proceedings of the 4th International Workshop on Plan 9 (PDF). 4th International Workshop on Plan 9. University of Georgia. October 2009.
+ Proceedings of the 6th International Workshop on Plan 9 (PDF). 6th International Workshop on Plan 9. King Juan Carlos University. October 2011. Dennis Ritchie, in memoriam. Without his brilliant work, none of this would have been possible.
+ Proceedings of the 7th International Workshop on Plan 9 (PDF). 7th International Workshop on Plan 9. Blanchardstown, Ireland. November 2012. These are the proceedings of the Seventh International Workshop on Plan 9, IWP9. It took place November 14th – 16th, 2012 at Bell Labs Ireland, at the premises of Alcatel-Lucent in Blanchardstown Business and Technology Park, Dublin 15, Ireland.
+ "Call for Papers and Paper Submission (REVISED)". 7e.iwp9.org. October 2012. Retrieved 7 December 2026. Plan 9 fans: we need more papers at the workshop, so the submission deadlines have been moved.
+ Proceedings of the 10th International Workshop on Plan 9 (PDF). 10th International Workshop on Plan 9. Drexel University, Philadelphia, Pennsylvania, USA. April 2024. pp. preface. Sponsored by the Plan 9 Foundation; Brian L. Stuart, Drexel University
+ Proceedings of the 11th International Workshop on Plan 9 (PDF). 11th International Workshop on Plan 9. National Conservatory of Arts and Crafts, Paris, France. May 2025. pp. preface. Tomáš Rodr; for the T-shirt and cover artwork.
+ "12th International Workshop on Plan 9". May 2026. Retrieved 7 December 2026. A printed version of the proceedings will be provided to the attendees. A PDF of the proceedings will be posted here once available.
+ Sharwood, Simon (2014-02-14). "Plan 9 moves out from Lucent licence space". TheRegister. Retrieved 2014-04-20.
+ "Plan9 Foundation". plan9foundation.org. Retrieved 2021-10-13.
+External linksedit
+Wikimedia Commons has media related to Plan 9 from Bell Labs.
+9p.io: Archived mirror of the original official Plan 9 Web site at plan9.bell-labs.com Archived 2021-05-24 at the Wayback Machine
+9fans: Semi-official mailing list for Plan 9 users and developers
+Plan 9 Foundation
+vte
+Plan 9 command-line interface programs and shell builtins
+
+File system	
+chmodchgrpcmpcpdddufilegziplsmkdirpwdrmsplitteetouch
+
+Processes	
+killps
+
+User environment	
+passwdwho
+
+Text processing	
+awkbasenamecommdiffedeqnjoinsedsortspellstringstailtrtroffuniqwc
+
+Shell builtins	
+echotest
+
+Networking	
+ip/ipconfigip/pingnetstat
+
+Searching	
+grep
+
+Software development	
+arhoclexnmstripyacc
+
+Miscellaneous	
+bccalfortunesleep
+
+ Category
+vte
+Unix and Unix-like operating systems and compatibility layers
+
+ArchitectureFilesystemHistoryPhilosophySecurityShell
+
+Operating
+systems	
+BSD	
+386BSD FreeBSDNetBSDOpenBSDDragonFly BSDDarwin Apple TV SoftwareaudioOSbridgeOSHomeView SoftwareiOSiPadOSmacOStvOSvisionOSwatchOSDYNIXNeXTSTEPSunOSUltrix
+
+Linux	
+AndroidArchChromeOSDebianFedoraGentooRed HatSlackwareSUSEUbuntuOther distributions
+
+System V	
+A/UXAIXHP-UXIRIXOpenServerSolaris OpenSolarisIllumosTru64 UNIXUnixWare
+
+Other	
+CoherentDomain/OSGNU HurdLynxOSMinixMOSOSF/1QNX BlackBerry 10Research UnixSerenityOSXenixmore...
+
+Compatibility
+layers	
+CygwinDarlingEuniceGNVInterixMachTenMicrosoft POSIX subsystemMKS ToolkitPASEP.I.P.S.PWS/VSE-AFUNIX System ServicesUserLAnd TechnologiesWindows Services for UNIXWindows Subsystem for Linux
+
+Italics indicate discontinued systems.  Category Commons
+vte
+Rob Pike
+
+Operating systems	
+Plan 9 from Bell LabsInferno
+
+Programming languages	
+NewsqueakLimboSawzallGo
+
+Software	
+acmeBlitsam
+
+Publications	
+The Practice of ProgrammingThe Unix Programming Environment
+
+Other	
+Renée FrenchMark V. ShaneyUTF-8
+vte
+Ken Thompson
+
+Operating systems	
+UnixPlan 9 from Bell LabsInferno
+
+Programming languages	
+BGo
+
+Software	
+BelleedgrepsamSpace TravelThompson shell
+
+Associated institutions	
+Bell LabsGoogle
+
+Other	
+UTF-8
+vte
+Free and open-source software
+
+General	
+Alternative terms for free softwareComparison of open-source and closed-source softwareComparison of source-code-hosting facilitiesFree softwareFree software project directoriesLong-term supportOpen-source softwareOpen-source software developmentOutlineTimeline
+
+Software
+packages	
+AudioBioinformaticsCodecsConfiguration managementDrivers GraphicsWirelessHealthMathematicsOffice suitesOperating systemsRoutingTelevisionVideo gamesWeb applications E-commerceAndroid appsiOS appsCommercialFormerly proprietaryFormerly open-source
+
+Community	
+Free software movementHistoryOpen-source-software movementEventsAdvocacy
+
+Organisations	
+Free Software Movement of IndiaFree Software Foundation
+
+Licenses	
+AFLApacheAPSLArtisticBeerwareBSDCreative CommonsCDDLEPLFree Software Foundation GNU GPLGNU AGPLGNU LGPLISCMITMPLPythonPython Software Foundation LicenseShared Source InitiativeSleepycatUnlicenseWTFPLzlib
+Types and
+standards	
+Comparison of licensesContributor License AgreementCopyleftDebian Free Software GuidelinesDefinition of Free Cultural WorksFree licenseThe Free Software DefinitionThe Open Source DefinitionOpen-source licensePermissive software licensePublic domain
+
+Challenges	
+Digital rights managementLicense proliferationMozilla software rebrandingProprietary device driversProprietary firmwareProprietary softwareSCO/Linux controversiesSoftware patentsSoftware securityTivoizationTrusted Computing
+
+Related
+topics	
+ForkingGNU ManifestoMicrosoft Open Specification PromiseOpen-core modelOpen-source hardwareShared Source InitiativeSource-available softwareThe Cathedral and the BazaarRevolution OS
+
+ Portal Category
+vte
+Distributed operating systems
+
+Current	
+HarmonyOSOpenHarmonyHarmonyOS NEXTInfernoPlan 9 from Bell LabsQNX
+
+Historic	
+AmoebaBarrelfishCambridge Distributed Computing SystemChorusOSDomain/OSHeliOSLOCUSMOSIXSpriteV
+
+Projects	
+Cairo
+
+ Category
+Authority control databases 	
+GND
+Categories: Plan 9 from Bell Labs1992 softwareARM operating systemsComputing platformsDistributed computing architectureEmbedded operating systemsFree software operating systemsOperating system distributions bootable from read-only mediaSoftware projectsPowerPC operating systemsMIPS operating systemsX86-64 operating systemsIA-32 operating systems
+This page was last edited on 11 December 2026, at 17:38 (UTC). Page was rendered with Parsoid.
+Text is available under the Creative Commons Attribution-ShareAlike 4.0 License; additional terms may apply. By using this site, you agree to the Terms of Use and Privacy Policy. Wikipedia® is a registered trademark of the Wikimedia Foundation, Inc., a non-profit organization.
+Privacy policy
+About Wikipedia
+Disclaimers
+Contact Wikipedia
+Legal & safety contacts
+Code of Conduct
+Developers
+Statistics
+Cookie statement
+Mobile view

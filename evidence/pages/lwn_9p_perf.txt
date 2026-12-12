@@ -1,0 +1,121 @@
+URL: https://lwn.net/Articles/1060656/
+TITLE: 🐴 9p: Performance improvements for build workloads [LWN.net]
+
+LWN
+.net
+News from the source
+Content
+Weekly Edition
+Archives
+Search
+Kernel
+Security
+Events calendar
+Unread comments
+LWN FAQ
+Write for us
+Edition
+Return to the Announcements page
+User:  Password:   |  | 
+9p: Performance improvements for build workloads
+From:	 	Remi Pommarel <repk-AT-triplefau.lt>
+To:	 	v9fs-AT-lists.linux.dev
+Subject:	 	[PATCH v3 0/4] 9p: Performance improvements for build workloads
+Date:	 	Fri, 27 Feb 2026 08:56:51 +0100
+Message-ID:	 	<cover.1772178819.git.repk@triplefau.lt>
+Cc:	 	linux-fsdevel-AT-vger.kernel.org, linux-kernel-AT-vger.kernel.org, Eric Van Hensbergen <ericvh-AT-kernel.org>, Latchesar Ionkov <lucho-AT-ionkov.net>, Dominique Martinet <asmadeus-AT-codewreck.org>, Christian Schoenebeck <linux_oss-AT-crudebyte.com>, Remi Pommarel <repk-AT-triplefau.lt>
+Archive-link:	 	Article
+
+This patchset introduces several performance optimizations for the 9p
+filesystem when used with cache=loose option (exclusive or read only
+mounts). These improvements particularly target workloads with frequent
+lookups of non-existent paths and repeated symlink resolutions.
+
+The very state of the art benchmark consisting of cloning a fresh
+hostap repository and building hostapd and wpa_supplicant for hwsim
+tests (cd tests/hwsim; time ./build.sh) in a VM running on a 9pfs rootfs
+(with trans=virtio,cache=loose options) has been used to test those
+optimizations impact.
+
+For reference, the build takes 0m56.492s on my laptop natively while it
+completes in 2m18.702sec on the VM. This represents a significant
+performance penalty considering running the same build on a VM using a
+virtiofs rootfs (with "--cache always" virtiofsd option) takes around
+1m32.141s. This patchset aims to bring the 9pfs build time close to
+that of virtiofs, rather than the native host time, as a realistic
+expectation.
+
+This first three patches in this series focus on keeping negative
+dentries in the cache, ensuring that subsequent lookups for paths known
+to not exist do not require redundant 9P RPC calls. This optimization
+reduces the time needed for the compiler to search for header files
+across known locations. The two first patches introduce a new mount
+option, ndentrycache, which specifies the number of ms to keep the
+dentry in the cache. Using ndentrycache without value (i.e. keeping the
+negative dentry indifinetly) shrunk build time to 1m46.198s. The third
+patch enable the negative dentry caching for 24 hours by default on
+cache=loose.
+
+The fourth patch extends page cache usage to symlinks by allowing
+p9_client_readlink() results to be cached. Resolving symlink is
+apparently something done quite frequently during the build process and
+avoiding the cost of a 9P RPC call round trip for already known symlinks
+helps reduce the build time to 1m26.602s, outperforming the virtiofs
+setup.
+
+Here is summary of the different hostapd/wpa_supplicant build times:
+
+  - Baseline (no patch): 2m18.702s
+  - negative dentry caching (patches 1-3): 1m46.198s (23% improvement)
+  - Above + symlink caching (patches 1-4): 1m26.302s (an additional 18%
+    improvement, 37% in total)
+
+With this ~37% performance gain, 9pfs with cache=loose can compete with
+virtiofs for (at least) this specific scenario. Although this benchmark
+is not the most typical, I do think that these caching optimizations
+could benefit a wide range of other workflows as well.
+
+Changes since v2:
+  - Rename v9fs_dentry_is_{expired,refresh} to ndentry
+  - Some grammatical fixes in couple of comments
+  - Rename the negative cache mount option to ndentrycache. Using
+    ndentrycache without value enable infinite caching while
+    ndentrycache=<time> enable caching for <time> milliseconds.
+    This allows the option to be unsigned.
+  - Make it more obvious v9fs_issue_read() is only called on dotl
+    symlinks
+
+Changes since v1:
+  - Rebase on 9p-next (with new mount API conversion)
+  - Integrated symlink caching with the network filesystem helper
+    library for robustness (a lot of code expects a valid netfs context)
+  - Instantiate symlink dentry at creation to avoid keeping a negative
+    dentry in cache
+  - Moved IO waiting time accounting to a separate patch series
+
+Thanks.
+
+Remi Pommarel (4):
+  9p: Cache negative dentries for lookup performance
+  9p: Add mount option for negative dentry cache retention
+  9p: Set default negative dentry retention time for cache=loose
+  9p: Enable symlink caching in page cache
+
+ fs/9p/fid.c             |  11 +++--
+ fs/9p/v9fs.c            |  84 +++++++++++++++++++++-----------
+ fs/9p/v9fs.h            |  28 +++++++----
+ fs/9p/v9fs_vfs.h        |  15 ++++++
+ fs/9p/vfs_addr.c        |  29 +++++++++--
+ fs/9p/vfs_dentry.c      | 105 ++++++++++++++++++++++++++++++++++------
+ fs/9p/vfs_inode.c       |  18 ++++---
+ fs/9p/vfs_inode_dotl.c  |  72 ++++++++++++++++++++++++---
+ fs/9p/vfs_super.c       |   1 +
+ include/net/9p/client.h |   2 +
+ 10 files changed, 290 insertions(+), 75 deletions(-)
+
+-- 
+2.52.0
+
+Copyright © 2026, Eklektix, Inc.
+Comments and public postings are copyrighted by their creators.
+Linux is a registered trademark of Linus Torvalds

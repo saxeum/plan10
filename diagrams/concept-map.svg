@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 622" width="900" height="622" font-family="JetBrains Mono, ui-monospace, 'Nimbus Mono PS', 'Courier New', monospace">
+<rect width="900" height="622" fill="#020617"/>
+<rect width="900" height="622" fill="url(#grid)"/>
+
+<defs>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+  </pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<text x="40" y="52" fill="#e2e8f0" font-size="22" font-weight="700">plan10 — concept map</text>
+<text x="40" y="76" fill="#94a3b8" font-size="12">Plan 9 concept → Linux userspace mechanism → status</text>
+<circle cx="860" cy="46" r="6" fill="#34d399"/>
+<circle cx="860" cy="46" r="6" fill="#34d399" opacity="0.4"><animate attributeName="r" values="6;12;6" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.4;0;0.4" dur="2.4s" repeatCount="indefinite"/></circle>
+<text x="60" y="112" fill="#94a3b8" font-size="11" font-weight="700">PLAN 9 CONCEPT</text>
+<text x="360" y="112" fill="#94a3b8" font-size="11" font-weight="700">LINUX USERSPACE MECHANISM</text>
+<text x="830" y="112" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="end">STATUS</text>
+<rect x="50" y="126" width="800" height="26" fill="#0f172a" opacity="0.5"/>
+<text x="60" y="144" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">per-process name space</text>
+<text x="360" y="144" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">mount + user namespaces (bwrap)</text>
+<rect x="750" y="130" width="80" height="18" rx="4" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1"/>
+<text x="790" y="144" fill="#fbbf24" font-size="10" font-weight="700" text-anchor="middle">PARTIAL</text>
+<text x="60" y="170" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">bind / unprivileged mount</text>
+<text x="360" y="170" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">mount(2) in userns</text>
+<rect x="750" y="156" width="80" height="18" rx="4" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1"/>
+<text x="790" y="170" fill="#fbbf24" font-size="10" font-weight="700" text-anchor="middle">PARTIAL</text>
+<rect x="50" y="178" width="800" height="26" fill="#0f172a" opacity="0.5"/>
+<text x="60" y="196" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">9P universal protocol</text>
+<text x="360" y="196" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">v9fs · 9pfuse</text>
+<rect x="750" y="182" width="80" height="18" rx="4" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1"/>
+<text x="790" y="196" fill="#34d399" font-size="10" font-weight="700" text-anchor="middle">SHIPPED</text>
+<text x="60" y="222" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">unprivileged 9P mount</text>
+<text x="360" y="222" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">— v9fs lacks FS_USERNS_MOUNT —</text>
+<rect x="750" y="208" width="80" height="18" rx="4" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1"/>
+<text x="790" y="222" fill="#fb7185" font-size="10" font-weight="700" text-anchor="middle">BLOCKED</text>
+<rect x="50" y="230" width="800" height="26" fill="#0f172a" opacity="0.5"/>
+<text x="60" y="248" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">union directories</text>
+<text x="360" y="248" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">overlayfs · unionfs-fuse</text>
+<rect x="750" y="234" width="80" height="18" rx="4" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1"/>
+<text x="790" y="248" fill="#34d399" font-size="10" font-weight="700" text-anchor="middle">SHIPPED</text>
+<text x="60" y="274" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">/net (network as files)</text>
+<text x="360" y="274" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">— none native —</text>
+<rect x="750" y="260" width="80" height="18" rx="4" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1"/>
+<text x="790" y="274" fill="#22d3ee" font-size="10" font-weight="700" text-anchor="middle">BUILD</text>
+<rect x="50" y="282" width="800" height="26" fill="#0f172a" opacity="0.5"/>
+<text x="60" y="300" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">/srv (service registry)</text>
+<text x="360" y="300" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">— none native —</text>
+<rect x="750" y="286" width="80" height="18" rx="4" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1"/>
+<text x="790" y="300" fill="#22d3ee" font-size="10" font-weight="700" text-anchor="middle">BUILD</text>
+<text x="60" y="326" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">plumber</text>
+<text x="360" y="326" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">plan9port plumber</text>
+<rect x="750" y="312" width="80" height="18" rx="4" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1"/>
+<text x="790" y="326" fill="#34d399" font-size="10" font-weight="700" text-anchor="middle">SHIPPED</text>
+<rect x="50" y="334" width="800" height="26" fill="#0f172a" opacity="0.5"/>
+<text x="60" y="352" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">factotum</text>
+<text x="360" y="352" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">plan9port factotum</text>
+<rect x="750" y="338" width="80" height="18" rx="4" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1"/>
+<text x="790" y="352" fill="#34d399" font-size="10" font-weight="700" text-anchor="middle">SHIPPED</text>
+<text x="60" y="378" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">rfork / clone</text>
+<text x="360" y="378" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">clone(2) · unshare(2)</text>
+<rect x="750" y="364" width="80" height="18" rx="4" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1"/>
+<text x="790" y="378" fill="#34d399" font-size="10" font-weight="700" text-anchor="middle">SHIPPED</text>
+<rect x="50" y="386" width="800" height="26" fill="#0f172a" opacity="0.5"/>
+<text x="60" y="404" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">text kernel state</text>
+<text x="360" y="404" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">/proc · /sys · cgroupfs</text>
+<rect x="750" y="390" width="80" height="18" rx="4" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1"/>
+<text x="790" y="404" fill="#34d399" font-size="10" font-weight="700" text-anchor="middle">SHIPPED</text>
+<text x="60" y="430" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">synthetic file servers</text>
+<text x="360" y="430" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">FUSE + 9P libs</text>
+<rect x="750" y="416" width="80" height="18" rx="4" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1"/>
+<text x="790" y="430" fill="#34d399" font-size="10" font-weight="700" text-anchor="middle">SHIPPED</text>
+<rect x="50" y="438" width="800" height="26" fill="#0f172a" opacity="0.5"/>
+<text x="60" y="456" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">rc · acme · rio · mk</text>
+<text x="360" y="456" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">plan9port · 9base</text>
+<rect x="750" y="442" width="80" height="18" rx="4" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1"/>
+<text x="790" y="456" fill="#34d399" font-size="10" font-weight="700" text-anchor="middle">SHIPPED</text>
+<text x="60" y="482" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">Venti / Fossil</text>
+<text x="360" y="482" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">Venti: ported · Fossil: no</text>
+<rect x="750" y="468" width="80" height="18" rx="4" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1"/>
+<text x="790" y="482" fill="#fbbf24" font-size="10" font-weight="700" text-anchor="middle">PARTIAL</text>
+<rect x="50" y="490" width="800" height="26" fill="#0f172a" opacity="0.5"/>
+<text x="60" y="508" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">/fd · /env · /prof</text>
+<text x="360" y="508" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">/proc/self/fd · perf</text>
+<rect x="750" y="494" width="80" height="18" rx="4" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1"/>
+<text x="790" y="508" fill="#fbbf24" font-size="10" font-weight="700" text-anchor="middle">PARTIAL</text>
+<text x="60" y="534" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">#-devices (drivers as fs)</text>
+<text x="360" y="534" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">— kernel-owned —</text>
+<rect x="750" y="520" width="80" height="18" rx="4" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1"/>
+<text x="790" y="534" fill="#fb7185" font-size="10" font-weight="700" text-anchor="middle">BLOCKED</text>
+<rect x="50" y="542" width="800" height="26" fill="#0f172a" opacity="0.5"/>
+<text x="60" y="560" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">namespace tooling (ANTS)</text>
+<text x="360" y="560" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="start">— none —</text>
+<rect x="750" y="546" width="80" height="18" rx="4" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1"/>
+<text x="790" y="560" fill="#22d3ee" font-size="10" font-weight="700" text-anchor="middle">BUILD</text>
+</svg>

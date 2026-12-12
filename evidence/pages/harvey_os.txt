@@ -1,0 +1,77 @@
+URL: https://harvey-os.github.io/
+TITLE: 🐴 Harvey OS
+
+ABOUT
+COMMUNITY
+DONATE!
+DOWNLOAD
+HOME
+About
+Community
+Donate!
+Download
+Home
+
+NOTE: Harvey has been retired. ⚠️
+
+Harvey OS
+
+Harvey is an experimental operating system based on the MIT-licensed release of Plan 9. The primary goals of the Harvey project are:
+
+To build a Plan 9 distribution which is extremely easy to deploy.
+To ship (and, where necessary, implement from scratch) a useful Go-based userspace.
+To modernize existing C code as much as possible.
+To improve the kernel, potentially allowing the inclusion of kernel code implemented in new languages such as Rust.
+
+Please note that the Harvey source code has recently been rebased and it may be some time before all documentation is updated.
+
+Getting Started
+Source code
+Getting started
+Wiki
+
+Harvey is a member of Software Freedom Conservancy
+
+Help Harvey by making a donation!
+
+News
+Harvey Retired
+Apr 23, 2023
+Harvey Rebased
+Jul 23, 2021
+Still here and working
+Jun 3, 2018
+Harvey joins the Software Freedom Conservancy
+Feb 28, 2017
+Harvey is now multiarch: say hello to RISC-V
+Dec 30, 2016
+Full virtualization: Harvey is now virtio compatible
+Dec 30, 2016
+Go programming language on Harvey
+Oct 20, 2016
+Running Harvey with Minimega
+Sep 23, 2016
+Clang, Intel C Compiler and APEX
+May 30, 2016
+Harvey at FOSDEM 2016
+Jan 30, 2016
+Things you can do now in Harvey
+Dec 20, 2015
+Using gdb to debug Harvey
+Aug 8, 2015
+APE is ready
+Aug 6, 2015
+Broken scheduler, working scheduler
+Aug 1, 2015
+USENIX presentation slides available
+Jul 20, 2015
+Looking for developers!
+Jul 15, 2015
+Harvey at USENIX 2015
+Jul 8, 2015
+
+subscribe via RSS
+
+         
+Back to Top expand_less
+Blog License Code of Conduct © The Harvey OS team - 2020

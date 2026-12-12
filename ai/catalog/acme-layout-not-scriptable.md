@@ -1,0 +1,16 @@
+name          = "acme-layout-not-scriptable"
+surface       = "acme"
+intent        = "do NOT try to script window LAYOUT (close col right / open below) — impossible"
+run           = "n/a — not possible over the acme file interface"
+preconditions = "n/a"
+verified      = "2026-12-12"
+evidence      = "read acme source: global files are only . acme cons consctl draw editout index label log new; no acme/ctl; ctl messages are per-window only"
+gotchas       = "Window column/row placement is owned by acme based on cursor; the files bring windows into EXISTENCE, not into a position."
+gotchas       = "There is no 'acme/ctl'. Layout is not in the file protocol."
+gotchas       = "Workaround for one-click placement: put verbs in a window TAG (tag is a menu; middle-click runs the word) that run a helper (e.g. 'win -dr') doing the spawn."
+---
+Per-window ctl (in xfid.c) supports: clean dirty show name font dump dumpdir delete
+lock unlock addr dot etc. NONE of them move the window in the layout. acme
+decides layout when a window is created. If an AI layer needs 'open project
+below', it must either patch acme or spawn layout via a helper program invoked
+from a tag click — not via the file tree.

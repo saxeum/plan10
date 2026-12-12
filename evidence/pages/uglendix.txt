@@ -1,0 +1,5 @@
+URL: https://sr.ht/~arusekk/uglendix/
+TITLE: 🐴 502 Bad Gateway
+
+502 Bad Gateway
+nginx

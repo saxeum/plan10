@@ -1,0 +1,116 @@
+URL: https://doc.redox-os.org/book/everything-is-a-file.html
+TITLE: 🐴 "Everything is a File" - The Redox Operating System
+
+Introduction
+Introduction
+1. Introducing Redox
+1.1. Our Goals
+1.2. Our Philosophy
+1.3. Why a New OS?
+1.4. Why Rust?
+1.5. Use Cases
+1.6. Comparing Redox to Other OSes
+1.7. Influences
+1.8. Hardware Support
+1.9. Hardware Compatibility Reports
+1.10. Important Programs
+1.11. Side Projects
+Architecture and Design
+2. System Design
+2.1. Microkernels
+2.2. Boot Process
+2.3. Redox kernel
+2.4. System Services in User Space
+2.5. Communication
+2.6. Memory Management
+2.7. Scheduling
+2.8. Drivers
+2.9. RedoxFS
+2.10. Windowing and Graphics
+2.11. Security
+2.12. Features
+2.13. Package Management
+3. Schemes and Resources
+3.1. Scheme-rooted Paths
+3.2. Resources
+3.3. Schemes
+3.4. "Everything is a File"
+3.5. Stitching It All Together
+3.6. Scheme Operation
+3.7. Event Scheme
+3.8. An Example
+4. Programs and Libraries
+4.1. Components
+4.2. GUI
+4.3. Shell
+4.4. System Tools
+Getting Started
+5. Getting started
+5.1. Running Redox in a Virtual Machine
+5.2. Running Redox on Real Hardware
+5.3. Installing Redox
+5.4. Trying Out Redox
+5.5. Tasks
+5.6. Package Manager
+Contributing
+6. How To Contribute
+6.1. Chat
+7. Best practices and guidelines
+7.1. Literate programming
+7.2. Writing docs correctly
+7.3. Style
+7.4. Rusting properly
+7.5. Avoiding Panics
+7.6. Testing
+8. Using Redox GitLab
+8.1. Signing in to GitLab
+8.2. Repository Structure
+8.3. Creating Proper Bug Reports
+8.4. Creating Proper Merge Requests
+8.5. Filing Issues
+Developing with and for Redox
+9. The Redox Build Process
+9.1. Building Redox
+9.2. Native Build
+9.3. Self-hosted Development
+9.4. From Nothing To Hello World
+9.5. Configuration Settings
+9.6. Build System Reference
+9.7. Advanced Podman Build
+9.8. Advanced Native Build
+9.9. VirtIO-FS Shared Directories
+9.10. Cloud Hypervisor
+9.11. Working with ARM64
+9.12. Troubleshooting the Build
+9.13. Build Process
+10. Developing for Redox
+10.1. Developer FAQ
+10.2. References
+10.3. Libraries and APIs
+10.4. Coding and Building
+10.5. Including Programs in Redox
+10.6. Application Porting
+10.7. Porting Case Study
+10.8. Continuous Integration
+10.9. Performance
+10.10. Tracing
+10.11. Quick Workflow
+10.12. Questions and Feedback
+The Redox Operating System
+"Everything is a file"
+
+Unix has a concept of using file paths to represent "special files" that have some meaning beyond a regular file. For example, a device file is a reference to a device resource that looks like a file path.
+
+With the "Everything is a file" concept provided by Unix-like systems, all sorts of devices, processes, and kernel parameters can be accessed as files in a regular filesystem. If you are on a Linux computer, you should try to cd to /proc, and see what's going on there.
+
+Redox extends this concept to a much more powerful one. Since each "scheme provider" is free to interpret the path in its own way, new schemes can be created as needed for each type of resource. This way USB devices don't end up in a "filesystem", but a protocol-based scheme like EHCI. It is not necessary for the file system software to understand the meaning of a particular path, or to give a special file some special properties that then become a fixed file system convention.
+
+Redox schemes are flexible enough to be used in many circumstances, with each scheme provider having full flexibility to define its own path conventions and meanings, and only the programs that wish to take advantage of those meanings need to understand them.
+
+Redox does not go as far as Plan 9, in that there are not separate paths for data and control of resources. In this case, Redox is more like Unix, where resources can potentially have a control interface.
+
+Documentation about this design
+Drew DeVault - In praise of Plan 9
+Plan 9 documentation
+Plan 9 wiki
+9P documentation

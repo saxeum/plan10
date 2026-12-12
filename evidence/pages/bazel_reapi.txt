@@ -1,0 +1,321 @@
+URL: https://github.com/bazelbuild/remote-apis
+TITLE: 🐴 GitHub - bazelbuild/remote-apis: An API for caching and execution of actions on a remote system. · GitHub
+
+Skip to content
+Navigation Menu
+Products
+Developers
+Businesses
+Resources
+Pricing
+Search
+/
+Sign in
+Sign up
+bazelbuild
+remote-apis
+Repository navigation
+Code
+Issues
+74
+ (74)
+Pull requests
+39
+ (39)
+Actions
+Projects
+Security and quality
+Insights
+remote-apis
+Public
+Notifications
+Fork146
+ (146)
+Star465
+ (465)
+main
+Branches
+Tags
+Code
+Latest commit
+ 
+History
+233 Commits
+Folders and files
+Name	Last commit message	Last commit date
+
+.bazelci
+	
+ 
+	
+ 
+
+.bcr
+	
+ 
+	
+ 
+
+.github/workflows
+	
+ 
+	
+ 
+
+build/bazel
+	
+ 
+	
+ 
+
+hooks
+	
+ 
+	
+ 
+
+test/bcr
+	
+ 
+	
+ 
+
+.bazelignore
+	
+ 
+	
+ 
+
+.bazelrc
+	
+ 
+	
+ 
+
+.bazelversion
+	
+ 
+	
+ 
+
+.gitattributes
+	
+ 
+	
+ 
+
+.gitignore
+	
+ 
+	
+ 
+
+AUTHORS
+	
+ 
+	
+ 
+
+BUILD.bazel
+	
+ 
+	
+ 
+
+CODEOWNERS
+	
+ 
+	
+ 
+
+CONTRIBUTING.md
+	
+ 
+	
+ 
+
+CONTRIBUTORS
+	
+ 
+	
+ 
+
+LICENSE
+	
+ 
+	
+ 
+
+MODULE.bazel
+	
+ 
+	
+ 
+
+MODULE.bazel.lock
+	
+ 
+	
+ 
+
+README.md
+	
+ 
+	
+ 
+
+WORKSPACE
+	
+ 
+	
+ 
+
+go.mod
+	
+ 
+	
+ 
+
+go.sum
+	
+ 
+	
+ 
+Repository files navigation
+README
+Contributing
+Apache-2.0 license
+Security
+remote-apis
+
+This repository contains a collection of APIs which work together to enable large scale distributed execution and caching on source code and other inputs. It describes how to upload inputs, request the execution, monitor for results, and cache those results. It's overall aim is to enable large scale parallel executions that wouldn't be feasible on a single system, while minimizing the amount of uploads and executions needed by storing data in a content-addressable format and caching results.
+
+Remote Execution API
+
+The Remote Execution API is an API that, at its most general, allows clients to request execution of binaries on a remote system. It is intended primarily for use by build systems, such as Bazel, to distribute build and test actions through a worker pool, and also provide a central cache of build results. This allows builds to execute faster, both by reusing results already built by other clients and by allowing many actions to be executed in parallel, in excess of the resource limits of the machine running the build.
+
+Remote Asset API
+
+The Remote Asset API is an API to associate Qualifiers and URIs to Digests stored in Content Addressable Storage. It is primary intended to allow clients to use semantically relevant identifiers, such as a git repository or tarball location, to get the corresponding Digest. This mapping may be pushed by a client directly, or dynamically resolved and added to CAS by the asset server when fetched by a client.
+
+Remote Logstream API
+
+The Remote Logstream API is an API supporting ordered reads and writes of LogStream resources. It is intented primarily for streaming the stdout and stderr of ongoing Action executions, enabling clients to view them while the Action is executing instead of waiting for it's completion.
+
+API users
+
+There are a number of clients and services using these APIs, they are listed below.
+
+Clients
+
+These tools use the Remote Execution API to distribute builds to workers.
+
+Bazel
+Buck2
+BuildStream
+Justbuild (via --compatible)
+Pants
+Please
+Recc
+Reclient
+Siso
+Servers
+
+These applications implement the Remote Execution API to serve build requests from the clients above.
+
+Name	License	Remote execution	Low API version	High API version
+Aspect Build	Commercial	✅	❓	❓
+bazel-remote	Apache-2.0	❌	2.0.0	2.3.0
+Buildbarn	Apache-2.0	✅	2.3.0	2.11.0
+BuildBuddy	Commercial & MIT	✅	2.0.0	2.11.0
+Buildfarm	Apache-2.0	✅	2.3.0	2.11.0
+BuildGrid	Apache-2.0	✅	2.0.0	2.2.0
+EngFlow	Commercial	✅	2.0.0	2.11.0
+Flare Build Execution	Commercial	✅	❓	❓
+Justbuild, using --compatible	Apache-2.0	✅	2.0.0	2.1.0
+Kajiya	BSD-3-Clause	✅	2.0.0	2.0.0
+Namespace	Commercial	✅	2.0.0	2.3.0
+NativeLink	Commercial & FSL-1.1-ALv2	✅	2.0.0	2.3.0
+Workers
+
+Servers generally distribute work to a fleet of workers. The Remote Worker API defines a generic protocol for worker and server communication, although, this API is considered too heavyweight for most use-cases. Because of that, many implementations have designed their own protocols. Links to these APIs are provided as a reference below. Adhering to any one of these protocols is not a requirement.
+
+Buildfarm Operation Queues
+Uses sets of queues for managing different payload requirements.
+Buildbarn Remote Worker
+Uses a custom protocol for workers to connect to a scheduler and receive instructions.
+BuildGrid Bots
+A server implementation of the Remote Workers API.
+Buildbox Worker
+A worker implementation of the Remote Workers API.
+API Community
+
+The Remote Execution APIs group hosts discussions related to the APIs in this repository.
+
+Interested parties meet monthly via VC to discuss issues related to the APIs, and several contributors have organized occasional meetups, hack-a-thons, and summits. Joining the email discussion group will automatically add you to the Google Calendar invite for the monthly meeting.
+
+Dependencies
+
+The APIs in this repository refer to several general-purpose APIs published by Google in the Google APIs repository. You will need to refer to packages from that repository in order to generate code using this API. If you build the repository using the included BUILD files, Bazel will fetch the protobuf compiler and googleapis automatically.
+
+Using the APIs
+
+The repository contains BUILD files to build the protobuf library with Bazel. If you wish to use them with your own project in Bazel, you will possibly want to declare cc_proto_library, java_proto_library, etc. rules that depend on them.
+
+Other build systems will have to run protoc on the protobuf files, and link in the googleapis and well-known proto types, manually.
+
+Go (for non-Bazel build systems)
+
+This repository contains the generated Go code for interacting with the API via gRPC. Get it with:
+
+go get github.com/bazelbuild/remote-apis
+
+Import it with, for example:
+
+repb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
+
+Development
+
+Enable the git hooks to automatically generate Go proto code on commit:
+
+git config core.hooksPath hooks/
+
+This is a local setting, so applies only to this repository.
+
+About
+
+An API for caching and execution of actions on a remote system.
+
+Resources
+Readme
+Apache-2.0 license
+Contributing
+Contributing
+Security policy
+Security policy
+Activity
+Custom properties
+Stars
+465 stars
+Watchers
+64 watching
+Forks
+146 forks
+Report repository
+Releases
+Packages
+Used by
+Contributors
+Languages
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

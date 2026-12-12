@@ -1,0 +1,98 @@
+URL: https://packages.debian.org/sid/9mount
+TITLE: 🐴 Debian -- Details of package 9mount in sid
+
+PACKAGES
+
+About Debian
+Getting Debian
+Support
+Developers' Corner
+ / packages / sid (unstable) / admin / 9mount
+ 
+package names
+descriptions
+source package names
+package contents
+  all options
+[  bullseye  ] [  bookworm  ] [  trixie  ] [  forky  ] [  sid  ]
+[ Source: 9mount  ]
+Package: 9mount (1.5-1 and others)
+Links for 9mount
+Debian Resources:
+Bug Reports
+Developer Information
+Debian Changelog
+Copyright File
+Debian Patch Tracker
+Download Source Package 9mount:
+[9mount_1.5-1.dsc]
+[9mount_1.5.orig.tar.gz]
+[9mount_1.5-1.debian.tar.xz]
+Maintainer:
+Andrej Shadura (QA Page)
+External Resources:
+Homepage [sqweek.net]
+Similar packages:
+mac-robber
+diod
+puppet-module-puppetlabs-mount-core
+dislocker
+inotify-tools
+sleuthkit
+davfs2
+libdislocker0.7t64
+libdislocker0-dev
+libdislocker0.7
+mcstrans
+Plan 9 filesystem (v9fs) user mount utilities
+
+9mount is a set of SUID mounting tools for use with v9fs to help cope with Linux's poor mount support.
+
+The tools offer a level of security - 9mount will only let you mount over non-sticky directories you have write access to, and 9umount will only let you unmount 9p partitions that you mounted yourself.
+
+Tags: System Administration: Filesystem Tool, Implemented in: C, User Interface: interface::commandline, role::program, Scope: Utility
+
+Other Packages Related to 9mount
+depends
+	
+recommends
+	
+suggests
+	
+enhances
+dep: libc6 (>= 2.38) [not alpha, ia64, loong64, sh4]
+GNU C Library: Shared libraries
+also a virtual package provided by libc6-udeb
+dep: libc6 (>= 2.42) [loong64, sh4]
+dep: libc6.1 (>= 2.27) [ia64]
+GNU C Library: Shared libraries
+also a virtual package provided by libc6.1-udeb
+dep: libc6.1 (>= 2.38) [alpha]
+Download 9mount
+Architecture	Version	Package Size	Installed Size	Files
+alpha (unofficial port)	1.5-1	11.9 kB	221.0 kB	[list of files]
+amd64	1.5-1	12.3 kB	69.0 kB	[list of files]
+arm64	1.5-1	12.1 kB	221.0 kB	[list of files]
+armhf	1.5-1	11.3 kB	218.0 kB	[list of files]
+hppa (unofficial port)	1.5-1	11.9 kB	51.0 kB	[list of files]
+i386	1.5-1	12.6 kB	66.0 kB	[list of files]
+ia64 (unofficial port)	1.3+hg20170412-1	13.0 kB	58.0 kB	[list of files]
+loong64	1.5-1	12.3 kB	221.0 kB	[list of files]
+m68k (unofficial port)	1.5-1	11.2 kB	50.0 kB	[list of files]
+ppc64 (unofficial port)	1.5-1	12.8 kB	222.0 kB	[list of files]
+ppc64el	1.5-1	13.6 kB	221.0 kB	[list of files]
+riscv64	1.5-1	11.9 kB	53.0 kB	[list of files]
+s390x	1.5-1	11.8 kB	53.0 kB	[list of files]
+sh4 (unofficial port)	1.5-1	12.7 kB	218.0 kB	[list of files]
+sparc64 (unofficial port)	1.5-1	11.8 kB	3,103.0 kB	[list of files]
+x32 (unofficial port)	1.5-1	11.9 kB	66.0 kB	[list of files]
+
+This page is also available in the following languages (How to set the default document language):
+
+Български (Bəlgarski) dansk Deutsch suomi français magyar Italiano 日本語 (Nihongo) Nederlands polski Português (br) Русский (Russkij) slovensky svenska Türkçe українська (ukrajins'ka) 中文 (Zhongwen,简) 中文 (Zhongwen,繁)
+
+See our contact page to get in touch.
+
+Content Copyright © 1997 - 2026 SPI Inc.; See license terms. Debian is a trademark of SPI Inc. Learn more about this site.
+
+This service is sponsored by MIT Computer Science & Artificial Intelligence Lab.

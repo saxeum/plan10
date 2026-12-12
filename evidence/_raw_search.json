@@ -1,0 +1,762 @@
+{
+ "plan9port Plan 9 from User Space p9p": [
+  {
+   "title": "Plan 9 from User Space",
+   "url": "https://9fans.github.io/plan9port/",
+   "description": "Space Glenda Plan 9 from User Space overview | screen shots | manual | install notes | browse | github | unix | Belorussian <strong>Plan 9 from User Space (aka plan9port) is a port of many Plan 9</strong>\u2026",
+   "position": 1
+  },
+  {
+   "title": "GitHub - 9fans/plan9port: Plan 9 from User Space \u00b7 GitHub",
+   "url": "https://github.com/9fans/plan9port",
+   "description": "This is a port of many <strong>Plan 9</strong> libraries and programs to Unix. To install, run ./INSTALL. It builds mk and then uses mk to run the rest of the\u2026",
+   "position": 2
+  },
+  {
+   "title": "Plan 9 from User Space - The Manual Page Library",
+   "url": "https://man.cat-v.org/p9p/",
+   "description": "This is the manual for <strong>Plan 9 from User Space (aka plan9port or p9p) by Russ Cox</strong>, which consists of a port of the Plan 9 user space programs to nix systems and other tools and programs to\u2026",
+   "position": 3
+  },
+  {
+   "title": "Plan 9 from User Space - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plan_9_from_User_Space",
+   "description": "<strong>Plan 9 from User Space</strong> (also <strong>plan9port or p9p</strong>) is a port of many Plan 9 from Bell Labs libraries and applications to Unix-like operating systems.",
+   "position": 4
+  },
+  {
+   "title": "GitHub - matheuristic/plan9port-config: Plan 9 from User Space (plan9port) configuration \u00b7 GitHub",
+   "url": "https://github.com/matheuristic/plan9port-config",
+   "description": "This repository contains a <strong>configuration for Plan 9 from User Space</strong>, which is a port of several Plan 9 tools to Unix systems.",
+   "position": 5
+  },
+  {
+   "title": "plan9port-config/README.md at main \u00b7 matheuristic/plan9port-config \u00b7 GitHub",
+   "url": "https://github.com/matheuristic/plan9port-config/blob/main/README.md",
+   "description": "<strong>This repository contains a configuration for Plan 9 from User Space</strong>, which is a port of several Plan 9 tools to Unix systems.",
+   "position": 6
+  }
+ ],
+ "Glendix plan 9 features Linux kernel project": [
+  {
+   "title": "Glendix: Bringing the beauty of Plan 9 to Linux",
+   "url": "https://www.glendix.org/",
+   "description": "We also have a <strong>set of patches for the Linux kernel that allow Plan 9 executables to run correctly</strong> (which we are trying to get integrated into the mainline kernel sources).",
+   "position": 1
+  },
+  {
+   "title": "A PROJECT REPORT on Glendix: A Plan 9 / Linux Distribution",
+   "url": "https://www.glendix.org/docs/glendix_report.pdf",
+   "description": "aims to <strong>combine Plan 9 user-space utilities with the Linux kernel</strong>, to offer today\u2019s \u00b7 developer an exciting environment combining the best features of both worlds.",
+   "position": 2
+  },
+  {
+   "title": "Glendix: Bringing the Beauty of Plan 9 to Linux \u2013 OSnews",
+   "url": "https://www.osnews.com/story/20588/glendix-bringing-the-beauty-of-plan-9-to-linux/",
+   "description": "In this project, we decouple Linux from GNU utilities, and <strong>port Plan 9 user-space applications to run on the Linux kernel</strong>.",
+   "position": 3
+  },
+  {
+   "title": "GitHub - anantn/glendix: Porting the good stuff from Plan 9 to Linux \u00b7 GitHub",
+   "url": "https://github.com/anantn/glendix",
+   "description": "\u2026and developers alike. This project <strong>aims to combine</strong> the <strong>Plan 9 user-space with the Linux kernel</strong>, to offer today\u2019s developer an exciting environment\u2026",
+   "position": 4
+  },
+  {
+   "title": "Glendix: Bringing the beauty of Plan 9 to Linux",
+   "url": "https://www.glendix.org/docs/quickstart",
+   "description": "<strong>Glendix aims to bring ideas from Plan 9 to Linux</strong>, one of the most popular open source kernels. The result hopes to be a much improved operating system with richer, better-designed features.",
+   "position": 5
+  },
+  {
+   "title": "uglendix: user-mode Glendix (Plan9/Linux)",
+   "url": "https://sr.ht/~arusekk/uglendix/",
+   "description": "Uglendix is the fourth (1, 2, 3) attempt at <strong>running Plan 9 userspace under Linux the kernel</strong>. Probably the easiest way to try it yourself is Docker.",
+   "position": 6
+  }
+ ],
+ "Harvey OS Plan 9 fork Go": [
+  {
+   "title": "Harvey OS \u00b7 GitHub",
+   "url": "https://github.com/Harvey-OS",
+   "description": "edwood Public <strong>Forked from rjkroege/edwood Go version of Plan9 Acme Editor</strong> Uh oh! There was an error while loading. Please reload this page.",
+   "position": 1
+  },
+  {
+   "title": "Plan 9 from Bell Labs - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plan_9_from_Bell_Labs",
+   "description": "\u2026of the Upas e-mail system, the <strong>Go compiler</strong>, Mercurial version control system support (and now also a git implementation), and other\u2026",
+   "position": 2
+  },
+  {
+   "title": "Building Go \u00b7 Harvey-OS/harvey Wiki \u00b7 GitHub",
+   "url": "https://github.com/Harvey-OS/harvey/wiki/Building-Go",
+   "description": "A distributed operating system. Contribute to <strong>Harvey-OS/harvey</strong> development by creating an account on GitHub.",
+   "position": 3
+  },
+  {
+   "title": "Harvey \u2013 An effort to provide a modern, distributed, 64-bit operating system | Hacker News",
+   "url": "https://news.ycombinator.com/item?id=15989697",
+   "description": "From what I read, <strong>it&#x27;s a Plan9 fork refreshed for modern build chains plus golang support</strong>. From floren&#x27;s comments, it sounds like the architecture is still Plan9.",
+   "position": 4
+  },
+  {
+   "title": "Harvey OS",
+   "url": "https://harvey-os.github.io/",
+   "description": "<strong>To ship (and, where necessary, implement from scratch) a useful Go-based userspace</strong>. To modernize existing C code as much as possible.",
+   "position": 5
+  },
+  {
+   "title": "Harvey, an operating system with Plan 9's shadow | by Federico Carrone | This is not a Monad tutorial | Medium",
+   "url": "https://medium.com/this-is-not-a-monad-tutorial/harvey-an-operating-system-with-plan-9-s-shadow-3081414e5f0b",
+   "description": "And our team is <strong>working to have Go ported to Harvey</strong> at this moment. We almost have Hello, world running.",
+   "position": 6
+  }
+ ],
+ "9front Plan 9 fork current maintenance 2024": [
+  {
+   "title": "Plan 9 from Bell Labs - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plan_9_from_Bell_Labs",
+   "description": "<strong>9front is a fork of Plan 9</strong>. It was started to remedy a perceived lack of devoted development resources inside Bell Labs, and has\u2026",
+   "position": 1
+  },
+  {
+   "title": "GitHub - 9front/9front: nightly synced mirror \u00b7 GitHub",
+   "url": "https://github.com/9front/9front",
+   "description": "nightly synced mirror. Contribute to <strong>9front/9front</strong> development by creating an account on GitHub.",
+   "position": 2
+  },
+  {
+   "title": "9FRONT.ORG THE PLAN FELL OFF",
+   "url": "https://9front.org/",
+   "description": "Only eight remote holes in the default install, in a heck of a long time!",
+   "position": 3
+  },
+  {
+   "title": "GitHub - henesy/awesome-plan9: A curated list of awesome Plan9-related documents, libraries, and software \u00b7 GitHub",
+   "url": "https://github.com/henesy/awesome-plan9",
+   "description": "Forks: <strong>9front - Fork</strong> featuring new protocols, file systems, and greatly expanded hardware support",
+   "position": 4
+  },
+  {
+   "title": "Plan9 has been forked: 9front | Hacker News",
+   "url": "https://news.ycombinator.com/item?id=2772718",
+   "description": "I&#x27;ve now got <strong>9front</strong> mostly up and running on qemu and my T60, thanks to devs fixing drivers on the fly while I passed along screenshots of error messages.",
+   "position": 5
+  },
+  {
+   "title": "plan9front - the front fell off - Google Project Hosting",
+   "url": "http://9front.org/googlecode.html",
+   "description": "What did we do: <strong>Major changes and new features added since the fork was started</strong>. Plan 9 from The People&#x27;s Front of Cat-v.org, a fork of the Plan 9 from Bell Labs operating system after\u2026",
+   "position": 6
+  }
+ ],
+ "v9fs 9p linux kernel module status": [
+  {
+   "title": "GitHub - chaos/v9fs: 9P kernel modules \u00b7 GitHub",
+   "url": "https://github.com/chaos/v9fs",
+   "description": "These versions were <strong>initially based on 2.6.38.5</strong>, but many patches were subsequently backported from newer kernels.",
+   "position": 1
+  },
+  {
+   "title": "v9fs: Plan 9 Resource Sharing for Linux \u2014 The Linux Kernel documentation",
+   "url": "https://www.kernel.org/doc/html/latest/filesystems/9p.html",
+   "description": "There are user and developer mailing lists available through the <strong>v9fs</strong> project on sourceforge (http://sourceforge.net/projects/v9fs).",
+   "position": 2
+  },
+  {
+   "title": "v9fs/README.md at master \u00b7 chaos/v9fs \u00b7 GitHub",
+   "url": "https://github.com/chaos/v9fs/blob/master/README.md",
+   "description": "<strong>These versions were initially based on 2.6.38.5</strong>, but many patches were subsequently backported from newer kernels.",
+   "position": 3
+  },
+  {
+   "title": "v9fs (Plan 9 wiki)",
+   "url": "https://9p.io/wiki/plan9/v9fs/index.html",
+   "description": "2.6 client working on x86 and PPC against u9fs, plan9ports, and Plan 9 file servers. <strong>Available in the 2.6 mainline kernel tree as of 2.6.14</strong>",
+   "position": 4
+  },
+  {
+   "title": "Thread: Re: [V9fs-developer] QEMU dies on any attempt to load a Linux kernel module when using a 9P rootfs | Plan 9 Resource Sharing for Linux",
+   "url": "https://sourceforge.net/p/v9fs/mailman/v9fs-developer/thread/D7F0E6B9-FA40-4E84-B4D3-C3AB7FA30C6D@gentoo.org/",
+   "description": "Re: [<strong>V9fs</strong>-developer] QEMU dies on any attempt to load a <strong>Linux kernel module</strong> when using a 9P rootfs From: Christopher C. &lt;co...@co...&gt; - 2013-11-26 15:17:05",
+   "position": 5
+  },
+  {
+   "title": "GitHub - adk9/9p-sac: Standalone version of Linux 9P Modules \u00b7 GitHub",
+   "url": "https://github.com/adk9/9p-sac",
+   "description": "<strong>A Linux version of the 9p server is now maintained under the npfs project on sourceforge</strong> (http://sourceforge.net/projects/npfs).",
+   "position": 6
+  }
+ ],
+ "diod 9P server Linux distributed io daemon": [
+  {
+   "title": "GitHub - chaos/diod: Distributed I/O Daemon - a 9P file server \u00b7 GitHub",
+   "url": "https://github.com/chaos/diod",
+   "description": "start the server: $ <strong>diod --listen=127.0.0.1:9000</strong> --no-auth --export=/home/bob Listening on 127.0.0.1:9000 Only bob can attach and access files as bob\u2026",
+   "position": 1
+  },
+  {
+   "title": "diod/protocol.md at master \u00b7 chaos/diod \u00b7 GitHub",
+   "url": "https://github.com/chaos/diod/blob/master/protocol.md",
+   "description": "<strong>Distributed I/O Daemon - a 9P file server</strong>. Contribute to chaos/diod development by creating an account on GitHub.",
+   "position": 2
+  },
+  {
+   "title": "GitHub - azmodb/diod-src: Distributed I/O Daemon - a 9P file server \u00b7 GitHub",
+   "url": "https://github.com/azmodb/diod-src",
+   "description": "Although the kernel client supports several 9P variants, <strong>diod only supports 9P2000.L</strong>, and only in its feature-complete form, as it appeared in 2.6.38.",
+   "position": 3
+  },
+  {
+   "title": "GitHub - Rudd-O/diod: Distributed I/O Daemon - a 9P file server \u00b7 GitHub",
+   "url": "https://github.com/Rudd-O/diod",
+   "description": "<strong>diod</strong> is a multi-threaded, user space file <strong>server</strong> that speaks 9P2000.L protocol.",
+   "position": 4
+  },
+  {
+   "title": "GitHub - garlick/diod: Distributed I/O Daemon - a 9P file server \u00b7 GitHub",
+   "url": "https://github.com/garlick/diod",
+   "description": "Although the kernel client supports several 9P variants, <strong>diod only supports 9P2000.L</strong>, and only in its feature-complete form, as it appeared in 2.6.38.",
+   "position": 5
+  },
+  {
+   "title": "GitHub - khaneliman/diod: Distributed I/O Daemon - a 9P file server \u00b7 GitHub",
+   "url": "https://github.com/khaneliman/diod",
+   "description": "start the server: $ <strong>diod --listen=127.0.0.1:9000 --no-auth --export=/home/bob</strong> Listening on 127.0.0.1:9000 Only bob can attach and access files as bob\u2026",
+   "position": 6
+  }
+ ],
+ "9pfuse 9mount FUSE 9P client": [
+  {
+   "title": "GitHub - aperezdc/9pfuse: FUSE-based 9P client from the Plan9 Port project, standalone version \u00b7 GitHub",
+   "url": "https://github.com/aperezdc/9pfuse",
+   "description": "This is a standalone version of <strong>9pfuse, a FUSE client for the 9P protocol</strong> as included in Plan9 Port.",
+   "position": 1
+  },
+  {
+   "title": "9pfuse(4) - Plan 9 from User Space",
+   "url": "https://9fans.github.io/plan9port/man/man4/9pfuse.html",
+   "description": "NAME 9pfuse \u2013 mount 9P service via FUSE SYNOPSIS 9pfuse [ \u2212D ] [ \u2212A t ] [ \u2212a aname ] addr mtpt DESCRIPTION <strong>9pfuse mounts the 9P service running at addr onto mtpt using the FUSE user-level</strong>\u2026",
+   "position": 2
+  },
+  {
+   "title": "9pfuse",
+   "url": "https://software.opensuse.org/package/9pfuse",
+   "description": "<strong>9pfuse is a FUSE based 9P client</strong> from the Plan9 Port project. It allows mounting Plan 9 file systems via the 9P protocol.",
+   "position": 3
+  },
+  {
+   "title": "Github",
+   "url": "https://9fans.github.io/usr/local/plan9/src/cmd/9pfuse/main.c",
+   "description": "/ * 9P to FUSE translator. <strong>Acts as FUSE server, 9P client</strong>. * Mounts 9P servers via FUSE kernel module.",
+   "position": 4
+  },
+  {
+   "title": "9pfuse/README.md at master \u00b7 aperezdc/9pfuse \u00b7 GitHub",
+   "url": "https://github.com/aperezdc/9pfuse/blob/master/README.md",
+   "description": "This is a standalone version of <strong>9pfuse, a FUSE client for the 9P protocol</strong> as included in Plan9 Port.",
+   "position": 5
+  },
+  {
+   "title": "9pfuse/main.c at master \u00b7 aperezdc/9pfuse \u00b7 GitHub",
+   "url": "https://github.com/aperezdc/9pfuse/blob/master/main.c",
+   "description": "<strong>FUSE-based 9P client from the Plan9 Port project</strong>, standalone version - 9pfuse/main.c at master \u00b7 aperezdc/9pfuse",
+   "position": 6
+  }
+ ],
+ "Linux namespaces inspired by Plan 9 Al Viro": [
+  {
+   "title": "Linux namespaces - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Linux_namespaces",
+   "description": "<strong>Linux namespaces were heavily inspired by the wider namespace functionality utilized throughout the Plan 9</strong> from Bell Labs operating system, which treated everything as a file\u2026",
+   "position": 1
+  },
+  {
+   "title": "history - What aspects of Plan 9 have made their way into Unix? - Unix & Linux Stack Exchange",
+   "url": "https://unix.stackexchange.com/questions/8337/what-aspects-of-plan-9-have-made-their-way-into-unix",
+   "description": "This paper claims that <strong>Plan 9 inspired the &quot;mount/filesystem namespace</strong>&quot;. The /proc filesystem appears to have come to Plan 9 from 8th Edition Unix\u2026",
+   "position": 2
+  },
+  {
+   "title": "6 genius ideas Linux stole from the legendary operating systems that came before it",
+   "url": "https://www.howtogeek.com/genius-ideas-linux-stole-from-legendary-operating-systems-came-before-it/",
+   "description": "In November 2000, kernel developer Al <strong>Viro proposed Plan 9-style per-process namespaces for Linux</strong>.",
+   "position": 3
+  },
+  {
+   "title": "Software:Linux namespaces - HandWiki",
+   "url": "https://handwiki.org/wiki/Software:Linux_namespaces",
+   "description": "<strong>Linux namespaces were heavily inspired by the wider namespace functionality utilized throughout the Plan 9</strong> from Bell Labs operating\u2026",
+   "position": 4
+  },
+  {
+   "title": "Linux namespaces \u2014 Grokipedia",
+   "url": "https://grokipedia.com/page/Linux_namespaces",
+   "description": "\u2026isolating filesystem views and enabling chroot-like environments with greater flexibility, <strong>inspired by Plan 9&#x27;s per-process namespaces</strong>.",
+   "position": 5
+  },
+  {
+   "title": "GitHub - casey/9x: Plan 9 for Unix \u00b7 GitHub",
+   "url": "https://github.com/casey/9x",
+   "description": "9x was chosen because it&#x27;s short and implies some combination of <strong>Plan 9</strong> and unix.",
+   "position": 6
+  }
+ ],
+ "9base suckless Plan 9 tools unix": [
+  {
+   "title": "9base - tools | suckless.org software that sucks less",
+   "url": "https://tools.suckless.org/9base/",
+   "description": "<strong>9base is a port of various original Plan 9 tools for Unix</strong>, based on plan9port. It also contains the Plan 9 libc, libbio, libregexp, libfmt and libutf.",
+   "position": 1
+  },
+  {
+   "title": "README - 9base - revived minimalist port of Plan 9 userland to Unix",
+   "url": "https://git.suckless.org/9base/file/README.html",
+   "description": "1 Abstract 2 -------- 3 <strong>This is a port of various original Plan 9 tools for Unix</strong>, based on 4 plan9port. See the LICENSE file for license details.",
+   "position": 2
+  },
+  {
+   "title": "index.md - sites - public wiki contents of suckless.org",
+   "url": "https://git.suckless.org/sites/file/tools.suckless.org/9base/index.md.html",
+   "description": "1 9base 2 ===== 3 <strong>9base is a port of various original Plan 9 tools for Unix</strong>, based on 4 [plan9port](http://swtch.com/plan9port/).",
+   "position": 3
+  },
+  {
+   "title": "FreshPorts -- devel/9base: Port of various original plan9 tools",
+   "url": "https://www.freshports.org/devel/9base/",
+   "description": "<strong>9base is a port of following original Plan 9 userland tools to Unix</strong>: awk, basename, bc, cat, cleanname, date, dc, echo, grep, mk, rc, sed, seq, sleep, sort, tee, test, touch\u2026",
+   "position": 4
+  },
+  {
+   "title": "added some tweaks - 9base - revived minimalist port of Plan 9 userland to Unix",
+   "url": "https://git.suckless.org/9base/commit/c5ba8cfeb807114e3cd9fd5ba7c3bc0884e1abad.html",
+   "description": "<strong>Plan 9 tools for Unix</strong>, based on -plan9port , mk-with-libs.tgz , and wmii . See the LICENSE -file for license details.",
+   "position": 5
+  },
+  {
+   "title": "plan9ish.c - 9base - revived minimalist port of Plan 9 userland to Unix",
+   "url": "http://git.suckless.org/9base/file/rc/plan9ish.c.html",
+   "description": "9base <strong>revived minimalist port of Plan 9 userland to Unix</strong> \u00b7 git clone git://git.suckless.org/9base",
+   "position": 6
+  }
+ ],
+ "Inferno operating system Plan 9 successor Vita Nuova": [
+  {
+   "title": "Inferno (operating system) - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inferno_(operating_system)",
+   "description": "Inferno was <strong>based on the experience gained with Plan 9 from Bell Labs</strong>, and the further research of Bell Labs into operating systems\u2026",
+   "position": 1
+  },
+  {
+   "title": "Inferno Operating System",
+   "url": "https://www.operating-system.org/betriebssystem/_english/bs-inferno.htm",
+   "description": "<strong>Inferno was developed as a successor of the operating system Plan 9</strong> with the help of Dennis Ritchie and Ken Thompson as well as different one employees in the Bell Labs computing Sciences\u2026",
+   "position": 2
+  },
+  {
+   "title": "InferNode gives Bell Labs' Inferno OS a 64-bit second wind",
+   "url": "https://www.theregister.com/os-platforms/2026/11/24/infernode-gives-bell-labs-inferno-os-a-64-bit-second-wind/5311704",
+   "description": "<strong>Plan 9&#x27;s successor</strong> finds a new role containing AI agents, though its developer says those features are optional",
+   "position": 3
+  },
+  {
+   "title": "Plan 9 from Bell Labs - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plan_9_from_Bell_Labs",
+   "description": "<strong>Vita Nuova Holdings has held the rights to Inferno since 2000</strong> and Inferno is currently maintained by Charles Forsyth who now sits on the\u2026",
+   "position": 4
+  },
+  {
+   "title": "The History of Inferno OS, From Bell Labs to Vita Nuova - hexaitos.com",
+   "url": "https://hexaitos.com/inferno/04-from-the-deepest-depths-of-hell/",
+   "description": "That\u2019s where I first met Plan 9 and then, even more intriguingly, its <strong>successor Inferno</strong>.",
+   "position": 5
+  },
+  {
+   "title": "Inferno OS",
+   "url": "https://www.vitanuova.com/inferno/",
+   "description": "\u2026Windows NT/2000/XP Irix Linux MacOS X FreeBSD <strong>Solaris Plan 9</strong> Supported Architectures ARM (ARM32, Thumb) Intel x86 (386 &amp; higher) PowerPC SPARC Inferno also runs as a plug-in under\u2026",
+   "position": 6
+  }
+ ],
+ "Plan 9 plumber message routing Unix implementation": [
+  {
+   "title": "the plumber",
+   "url": "https://doc.cat-v.org/plan_9/4th_edition/papers/plumb",
+   "description": "The plumber is implemented as a Plan 9 file server [Pike93]; <strong>programs send messages by writing them to the plumber\u2019s file /mnt/plumb/send, and receive messages by reading them from ports</strong>\u2026",
+   "position": 1
+  },
+  {
+   "title": "/usr/web/sources/plan9/sys/doc/plumb.ms - Plan 9 from Bell Labs",
+   "url": "https://plan9.io/sources/plan9/sys/doc/plumb.ms",
+   "description": "The plumber is implemented as a Plan 9 file server [Pike93]; \u00b7 <strong>programs send messages by writing them to the plumber&#x27;s file</strong>",
+   "position": 2
+  },
+  {
+   "title": "Plumbing and Other Utilities",
+   "url": "https://plan9.io/sys/doc/plumb.html",
+   "description": "The plumber is implemented as a Plan 9 file server [Pike93]; <strong>programs send messages by writing them to the plumber\u2019s file /mnt/plumb/send, and receive messages by reading them from ports</strong>\u2026",
+   "position": 3
+  },
+  {
+   "title": "Using plumbing (Plan 9 wiki)",
+   "url": "https://9p.io/wiki/plan9/using_plumbing/index.html",
+   "description": "<strong>Plumbing is a mechanism for passing messages between applications</strong>. It has a customizable set of rules (see plumb(6)) to process incoming messages and dispatch them to target applications.",
+   "position": 4
+  },
+  {
+   "title": "plumber(4) - Plan 9 from User Space",
+   "url": "https://9fans.github.io/plan9port/man/man4/plumber.html",
+   "description": "Programs use fswrite (see 9pclient(3)) to deliver <strong>messages</strong> to the send file, and fsread to receive them from the corresponding port.",
+   "position": 5
+  },
+  {
+   "title": "Plan 9 /sys/man/4/plumber",
+   "url": "https://www.plan9foundation.org/magic/man2html/4/plumber",
+   "description": "Programs use write (see read(2)) to deliver <strong>messages</strong> to the send file, and read(2) to receive them from the corresponding port.",
+   "position": 6
+  }
+ ],
+ "factotum Plan 9 authentication agent Linux": [
+  {
+   "title": "Security in Plan 9",
+   "url": "https://9p.io/sys/doc/auth.html",
+   "description": "The centerpiece of the new architecture is an <strong>agent, called factotum</strong>, that handles the user\u2019s keys and negotiates all security interactions with system services and applications.",
+   "position": 1
+  },
+  {
+   "title": "Plan 9 /sys/man/4/factotum",
+   "url": "https://9p.io/magic/man2html/4/factotum",
+   "description": "<strong>Factotum is a user\u2013level file system that acts as the authentication agent for a user</strong>. It does so by managing a set of keys.",
+   "position": 2
+  },
+  {
+   "title": "factotum(4) - Plan 9 from User Space",
+   "url": "https://9fans.github.io/plan9port/man/man4/factotum.html",
+   "description": "DESCRIPTION <strong>Factotum is a user-level file system that acts as the authentication agent for a user</strong>. It does so by managing a set of keys.",
+   "position": 3
+  },
+  {
+   "title": "Plan 9 Authentication in Linux Ashwin Ganti \u2217 Google Inc. aganti@google.com",
+   "url": "https://research.google.com/pubs/archive/34433.pdf",
+   "description": "<strong>Authentication in Plan 9 is centered around</strong> a <strong>per user agent called factotum</strong> following the lead of the",
+   "position": 4
+  },
+  {
+   "title": "factotum(4) \u2014 the Plan 9 manual",
+   "url": "https://man2.aiju.de/4/factotum",
+   "description": "<strong>factotum</strong>, fgui \u2013 <strong>authentication agent</strong> \u00b7 Factotum is a user-level file system that acts as the authentication agent for a user.",
+   "position": 5
+  },
+  {
+   "title": "/usr/web/sources/plan9/sys/man/4/factotum - Plan 9 from Bell Labs",
+   "url": "https://plan9.io/sources/plan9/sys/man/4/factotum",
+   "description": "<strong>By default when factotum starts it looks</strong> for a \u00b7 Copyright \u00a9 2021 Plan 9 Foundation. Distributed under the MIT License. Download the Plan 9 distribution.",
+   "position": 6
+  }
+ ],
+ "Plan 9 /net network filesystem Linux FUSE implementation": [
+  {
+   "title": "v9fs: Plan 9 Resource Sharing for Linux \u2014 The Linux Kernel documentation",
+   "url": "https://www.kernel.org/doc/html/latest/filesystems/9p.html",
+   "description": "v9fs is a Unix implementation of the Plan <strong>9 9p remote filesystem protocol</strong>. Contents Development process Submitting patches Code of conduct Maintainer handbook All development-process\u2026",
+   "position": 1
+  },
+  {
+   "title": "A filesystem from Plan 9 space [LWN.net]",
+   "url": "https://lwn.net/Articles/137439/",
+   "description": "It could thus be used in a similar way as the <strong>filesystems</strong> in user space (<strong>FUSE</strong>) mechanism currently being considered for merging.",
+   "position": 2
+  },
+  {
+   "title": "The Organization of Networks in Plan 9",
+   "url": "https://9p.io/sys/doc/net/net.html",
+   "description": "<strong>The entry for the network specifies the IP mask, file system, and authentication server for all systems on the network</strong>. Each subnetwork specifies its default IP gateway.",
+   "position": 3
+  },
+  {
+   "title": "v9fs: Plan 9 Resource Sharing for Linux \u2014 The Linux Kernel documentation",
+   "url": "https://docs.kernel.org/filesystems/9p.html",
+   "description": "v9fs is a Unix <strong>implementation</strong> of the <strong>Plan 9</strong> 9p remote filesystem protocol. Working with the development community \u00b7 Development process Submitting patches Code of conduct Maintainer\u2026",
+   "position": 4
+  },
+  {
+   "title": "GitHub - casey/9x: Plan 9 for Unix \u00b7 GitHub",
+   "url": "https://github.com/casey/9x",
+   "description": "<strong>An attempt to bring Plan 9-style namespaces to unix as a FUSE file system</strong>. basic features: A bind command that maps one name to another.",
+   "position": 5
+  },
+  {
+   "title": "Architectural overview of Plan 9 Stijn van Drongelen Mar\u00b4\u0131a Hern\u00b4andez Johannes",
+   "url": "https://ondoc.logand.com/d/5736/pdf",
+   "description": "The first one is a <strong>module into the Linux kernel, called FUSE (Filesystem in Userspace) [Fuse]</strong>. This module allows to expose a tree of files as normal files in the system.",
+   "position": 6
+  }
+ ],
+ "acme rio Plan 9 window manager Linux plan9port": [
+  {
+   "title": "r/plan9 on Reddit: Running Rio on Plan9Port in Linux",
+   "url": "https://www.reddit.com/r/plan9/comments/s10785/running_rio_on_plan9port_in_linux/",
+   "description": "The last line of that file should be something like: /<strong>usr/local/plan9/bin/rio -term xterm -virtuals</strong> 4.",
+   "position": 1
+  },
+  {
+   "title": "rio(1) - Plan 9 from User Space",
+   "url": "https://9fans.github.io/plan9port/man/man1/rio.html",
+   "description": "NAME rio \u2013 rio-like <strong>Window Manager</strong> for X \u00b7 SYNOPSIS rio [ \u2013font fontname ] [ \u2013grey ] [ \u2013s ] [ \u2013term termprog ] [ \u2013version ] [ \u2013virtuals num ] [ exit | restart ] xshove [ name rectangle ]",
+   "position": 2
+  },
+  {
+   "title": "Plan 9 -> Linux",
+   "url": "https://asyncial.github.io/plan-9-linux/",
+   "description": "Ports: <strong>Plan 9 from User Space (plan9port): A port of most of the Plan 9 userland</strong>. 9base: Based on plan9port, but seems to be more minimal (and less maintained).",
+   "position": 3
+  },
+  {
+   "title": "acme(1) - Plan 9 from User Space",
+   "url": "https://9fans.github.io/plan9port/man/man1/acme.html",
+   "description": "\u2026by acme; these are discussed in acme(4). <strong>Any named files are read into acme windows before acme accepts input</strong>.",
+   "position": 4
+  },
+  {
+   "title": "Plan 9 Desktop Guide - PSPodcasting",
+   "url": "https://pspodcasting.net/dan/blog/2019/plan9_desktop.html",
+   "description": "To run a full Plan 9 shell, using Plan9Port commands instead of the UNIX equivalents, either <strong>run 9 acme</strong>, execute win in it and run 9 rc. Or run 9 9term, then run 9 rc.",
+   "position": 5
+  },
+  {
+   "title": "Rio Window Manager | 9fans/plan9port | DeepWiki",
+   "url": "https://deepwiki.com/9fans/plan9port/3.3-rio-window-manager",
+   "description": "This page documents the <strong>rio X11 window manager located</strong> at src/cmd/rio/.",
+   "position": 6
+  }
+ ],
+ "WSL2 9p file sharing protocol": [
+  {
+   "title": "linux - Windows 10 WSL: mount creates 9p filesystem instead of drvfs - Super User",
+   "url": "https://superuser.com/questions/1643551/windows-10-wsl-mount-creates-9p-filesystem-instead-of-drvfs",
+   "description": "Yes, when you mount a Windows drive in WSL version 2, <strong>it uses the 9P protocol</strong>. This is a big change from version 1, which used drvfs.",
+   "position": 1
+  },
+  {
+   "title": "Windows WSL2 I/O Performance Benchmarking: 9P vs Samba File Systems | by Allen Kuo (kwyshell) | Medium",
+   "url": "https://allenkuo.medium.com/windows-wsl2-i-o-performance-benchmarking-9p-vs-samba-file-systems-cf2559be41ac",
+   "description": "\u2026WSL2 Implementation Limitations: <strong>Microsoft\u2019s implementation of the 9P protocol may have bottlenecks, especially in write operations and</strong>\u2026",
+   "position": 2
+  },
+  {
+   "title": "9P: Windows internals definition | Windows Internals",
+   "url": "https://www.windowsinternals.app/glossary/9p",
+   "description": "<strong>9P</strong>: The network file-system <strong>protocol WSL2</strong> uses to share files between the Windows host and the Linux guest.",
+   "position": 3
+  },
+  {
+   "title": "File System Integration | MicrosoftDocs/WSL | DeepWiki",
+   "url": "https://deepwiki.com/MicrosoftDocs/WSL/4.1-file-system-integration",
+   "description": "To allow Windows applications to access Linux files, <strong>WSL 2 runs a Plan 9 (9P) file server inside the Linux VM</strong>.",
+   "position": 4
+  },
+  {
+   "title": "WSL2 Broken Down | Proxmox Support Forum",
+   "url": "https://forum.proxmox.com/threads/wsl2-broken-down.171914/",
+   "description": "Function: <strong>The Linux kernel&#x27;s file I/O request is converted into a 9P network request</strong>.",
+   "position": 5
+  },
+  {
+   "title": "windows subsystem for linux - What is this weird process I see in WSL called \u201cplan9?\u201d - Super User",
+   "url": "https://superuser.com/questions/1749690/what-is-this-weird-process-i-see-in-wsl-called-plan9",
+   "description": "Yes; It&#x27;s normal. <strong>Plan 9 is Plan 9 file server also known as 9P protocol file server and allows Windows to access the files contained within WSL2</strong>.",
+   "position": 6
+  }
+ ],
+ "Redox OS URL scheme everything is a file": [
+  {
+   "title": "Redox: An operating system in Rust [LWN.net]",
+   "url": "https://lwn.net/Articles/979524/",
+   "description": "<strong>Redox is designed around the concept that &quot;everything is a URL</strong>&quot;, a generalization of the &quot;everything is a file&quot; approach of Unix.",
+   "position": 1
+  },
+  {
+   "title": "Architecture Overview | redox-os/book | DeepWiki",
+   "url": "https://deepwiki.com/redox-os/book/1.2-architecture-overview",
+   "description": "<strong>Redox</strong> implements the &quot;<strong>Everything is a File</strong>&quot; paradigm through a system called schemes.",
+   "position": 2
+  },
+  {
+   "title": "\"Everything is a File\" - The Redox Operating System",
+   "url": "https://doc.redox-os.org/book/everything-is-a-file.html",
+   "description": "Since each &quot;scheme provider&quot; is free to interpret the path in its own way, <strong>new schemes can be created as needed for each type of resource</strong>.",
+   "position": 3
+  },
+  {
+   "title": "Redox: a Rust-based microkernel [LWN.net]",
+   "url": "https://lwn.net/Articles/682591/",
+   "description": "In Redox, <strong>everything is a URL (or, really, a URI)</strong>, which means that the API is based on using URLs to access local and remote resources: files, networking protocols and sites\u2026",
+   "position": 4
+  },
+  {
+   "title": "r/Redox - Will \"everything is a URL\" reduce compatibility with native Linux programs?",
+   "url": "https://www.reddit.com/r/Redox/comments/c269ff/will_everything_is_a_url_reduce_compatibility/",
+   "description": "I&#x27;m not a Redox developer but this page of the Redox Book mentions that <strong>scheme-less URLs will default to the file: scheme</strong> for compatibility reasons.",
+   "position": 5
+  },
+  {
+   "title": "Programming for Redox OS - DEV Community",
+   "url": "https://dev.to/legolord208/programming-for-redox-os-4124",
+   "description": "<strong>It follows the tradition of having everything be a URL</strong>. Schemes are dead simple and super awesome.",
+   "position": 6
+  }
+ ],
+ "GNU Hurd translators everything is a file server": [
+  {
+   "title": "translator",
+   "url": "https://www.gnu.org/software/hurd/hurd/translator.html",
+   "description": "In the Hurd, a <strong>translator is a server that is additionally attached to a filesystem node</strong>.",
+   "position": 1
+  },
+  {
+   "title": "Translators",
+   "url": "https://www.gnu.org/software/hurd/hurd/documentation/translators.html",
+   "description": "In other words, a <strong>translator is a Hurd server</strong> which provides the basic filesystem interface.",
+   "position": 2
+  },
+  {
+   "title": "Debian GNU/Hurd --- Documentation - Translators",
+   "url": "https://www.debian.org/ports/hurd/hurd-doc-translator",
+   "description": "In other words, a <strong>translator is a Hurd server which provides the basic filesystem interface</strong>.",
+   "position": 3
+  },
+  {
+   "title": "Hurd Reference Manual: 5. Files",
+   "url": "https://www.gnu.org/software/hurd/doc/hurd_6.html",
+   "description": "The Hurd filesystem allows you to set translators on any file or directory that you own. A translator is any <strong>Hurd server</strong> which provides the basic filesystem interface.",
+   "position": 4
+  },
+  {
+   "title": "Hurd Reference Manual: Files",
+   "url": "http://gnu.ist.utl.pt/software/hurd/doc/hurd_6.html",
+   "description": "The Hurd filesystem allows you to set translators on any file or directory that you own. <strong>A translator is any Hurd server</strong> which provides the basic filesystem interface.",
+   "position": 5
+  },
+  {
+   "title": "Hurd Reference Manual: 5. Files",
+   "url": "http://www.soft-info.org/hurd_6.html",
+   "description": "The Hurd filesystem allows you to set translators on any file or directory that you own. <strong>A translator is any Hurd server</strong> which provides the basic filesystem interface.",
+   "position": 6
+  }
+ ],
+ "Fuchsia component namespaces capabilities filesystem": [
+  {
+   "title": "Fuchsia Namespaces",
+   "url": "https://fuchsia.dev/fuchsia-src/concepts/process/namespaces",
+   "description": "Unlike other operating systems, <strong>Fuchsia does not have a &quot;root filesystem</strong>&quot;. As described earlier, namespaces are defined per-component rather than globally or per-process.",
+   "position": 1
+  },
+  {
+   "title": "Fuchsia - Fuchsia Namespaces",
+   "url": "https://fuchsia.googlesource.com/fuchsia/+/684a63d58857718e83c4feaacfdb2bca638834d4/docs/concepts/process/namespaces.md",
+   "description": "<strong>A filesystem is simply a component that publishes file-like objects from someone else&#x27;s namespace</strong>. Protocols are accessed through namespaces.",
+   "position": 2
+  },
+  {
+   "title": "docs/concepts/process/namespaces.md - fuchsia - Git at Google",
+   "url": "https://fuchsia.googlesource.com/fuchsia/+show/6697568849879512cc8452e84c2db4c0da200466/docs/concepts/process/namespaces.md",
+   "description": "Unlike other operating systems, <strong>Fuchsia does not have a &quot;root filesystem</strong>&quot;. As described earlier, namespaces are defined per-component rather than",
+   "position": 3
+  },
+  {
+   "title": "docs/concepts/framework/namespaces.md - fuchsia - Git at Google",
+   "url": "https://fuchsia.googlesource.com/fuchsia/+show/refs/heads/sandbox/markdittmer/debugging-rac-paging/docs/concepts/framework/namespaces.md",
+   "description": "Filesystems make files available in namespaces. A filesystem is simply a component which publishes file-like objects which \u00b7 are <strong>included in someone else&#x27;s namespace</strong>.",
+   "position": 4
+  },
+  {
+   "title": "Fuchsia - Storage capabilities",
+   "url": "https://fuchsia.googlesource.com/fuchsia/+/HEAD/docs/concepts/components/v2/capabilities/storage.md",
+   "description": "<strong>Storage capabilities allocate per-component isolated storage within a filesystem directory</strong>. Different storage capabilities may be backed by different filesystems.",
+   "position": 5
+  },
+  {
+   "title": "Capabilities \u00a0|\u00a0 Fuchsia",
+   "url": "https://fuchsia.dev/fuchsia-src/concepts/components/v2/capabilities",
+   "description": "storage \u00b7 <strong>A writable filesystem directory that is isolated to the component using it</strong>. \u00b7 components",
+   "position": 6
+  }
+ ],
+ "plan10 linux distro plan 9 concepts": [
+  {
+   "title": "r/plan9 on Reddit: Concepts from Plan9 that are or easly can be ported on Linux",
+   "url": "https://www.reddit.com/r/plan9/comments/1136nsd/concepts_from_plan9_that_are_or_easly_can_be/",
+   "description": "<strong>bind mounts</strong> \u00b7 Fusefs \u00b7 ProcFS \u00b7 union mounts \u00b7 plumber via ~/.mailcap: https://www.desy.de/web/mosaic/mailcap.html",
+   "position": 1
+  },
+  {
+   "title": "Plan 9 from Bell Labs - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plan_9_from_Bell_Labs",
+   "description": "\u2026Science Research Center (CSRC) at Bell Labs in the mid-1980s, <strong>built on the UNIX concepts</strong> first developed there in the late 1960s.",
+   "position": 2
+  },
+  {
+   "title": "Plan 9 from Bell Labs",
+   "url": "https://9p.io/plan9/",
+   "description": "<strong>Plan 9</strong> from Bell Labs, an open-source distributed system from the creators of Unix. Copyright \u00a9 2026 Plan 9 Foundation. All Rights Reserved. Comments to webmaster@9p.io.",
+   "position": 3
+  },
+  {
+   "title": "Plan 9 - InstallGentoo Wiki v2",
+   "url": "https://igwiki.lyci.de//wiki/Plan_9",
+   "description": "The <strong>concept</strong> of network transparency was one of the most important factors in the design of <strong>Plan 9</strong>.",
+   "position": 4
+  },
+  {
+   "title": "So, why Plan 9? | Hacker News",
+   "url": "https://news.ycombinator.com/item?id=1782504",
+   "description": "There are some very interesting <strong>concepts in Plan 9</strong> that <strong>linux</strong> could have taken advantage of though.",
+   "position": 5
+  },
+  {
+   "title": "The Unix Spirit set Free: Plan 9 from Bell Labs Uriel uriel@cat-v.org",
+   "url": "https://docs.huihoo.com/plan9/Plan9.pdf",
+   "description": "<strong>\u08ab*Everything is a file tree</strong> ( file system ): All resources are named and accessed \u00b7 like files in a hierarchical file system. No files are more special than others.",
+   "position": 6
+  }
+ ],
+ "Plan 9 rfork CLONE_NEWNS CLONE_NEWUSER linux": [
+  {
+   "title": "clone(2) - Linux manual page",
+   "url": "https://man7.org/linux/man-pages/man2/clone.2.html",
+   "description": "EINVAL Both CLONE_FS and <strong>CLONE_NEWNS were specified in the flags mask</strong>. EINVAL (since Linux 3.9) Both CLONE_NEWUSER and CLONE_FS were specified in the flags mask.",
+   "position": 1
+  },
+  {
+   "title": "rfork(3) - Plan 9 from User Space",
+   "url": "https://9fans.github.io/plan9port/man/man3/rfork.html",
+   "description": "NAME <strong>rfork</strong> \u2013 manipulate process state SYNOPSIS #include &lt;u.h&gt; #include &lt;libc.h&gt; int rfork(int flags) DESCRIPTION Rfork is a partial implementation of the <strong>Plan 9</strong> system call.",
+   "position": 2
+  },
+  {
+   "title": "unshare(2) \u2014 Arch manual pages",
+   "url": "https://man.archlinux.org/man/unshare.2.en",
+   "description": "<strong>CLONE_NEWNS: This flag has the same effect as the clone(2) CLONE_NEWNS flag</strong>. Unshare the mount namespace, so that the calling process has a private copy of its namespace which is not\u2026",
+   "position": 3
+  },
+  {
+   "title": "unshare(2) - Linux manual page",
+   "url": "https://www.man7.org/linux/man-pages/man2/unshare.2.html",
+   "description": "DESCRIPTION top: <strong>CLONE_NEWUSER requires that the calling process is not</strong> \u00b7 threaded; specifying CLONE_NEWUSER automatically implies CLONE_THREAD. Since Linux 3.9, CLONE_NEWUSER also",
+   "position": 4
+  },
+  {
+   "title": "fork page from Section 2 of the plan 9 manual",
+   "url": "http://man.cat-v.org/plan_9/2/fork",
+   "description": "man(1) Manual page archive \u00b7 FORK(2) FORK(2) NAME fork, <strong>rfork</strong> - manipulate process resources SYNOPSIS #include &lt;u.h&gt; #include &lt;libc.h&gt; int fork(void) int rfork(int flags) DESCRIPTION\u2026",
+   "position": 5
+  },
+  {
+   "title": "On a related note, the Plan 9 system call rfork() gives a system call by which y... | Hacker News",
+   "url": "https://news.ycombinator.com/item?id=863939",
+   "description": "Rather than having processes and threads as two distinct things in the system, then, <strong>Plan 9</strong> provides a general process-creation primitive that permits the creation of\u2026",
+   "position": 6
+  }
+ ]
+}

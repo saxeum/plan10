@@ -1,0 +1,49 @@
+URL: https://archlinux.org/packages/extra/x86_64/plan9port/
+TITLE: 🐴 Arch Linux - plan9port 20261127-1 (x86_64)
+
+Arch Linux
+Home Packages Forums Wiki GitLab Security AUR Download
+plan9port 20261127-1
+Package Actions
+Source Files / View Changes
+Bug Reports / Add New Bug
+Search Wiki / Manual Pages
+Security Issues
+Download From Mirror
+Architecture:	x86_64
+Repository:	Extra
+Description:	Ports of applications from Plan 9
+Upstream URL:	https://9fans.github.io/plan9port/
+License(s):	custom
+Provides:	plan9
+Reverse Conflicts:	9base, acme
+Maintainers:	Alexander Rødseth
+
+Package Size:	21.8 MB
+Installed Size:	82.6 MB
+Last Packager:	Alexander Rødseth
+Build Date:	2026-12-02 19:14 UTC
+Signed By:	Alexander Rødseth
+Signature Date:	2026-12-02 21:05 UTC
+Last Updated:	2026-12-02 21:07 UTC
+Dependencies (6)
+fontconfig
+fuse2
+libxt
+xorg-server
+gendesk (make)
+git (make)
+Required By (0)
+Package Contents
+
+View the file list for plan9port
+
+Links to so-names
+
+View the soname list for plan9port
+
+Copyright © 2002-2026 Judd Vinet, Aaron Griffin and Levente Polyák.
+
+The Arch Linux name and logo are recognized trademarks. Some rights reserved.
+
+The registered trademark Linux® is used pursuant to a sublicense from LMI, the exclusive licensee of Linus Torvalds, owner of the mark on a world-wide basis.

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Rebuild ./index from catalog/*.md frontmatter. Columns: slug surface verified intent
+set -euo pipefail
+cd "$(dirname "$0")"
+field() { # value of frontmatter key $2 in file $1; strip quotes
+  awk -v k="$2" '
+    { i=index($0,"="); if(i==0) next
+      key=substr($0,1,i-1); gsub(/^[ \t]+|[ \t]+$/,"",key)
+      if(key!=k) next
+      v=substr($0,i+1); gsub(/^[ \t]+|[ \t]+$/,"",v)
+      gsub(/^"|"$/,"",v); print v; exit }' "$1"
+}
+{
+  printf '%-30s %-10s %-12s %s\n' SLUG SURFACE VERIFIED INTENT
+  for f in catalog/*.md; do
+    [ -e "$f" ] || continue
+    intent=$(field "$f" intent); intent=${intent:0:52}
+    printf '%-30s %-10s %-12s %s\n' \
+      "$(basename "$f" .md)" "$(field "$f" surface)" "$(field "$f" verified)" "$intent"
+  done
+} > index

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" font-family="JetBrains Mono, ui-monospace, 'Nimbus Mono PS', 'Courier New', monospace">
+<rect width="900" height="640" fill="#020617"/>
+<rect width="900" height="640" fill="url(#grid)"/>
+
+<defs>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+  </pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<text x="40" y="52" fill="#e2e8f0" font-size="22" font-weight="700">plan10 — system stack</text>
+<text x="40" y="76" fill="#94a3b8" font-size="12">plan10 is the layer; plan9port + the 9P stack are declared prerequisites</text>
+<circle cx="860" cy="46" r="6" fill="#34d399"/>
+<circle cx="860" cy="46" r="6" fill="#34d399" opacity="0.4"><animate attributeName="r" values="6;12;6" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.4;0;0.4" dur="2.4s" repeatCount="indefinite"/></circle>
+<rect x="60" y="100" width="780" height="112" rx="8" fill="#0f172a"/><rect x="60" y="100" width="780" height="112" rx="8" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="80" y="130" fill="#34d399" font-size="13" font-weight="700" text-anchor="start">plan10 — the layer   (plan10 + plan10-&lt;tool&gt; packages)</text>
+<text x="80" y="158" fill="#e2e8f0" font-size="12" font-weight="400" text-anchor="start">nsrun (unshare)  ·  netsrv /net  ·  srvfs /srv</text>
+<text x="80" y="182" fill="#e2e8f0" font-size="12" font-weight="400" text-anchor="start">plumbing + factotum + $NAMESPACE wiring  ·  drives plan9port tools</text>
+<rect x="60" y="244" width="780" height="112" rx="8" fill="#0f172a"/><rect x="60" y="244" width="780" height="112" rx="8" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="80" y="274" fill="#22d3ee" font-size="13" font-weight="700" text-anchor="start">prerequisites — declared metapackage dependencies</text>
+<text x="80" y="302" fill="#e2e8f0" font-size="12" font-weight="400" text-anchor="start">plan9port  rc sam acme mk plumber factotum 9p 9pfuse venti · 9base</text>
+<text x="80" y="326" fill="#e2e8f0" font-size="12" font-weight="400" text-anchor="start">v9fs · diod · 9mount · 9pfuse  ·  FUSE · unshare/bwrap</text>
+<rect x="60" y="388" width="780" height="112" rx="8" fill="#0f172a"/><rect x="60" y="388" width="780" height="112" rx="8" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="80" y="418" fill="#a78bfa" font-size="13" font-weight="700" text-anchor="start">Arch base</text>
+<text x="80" y="446" fill="#e2e8f0" font-size="12" font-weight="400" text-anchor="start">rolling kernel — mount/pid/net/user namespaces  ·  FUSE  ·  overlayfs</text>
+<rect x="60" y="528" width="780" height="44" rx="8" fill="#0f172a"/><rect x="60" y="528" width="780" height="44" rx="8" fill="rgba(30,41,59,0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="80" y="556" fill="#94a3b8" font-size="12" font-weight="400" text-anchor="start">hardware  (x86_64)</text>
+<line x1="42" y1="96" x2="42" y2="386" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,4"/>
+<text x="34" y="241" fill="#fbbf24" font-size="11" transform="rotate(-90 34 241)" text-anchor="middle">userspace-only layer + prereqs</text>
+<line x1="450.0" y1="216" x2="450.0" y2="244" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="450.0" y1="360" x2="450.0" y2="388" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="450.0" y1="504" x2="450.0" y2="528" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="460.0" y="236" fill="#94a3b8" font-size="10">depends on (never forks/vendors)</text>
+</svg>

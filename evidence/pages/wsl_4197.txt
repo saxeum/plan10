@@ -1,0 +1,541 @@
+URL: https://github.com/microsoft/WSL/issues/4197
+TITLE: 🐴 [wsl2] filesystem performance is much slower than wsl1 in /mnt · Issue #4197 · microsoft/WSL
+
+Skip to content
+Navigation Menu
+Products
+Developers
+Businesses
+Resources
+Pricing
+Search
+/
+Sign in
+Sign up
+microsoft
+WSL
+Repository navigation
+Code
+Issues
+891
+ (891)
+Pull requests
+85
+ (85)
+Discussions
+Actions
+Security and quality
+Insights
+[wsl2] filesystem performance is much slower than wsl1 in /mnt
+ #4197
+New issue
+Open
+Description
+IOWEB TECHNOLOGIES (ioweb-gr)
+opened 
+Last edited by ioweb-gr
+
+I decided to open this as a separate issue because although it's related to the generic issue of filesystem performance it's directly related to WSL 2 while the other issues are for WSL 1 and it's showing very conflicting results.
+
+Your Windows build number: (Type ver at a Windows Command Prompt)
+Version 10.0.18917 Build 18917
+
+What you're doing and what's happening:
+I'm testing filesystem write speed in /mnt using dd command. Performing the following tests
+
+WSL2
+
+root@LUCIANO-PC:/home/# dd if=/dev/zero of=/mnt/e/testfile bs=1M count=1000
+1000+0 records in
+1000+0 records out
+1048576000 bytes (1.0 GB, 1000 MiB) copied, 25.939 s, 40.4 MB/s
+
+WSL1
+
+root@LUCIANO-PC:/home/# dd if=/dev/zero of=/mnt/e/testfile bs=1M count=20000
+20000+0 records in
+20000+0 records out
+20971520000 bytes (21 GB, 20 GiB) copied, 47.4897 s, 442 MB/s
+
+On / it's actually the reverse. WSL2 is more than 2 times faster than WSL1.
+
+What's wrong / what should be happening instead:
+I would expect the filesystem performance in /mnt to at least be on the same level but it's over 10 times slower.
+
+Another interesting fact is that if I mount the same drive as a cifs share I get 3x performance
+
+WSL 2 (cifs share)
+
+root@LUCIANO-PC:/mnt/sambae# dd if=/dev/zero of=/mnt/sambae/testfile bs=1M count=10000
+10000+0 records in
+10000+0 records out
+10485760000 bytes (10 GB, 9.8 GiB) copied, 84.001 s, 125 MB/s
+
+An update of the current status because it's way too hidden in this thread.
+
+Latest status report: #4197 (comment)_
+
+👍
+React with 👍
+654
+Reacted by Glen, touilsami, Douglas Gadêlha, Paul Tyng, Gordon Smith, Chan Ming, Nico Gallinal, 文杰, Richard Kolkovich, hiepxanh and 644 more
+😄
+React with 😄
+2
+Reacted by RussiaVk and Dimitris Chatzis
+😕
+React with 😕
+50
+Reacted by Jesus Iniesta, James Ostrander, Aakash Shah, Jacob Tran, Dmitry Urenev, Arturo Aguilera, Bjarne Koll, Feng Ye, Sina, Juledev and 40 more
+❤️
+React with ❤️
+42
+Reacted by devlsh, Weichao Qiu, Po-wei, giammin, David Egger, Nicholas M. Iodice, Dmitry, Rico Sta. Cruz, Caleb Collins-Parks, Curtis J Bezault and 32 more
+🚀
+React with 🚀
+23
+Reacted by 9brada6, Giorgio Galante, Arturo Aguilera, strarsis, Ranjan Anantharaman, Arthur Neuman, Karol Zlot, Conor OT, John D. Gwinner, aplotor and 13 more
+👀
+React with 👀
+75
+Reacted by Richard van Laak, hiepxanh, José Coelho, devlsh, Po-wei, giammin, Josh Kasten, 권진, verglor, Taro L. Saito and 65 more
+Activity
+Next
+therealkenc
+added 
+discussion
+ 
+billziss-gh commented 
+Bill Zissimopoulos (billziss-gh)
+
+On / it's actually the reverse. WSL2 is more than 2 times faster than WSL1.
+
+Can you post the results when doing the same test on a file on / for WSL1 and WSL2?
+
+This is straight I/O on a single file where I would expect to see more or less the same perf between WSL1 and WSL2. My expectation was that WSL2 perf is better than WSL1 only when doing "namespace" operations (i.e. working on lots of small files, listing them, stat'ing them, etc.)
+
+As for the results on /mnt/e they are not very surprising, since I/O has to go through both the Linux and Windows file system stack in likely a new and unoptimized piece of code.
+
+ioweb-gr commented 
+IOWEB TECHNOLOGIES (ioweb-gr)
+Last edited by ioweb-gr
+Author
+
+I see,
+
+I'm assuming you're still refering to / and not /mnt folders about namespace operations.
+I've repeated the write tests in both environments a few times now and there's no consistent result.
+
+WSL 2
+
+root@LUCIANO-PC:/home/# dd if=/dev/zero of=/testfile bs=1M count=10000
+10000+0 records in
+10000+0 records out
+10485760000 bytes (10 GB, 9.8 GiB) copied, 7.0873 s, 1.5 GB/s
+root@LUCIANO-PC:/home/# dd if=/dev/zero of=/testfile bs=1M count=20000
+
+20000+0 records in
+20000+0 records out
+20971520000 bytes (21 GB, 20 GiB) copied, 51.3779 s, 408 MB/s
+root@LUCIANO-PC:/home/#
+root@LUCIANO-PC:/home/# dd if=/dev/zero of=~/testfile bs=1M count=20000
+^C12360+0 records in
+12360+0 records out
+12960399360 bytes (13 GB, 12 GiB) copied, 12.1766 s, 1.1 GB/s
+
+WSL1
+
+root@LUCIANO-PC:/home/# dd if=/dev/zero of=~/testfile bs=1M count=10000
+10000+0 records in
+10000+0 records out
+10485760000 bytes (10 GB, 9.8 GiB) copied, 29.7096 s, 353 MB/s
+root@LUCIANO-PC:/home/#
+
+I'm thinking this has to do something with OS Caching because in task manager even though I can see the file being written, the disk usage write speed is unchanged while in wsl1 I can see it constantly at around 350mb/sec .
+
+As another interesting fact, the vmmem usage while writing the file is increasing rapidly. By the 3rd copy action all my RAM is used up (32GB).
+It goes back down a while after quitting my shell. So maybe the performance is bottlenecked by this bug as well.
+
+paultyng commented 
+Paul Tyng (paultyng)
+
+I'm also experiencing this after an upgrade to WSL2, only slow performance under /mnt, not /, slower than WSL1. I can post numbers as well if necessary. This is on Microsoft Windows [Version 10.0.18936.1000].
+
+definelicht commented 
+Johannes de Fine Licht (definelicht)
+
+I'm experiencing the same issue, /mnt is extremely slow compared to WSL1 (seconds to run git status on a relatively small repository).
+
+👍
+React with 👍
+105
+Reacted by Paul Tyng, d4Mn3d, Dov, Daniel Kmak, Maksim Prabarshchuk, Hayden, Po-wei, Manz, Hugo van de Vliert, Wompeter and 95 more
+😄
+React with 😄
+1
+Reacted by RussiaVk
+paultyng commented 
+Paul Tyng (paultyng)
+
+When I run a git status on a clone of https://github.com/hashicorp/terraform in /mnt I get output like this:
+
+It took 6.97 seconds to enumerate untracked files. 'status -uno'
+may speed it up, but you have to be careful not to forget to add
+new files yourself (see 'git help status').
+
+👍
+React with 👍
+14
+Reacted by Jack DeMeyers, Yitz Willroth, Rishabh Jain, Marcel Pokrandt, Daming, 飞鸿影, Adam J. Stewart, John Mora, teodoryantcheff, emvev and 4 more
+ioweb-gr commented 
+IOWEB TECHNOLOGIES (ioweb-gr)
+Last edited by ioweb-gr
+Author
+
+This is an example from the command
+
+pv files.tar.gz | tar -zxf -
+
+The speed is amazingly slow in wsl2 on /mnt
+
+definelicht commented 
+Johannes de Fine Licht (definelicht)
+
+Do we know what's at the root of this, and whether there are any other workarounds than downgrading?
+
+😄
+React with 😄
+1
+Reacted by RussiaVk
+benhillis commented 
+Ben Hillis (benhillis)
+Last edited by benhillis
+Member
+
+Johannes de Fine Licht (@definelicht) - Yep we're working on improving the performance. In the meaning working out of your root file system (the ext4 volume) will have MUCH better performance.
+
+👍
+React with 👍
+39
+Reacted by Paul Tyng, cosmoslx lin, Johannes de Fine Licht, Richard van Laak, Tuan Anh Tran, hiepxanh, José Coelho, Josh Kasten, Mike Smith, Po-wei and 29 more
+🎉
+React with 🎉
+1
+Reacted by Daniil Pankov
+❤️
+React with ❤️
+16
+Reacted by Paul Tyng, Gordon Smith, cosmoslx lin, Josh Kasten, Po-wei, Frederico Galvão, Nam Tran Ngoc, ☣️ Mr. The Plague ☣️, Susanne Oberhauser-Hirschoff, Damien Borie and 6 more
+👀
+React with 👀
+9
+Reacted by Josh Kasten, Muly Oved, Adim, ☣️ Mr. The Plague ☣️, deklanw, Bagas Nugroho, addshore, Theron E. Weimer, Jr. and Andrii Lomakin
+ioweb-gr commented 
+IOWEB TECHNOLOGIES (ioweb-gr)
+Last edited by ioweb-gr
+Author
+
+Indeed after the last update I can already see much better performance on WSL2.
+
+root@LUCIANO-PC:~# dd if=/dev/zero of=/mnt/e/testfile bs=1M count=10000
+10000+0 records in
+10000+0 records out
+10485760000 bytes (10 GB, 9.8 GiB) copied, 41.277 s, 254 MB/s
+
+That's on an SSD and it's like 6 times faster than before. Still slower then WSL1 but it's definitely improved.
+
+--correction---
+I see much better performance on sequential writes. Untar seems very slow still extracting data at bytes/sec while in wsl1 I can see speeds at kb/sec for the same part
+
+👍
+React with 👍
+10
+Reacted by Craig Loewen, cosmoslx lin, hiepxanh, Po-wei, Wompeter, Zekun ZHANG, PrasadTamgale, Ruhong, elonzh and mikolamin
+❤️
+React with ❤️
+3
+Reacted by cosmoslx lin, hiepxanh and Po-wei
+🚀
+React with 🚀
+1
+Reacted by Florin Relea
+tuananh commented 
+Tuan Anh Tran (tuananh)
+
+Indeed after the last update I can already see much better performance on WSL2.
+
+root@LUCIANO-PC:~# dd if=/dev/zero of=/mnt/e/testfile bs=1M count=10000
+10000+0 records in
+10000+0 records out
+10485760000 bytes (10 GB, 9.8 GiB) copied, 41.277 s, 254 MB/s
+
+That's on an SSD and it's like 6 times faster than before. Still slower then WSL1 but it's definitely improved.
+
+--correction---
+I see much better performance on sequential writes. Untar seems very slow still extracting data at bytes/sec while in wsl1 I can see speeds at kb/sec for the same part
+
+I got
+
+1000+0 records in
+1000+0 records out
+1048576000 bytes (1.0 GB, 1000 MiB) copied, 3.57894 s, 293 MB/s
+
+but git status still taking more than 2 seconds on quite small repo
+
+definelicht commented 
+Johannes de Fine Licht (definelicht)
+
+I think this is a latency rather than a bandwidth issue, surfacing when a large number of files are accessed (e.g., when running git status).
+
+tuananh commented 
+Tuan Anh Tran (tuananh)
+
+Johannes de Fine Licht (@definelicht) - Yep we're working on improving the performance. In the meaning working out of your root file system (the ext4 volume) will have MUCH better performance.
+
+can you share the cause of it? I'm curious
+
+👀
+React with 👀
+2
+Reacted by Bagas Nugroho and Henrique Campos
+gbatalski commented 
+Gena Batalski (gbatalski)
+Last edited by gbatalski
+
+can confirm a very bad performance on /mnt (mvn install takes forever), on /tmp it takes only 2 minutes for the same project
+
+nono-pxbsd commented 
+nono-pxbsd
+Last edited by nono-pxbsd
+
+After switch configuration from WSL to WSL 2 (Build 18975), without any change on my distro, the server respond time incresed.
+
+Configuration : Debian buster Apache2.X / PHP-FPM 7.3 / MySQL
+Root : /
+Web directories : /c/repositories/xxx
+
+WSL 1 : 0.5 sec
+WSL 2 : 8 sec
+
+With Docker (Ubuntu 18.04) WSL Tech preview i could not test on WSL 1, but WSL 2 takes over 30 sec... I suppose the issue is the same.
+
+👍
+React with 👍
+3
+Reacted by Jonathan Bass, volkar1 and Delphinidae84
+😄
+React with 😄
+1
+Reacted by RussiaVk
+514 remaining items
+Load more
+Aleksei Nosachev (nos1609)
+added a commit that references this issue 
+
+Update .gitattributes for use with Git on Windows and WSL
+
+...
+f7a60f8
+inschrift-spruch-raum commented 
+inschrift-spruch-raum
+Last edited by inschrift-spruch-raum
+
+ofersadgat
+
+There are currently two approaches:
+
+Figure out a way to build a cache yourself.
+Wait for Microsoft to abandon 9P in favor of a more efficient communication method (you can start with virtiofs, which is at least a bit faster).
+👍
+React with 👍
+1
+Reacted by Aleksandr Nameless
+ChangmingTian commented 
+HeLanZhuFeiXiang (ChangmingTian)
+
+Windows original support Ext4 will be the best choice.
+
+inschrift-spruch-raum commented 
+inschrift-spruch-raum
+
+Windows original support Ext4 will be the best choice.
+
+As far as I know, this won't solve the problem. The current interoperability bottleneck is not in the file system (ext4, NTFS), but in the lack of better communication between the host and the virtual machine (9p, virtiofs).
+
+If you are willing to spend a little time compiling a WSL2 kernel with the NTFS3 kernel driver and directly mount the NTFS - formatted disk in the WSL2 virtual machine, you will find that the performance bottleneck is not the file system.
+Of course, it is indeed possible to create an ext4 intermediary disk to transfer data between the host and WSL2, but this process is almost manual.
+2.1. The reason it is manual is that a disk can usually only be mounted by one system. There is almost no way to achieve high - speed multi - mounting while keeping it lightweight. 9p is a good example.
+2.2. Therefore, you need to manually switch the system that mounts the intermediary disk.
+👍
+React with 👍
+1
+Reacted by Fred Frey
+pull
+added a commit that references this issue 
+
+Update .bashrc-windows
+
+...
+9ec1b85
+madgrok commented 
+Aleksandr Nameless (madgrok)
+
+@ofersadgat
+
+There are currently two approaches:
+
+1. Figure out a way to build a cache yourself.
+
+2. Wait for Microsoft to abandon 9P in favor of a more efficient communication method (you can start with virtiofs, which is at least a bit faster).
+
+I like the second option better.
+
+👎
+React with 👎
+2
+Reacted by Arthur Neuman and Aphix
+😄
+React with 😄
+5
+Reacted by inschrift-spruch-raum, Souyama, Michel Zehnder, cxzlw and Valerij Dobler
+YohanSciubukgian commented 
+YohanS (YohanSciubukgian)
+
+https://devblogs.microsoft.com/commandline/wsl-container-is-now-available-for-public-preview/
+
+Further WSL improvements
+
+As we are building out the WSL container feature, we are also making huge improvements to the underlying technology that powers both WSL and WSL container. This includes:
+
+A new default file system for WSL container: ‘virtiofs’ that makes Windows file access 2x faster!
+🚀
+React with 🚀
+7
+Reacted by Dovie Weinstock, McMac, inschrift-spruch-raum, Dimitris Chatzis, Aaron Hastings, Arthur Neuman and Ofek Lev
+ALERTua commented 
+Alexey ALERT Rubashёff (ALERTua)
+
+https://devblogs.microsoft.com/commandline/wsl-container-is-now-available-for-public-preview/
+
+Further WSL improvements
+As we are building out the WSL container feature, we are also making huge improvements to the underlying technology that powers both WSL and WSL container. This includes:
+
+A new default file system for WSL container: ‘virtiofs’ that makes Windows file access 2x faster!
+
+Alas, using virtiofs did not lead to a significant rise in /mnt performance for me.
+
+👍
+React with 👍
+4
+Reacted by IOWEB TECHNOLOGIES, Arthur Neuman, Sam and cxzlw
+exoRift commented 
+Arthur Neuman (exoRift)
+
+I also tested this pre-release and did not observe significant performance improvements.
+
+eeowaa commented 
+Sam (eeowaa)
+
+I followed this article to a tee to properly enable virtiofs in WSL 2 (verified via mount | grep /mnt), yet a simple find /mnt/c/repo >/dev/null takes ~12 seconds in WSL 2 versus ~1 second in WSL 1. It's not fun running WSL 1, but when you need to work with lots of files on C:\, WSL 2 just doesn't cut it.
+
+👍
+React with 👍
+2
+Reacted by tamusjroyce and Aphix
+😕
+React with 😕
+1
+Reacted by Steve Ognibene
+r2cuerdame
+added a commit that references this issue 
+
+feat: where the space went, why it is slow, and what the log says
+
+...
+91ae64c
+neversamiever-art commented 
+neversamiever-art
+
+/mnt/c is the Windows drive, seen from Linux through a bridge. That bridge is slow when a program touches thousands of small files. Git and node_modules do exactly that. The disk itself is not slow.
+
+Keep the project on the Linux disk, for example /home/you/src/project, not under /mnt/c. Extra mount options such as metadata do not make /mnt as fast as the Linux disk.
+
+👍
+React with 👍
+1
+Reacted by tamusjroyce
+👎
+React with 👎
+3
+Reacted by soredake, Florian Guitton and J
+tamusjroyce commented 
+tamusjroyce (tamusjroyce)
+Last edited by tamusjroyce
+
+neversamiever-art is correct. You have two linux tools that will assist you for development:
+
+Unison
+Mutagen
+
+You develop against /home/you/src/project
+
+Use one of those tools is setup to sync
+to /mnt/c/users/you/src/projects
+
+There will always be a boundary in WSL2 because of virtualization. WSL1 can directly share memory. But until WSL1 gets more implemented (just look at how many years Wine/Steam-Proton has taken to develop), if you want full compatibility you have to sacrifice speed with WSL2
+
+vscode in Windows does fully support WSL1, in my experience. With more credits, I will try and get vscode to fully run under WSL1 - #41845
+
+aphix commented 
+Aphix (aphix)
+
+17. > @ofersadgat
+> There are currently two approaches:
+> > 1. Figure out a way to build a cache yourself. >  > 2. Wait for Microsoft to abandon 9P in favor of a more efficient communication method (you can start with virtiofs, which is at least a bit faster). >
+
+     I like the second option better.
+
+It's been 7 years. It's not coming.
+
+👎
+React with 👎
+1
+Reacted by soredake
+inschrift-spruch-raum commented 
+inschrift-spruch-raum
+
+Did you know that virtiofs have been available for a long time?
+
+Sign up for free
+ to join this conversation on GitHub. Already have an account? Sign in to comment
+Metadata
+Assignees
+No one assigned
+Labels
+file system
+Type
+No type
+Projects
+No projects
+Milestone
+No milestone
+Relationships
+None yet
+Development
+No branches or pull requests
+Participants
++244
+Issue actions
+Open in GitHub Copilot app
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

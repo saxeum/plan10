@@ -1,0 +1,33 @@
+URL: https://9p.io/plan9/
+TITLE: 🐴 Plan 9 from Bell Labs
+
+Plan 9 from Bell Labs
+Fourth Edition
+(at 9p.io)
+
+Introduction
+         overview, screen shot, Glenda
+
+Documentation
+         release notes, papers, manual pages,
+         wiki, more...
+
+Download (historical)
+         live CD/install CD/USB image, installation notes,
+         browse the source, additional software, history,
+
+Download (9legacy)
+         updated live CD/install CD/USB image
+
+Conference
+         International Workshop on Plan 9
+
+Related Resources
+         mailing lists, Plan 9 from User Space,
+         Inferno, community, 9grid,
+         Plan 9 kernel history
+
+		
+
+Copyright © 2026 Plan 9 Foundation. All Rights Reserved.
+Comments to webmaster@9p.io.

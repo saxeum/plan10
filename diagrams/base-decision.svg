@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620" font-family="JetBrains Mono, ui-monospace, 'Nimbus Mono PS', 'Courier New', monospace">
+<rect width="900" height="620" fill="#020617"/>
+<rect width="900" height="620" fill="url(#grid)"/>
+
+<defs>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+  </pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<text x="40" y="52" fill="#e2e8f0" font-size="22" font-weight="700">plan10 — base choice: Arch vs Debian</text>
+<text x="40" y="76" fill="#94a3b8" font-size="12">five criteria, one decision</text>
+<circle cx="860" cy="46" r="6" fill="#34d399"/>
+<circle cx="860" cy="46" r="6" fill="#34d399" opacity="0.4"><animate attributeName="r" values="6;12;6" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.4;0;0.4" dur="2.4s" repeatCount="indefinite"/></circle>
+<rect x="150" y="108" width="280" height="40" rx="8" fill="#0f172a"/><rect x="150" y="108" width="280" height="40" rx="8" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="290" y="133" fill="#22d3ee" font-size="15" font-weight="700" text-anchor="middle">ARCH</text>
+<rect x="470" y="108" width="280" height="40" rx="8" fill="#0f172a"/><rect x="470" y="108" width="280" height="40" rx="8" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.5"/>
+<text x="610" y="133" fill="#fb7185" font-size="15" font-weight="700" text-anchor="middle">DEBIAN</text>
+<text x="40" y="133" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="start">CRITERION</text>
+<rect x="30" y="150" width="840" height="70" rx="8" fill="#0f172a" opacity="0.55"/>
+<text x="40" y="174" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="start">Plan 9 userland packaged</text>
+<line x1="450" y1="150" x2="450" y2="220" stroke="#1e293b"/>
+<text x="290" y="198" fill="#22d3ee" font-size="11.5" font-weight="700" text-anchor="middle">plan9port + 9base in extra</text>
+<text x="610" y="198" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="middle">9base (sid) only</text>
+<text x="166" y="190.0" fill="#22d3ee" font-size="16" font-weight="700">✓</text>
+<rect x="30" y="228" width="840" height="70" rx="8" fill="#0f172a" opacity="0.55"/>
+<text x="40" y="252" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="start">9P plumbing</text>
+<line x1="450" y1="228" x2="450" y2="298" stroke="#1e293b"/>
+<text x="290" y="276" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="middle">diod/9mount/9pfuse (AUR)</text>
+<text x="610" y="276" fill="#fb7185" font-size="11.5" font-weight="700" text-anchor="middle">diod + 9mount (main)</text>
+<text x="486" y="268.0" fill="#fb7185" font-size="16" font-weight="700">✓</text>
+<rect x="30" y="306" width="840" height="70" rx="8" fill="#0f172a" opacity="0.55"/>
+<text x="40" y="330" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="start">Kernel / feature freshness</text>
+<line x1="450" y1="306" x2="450" y2="376" stroke="#1e293b"/>
+<text x="290" y="354" fill="#22d3ee" font-size="11.5" font-weight="700" text-anchor="middle">rolling — newest kernel</text>
+<text x="610" y="354" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="middle">stable, ~2yr lag</text>
+<text x="166" y="346.0" fill="#22d3ee" font-size="16" font-weight="700">✓</text>
+<rect x="30" y="384" width="840" height="70" rx="8" fill="#0f172a" opacity="0.55"/>
+<text x="40" y="408" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="start">Unprivileged userns default</text>
+<line x1="450" y1="384" x2="450" y2="454" stroke="#1e293b"/>
+<text x="290" y="432" fill="#22d3ee" font-size="11.5" font-weight="700" text-anchor="middle">enabled; opt into hardening</text>
+<text x="610" y="432" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="middle">enabled; hardening trend</text>
+<text x="166" y="424.0" fill="#22d3ee" font-size="16" font-weight="700">✓</text>
+<rect x="30" y="462" width="840" height="70" rx="8" fill="#0f172a" opacity="0.55"/>
+<text x="40" y="486" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="start">Custom image + own packages</text>
+<line x1="450" y1="462" x2="450" y2="532" stroke="#1e293b"/>
+<text x="290" y="510" fill="#22d3ee" font-size="11.5" font-weight="700" text-anchor="middle">archiso + AUR PKGBUILD</text>
+<text x="610" y="510" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="middle">live-build + policy</text>
+<text x="166" y="502.0" fill="#22d3ee" font-size="16" font-weight="700">✓</text>
+<rect x="30" y="552" width="840" height="72" rx="8" fill="#0f172a"/><rect x="30" y="552" width="840" height="72" rx="8" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="50" y="582" fill="#34d399" font-size="16" font-weight="700" text-anchor="start">DECISION: ARCH</text>
+<text x="50" y="606" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="start">only base of the two that ships the Plan 9 userland in official repos + tracks the newest kernel</text>
+</svg>
