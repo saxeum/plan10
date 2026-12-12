@@ -34,12 +34,20 @@ mount keeps both fids alive. Two quirks of the 9P files shaped the code:
 | button-3 edit / Cut / Paste | `jacme replace ADDR TEXT`, `jacme insert ADDR TEXT` |
 | button-1 select | `jacme select ADDR` (read back with `jacme sel`) |
 | button-2 execute (`Send` in a shell window) | `jacme send [ADDR]` |
-| a tag-menu word (`Put` `Get` `Sort` `Zerox` `name` …) | `jacme run CMD...` |
+| a tag-menu word (`Del` `Snarf` `Undo` `Redo` `Put` `Get` `Look`) | `jacme run CMD` |
+| a window-tag block message (`name`, `clean`, `dirty`, …) | `jacme run name X`, `jacme run clean` |
 | open / close a window | `jacme win new [NAME]` / `jacme win del ID` |
 | `index` (window inventory) | `jacme list` |
 
 The target window is `-w ID`, `$JACME_WIN`, or `$winid` (set for you inside a
 `win(1)` window), so within acme you can omit `-w`.
+
+`run` maps a word to the right file: tag-menu words (`Del Snarf Undo Redo Put Get
+Look`) are sent as a button-2 event on the window tag (the `event` file executes
+the word where it sits); the window-tag block messages (`name clean dirty show
+get put del delete cleartag mark nomark menu nomenu font dump dumpdir`) are
+written to `ctl`. Column/global words (`Newcol` `Delcol` `Sort` `Zerox` `Kill`
+`Dump` `Exit`) have no file and are rejected with a clear message.
 
 `send` writes a button-2 event to the window's `event` file; acme then
 **executes** the addressed text. In a plain window the output appears in the
@@ -56,6 +64,15 @@ injection into a live shell.)
     jacme -w 9 run Put                  # save the window's file
     jacme -w 9 send '$'                 # execute the last line
     id=$(jacme win new notes); jacme -w $id insert 0 'hello'
+
+## One real gap: deleting the last characters
+
+A zero-length `data` write — the mouse's Cut of a selection — is silently dropped
+by both `9pfuse` and `9p(1)` (0-byte writes never reach acme). So `jacme replace
+ADDR ""` cannot delete through `data`. `jacme` works around it by doing such a
+deletion as a whole-body read-modify-write; deleting the *entire* body that way
+would leave nothing to write, so that one case is refused with a clear message.
+Use the mouse's Cut to empty a window completely.
 
 ## Not covered
 

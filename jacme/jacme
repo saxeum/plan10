@@ -45,15 +45,27 @@ wfile() { exec 8<>"$1"; cat >&8; exec 8>&-; }
 # so write it, then reopen and read it back.
 addr_of() {
 	id=$1; a=$2
-	# The address is read back on the SAME open fd it was written: a fresh
-	# open resets addr to 0, and `read <&fd` is unreliable over 9pfuse while
-	# `cat <&fd` returns both offsets.
-	exec 3<>"$J/$id/addr"
-	printf '%s' "$a" >&3
-	set -- $(cat <&3)
-	exec 3>&-
-	[ $# -ge 1 ] || die "cannot evaluate address '$a' (bad syntax or no match)"
-	printf '%s %s\n' "$1" "${2:-$1}"
+	# Open TWO fds on addr: opening the first resets it, and the read offset of
+	# the fd we WRITE on advances past the first field, so we write on one fd
+	# and read from a second (still at offset 0). addr is read on the same open
+	# it was written: a fresh open would reset it to 0,0. A rejected address
+	# makes the write itself fail; 9pfuse occasionally returns an empty read,
+	# so retry.
+	i=0
+	while :; do
+		ok=0
+		exec 3<>"$J/$id/addr" || die "cannot open $id/addr"
+		exec 4<>"$J/$id/addr"
+		if printf '%s' "$a" >&4 2>/dev/null; then
+			set -- $(cat <&3 2>/dev/null) || :
+			[ $# -ge 1 ] && ok=1
+		fi
+		exec 3>&- 4>&-
+		if [ "$ok" = 1 ]; then printf '%s %s\n' "$1" "${2:-$1}"; return 0; fi
+		i=$((i+1))
+		[ "$i" -ge 3 ] && die "cannot evaluate address '$a' (bad syntax or no match)"
+		sleep 0.05
+	done
 }
 
 # read body range [q0,q1) -> stdout. xdata stops at the address end; data
@@ -64,9 +76,35 @@ read_range() {
 }
 
 # replace body range [q0,q1) with TEXT (q0=q1 => insert).
+# A zero-length data write (the mouse's Cut) is dropped by 9pfuse and 9p alike,
+# so deleting text is done as a whole-body read-modify-write instead.
 write_range() {
-	printf '#%s,#%s' "$2" "$3" | wfile "$J/$1/addr"
-	printf '%s' "$4" | wfile "$J/$1/data"
+	id=$1; q0=$2; q1=$3; text=$4
+	if [ -z "$text" ] && [ "$q0" != "$q1" ]; then
+		set -- $(addr_of "$id" '0,$'); tn=$2
+		full=$(read_range "$id" 0 "$tn")
+		new=$(printf '%s' "$full" | python3 -c '
+import sys
+s = sys.stdin.read()
+q0 = int(sys.argv[1]); q1 = int(sys.argv[2])
+sys.stdout.write(s[:q0] + s[q1:])' "$q0" "$q1")
+		[ -n "$new" ] || die "cannot delete the entire body over 9P (a zero-length write is dropped); use the mouse's Cut"
+		printf '#0,#%s' "$tn" | wfile "$J/$id/addr"
+		printf '%s' "$new" | wfile "$J/$id/data"
+		return
+	fi
+	printf '#%s,#%s' "$q0" "$q1" | wfile "$J/$id/addr"
+	printf '%s' "$text" | wfile "$J/$id/data"
+}
+
+# Run a tag-menu word (Del/Snarf/Undo/Redo/Put/Get/Look) by writing a button-2
+# event on the tag (event type 'x'); acme executes the word where it sits.
+tag_menu_word() {
+	id=$1; word=$2
+	tag=$(cat "$J/$id/tag")
+	pos=$(printf '%s' "$tag" | awk -v w="$word" '{n=index($0,w); print (n? n-1 : "") }')
+	[ -n "$pos" ] || die "'$word' is not in this window's tag"
+	printf 'Mx%s %s\n' "$pos" "$((pos + ${#word}))" | wfile "$J/$id/event"
 }
 
 usage() {
@@ -138,13 +176,31 @@ main() {
 	         printf 'MX%s %s\n' "$q0" "$q1" | wfile "$J/$id/event" ;;
 
 	run)     id=$(pickwin); [ $# -ge 1 ] || die "run needs a command"
-	         printf '%s\n' "$*" | wfile "$J/$id/ctl" ;;
+	         cmd=$1; shift || true
+	         low=$(printf '%s' "$cmd" | tr 'A-Z' 'a-z')
+	         case $low in
+	         # tag-menu words reachable as button-2 events on the tag
+	         snarf|undo|redo|look)
+	             tag_menu_word "$id" "$cmd" ;;
+	         # the window tag / ctl vocabulary (one-word messages)
+	         clean|dirty|show|get|put|del|delete|cleartag|mark|nomark|menu|nomenu)
+	             printf '%s\n' "$low" | wfile "$J/$id/ctl" ;;
+	         # messages that take an argument
+	         name|font|dump|dumpdir)
+	             [ $# -ge 1 ] || die "$cmd needs an argument"
+	             printf '%s %s\n' "$low" "$*" | wfile "$J/$id/ctl" ;;
+	         dot=addr|addr=dot|limit=addr)
+	             printf '%s\n' "$low" | wfile "$J/$id/ctl" ;;
+	         *) die "unknown command '$cmd' (window commands: Del Snarf Undo Redo Put Get Look; column/global words such as Newcol Delcol Sort Zerox Kill Dump Exit are not reachable over 9P)" ;;
+	         esac ;;
 
 	win)
 	         sub=${1:-list}; shift || true
 	         case $sub in
 	         list) cat "$J/index" ;;
-	         new)  nid=$(cat "$J/new/ctl" | awk '{print $1}')   # open new/ctl => new window
+	         new)  # create via the socket directly: opening new/ctl over 9p is
+	               # reliable, whereas the fuse path occasionally returns empty.
+	               nid=$(9p -a "$A" read new/ctl 2>/dev/null | awk '{print $1}')
 	               [ -n "$nid" ] || die "could not create window"
 	               [ -n "${1:-}" ] && printf 'name %s\n' "$1" | wfile "$J/$nid/ctl"
 	               echo "$nid" ;;
