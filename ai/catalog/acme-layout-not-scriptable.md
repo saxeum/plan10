@@ -24,3 +24,11 @@ column vanishes only when it holds no more windows. An attempted button-2
 xdotool click on the Delcol tag was NOT confirmed (no index change observed), so
 the click route stays a HYPOTHESIS: the only verified way to remove a window is
 the socket ctl write above.
+
+## SUPERSEDED — Delcol IS reachable externally (2026-12-12)
+
+The click hypothesis above is now VERIFIED. Layout still cannot be scripted over
+9P, but acme's tag menu CAN be driven from outside with xdotool when acme shares
+the X display: a button-2 click on the column tag's 'Delcol' word closes the
+column. See acme-delcol.md. (The earlier 'no index change' was a coordinate bug:
+xdotool mousemove uses logical px = physical/screenscale.)

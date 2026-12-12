@@ -24,3 +24,6 @@
 2026-12-12T11:32 T|acme|git init ~/plan9-hidpi (vendored p9p tree, hi-DPI); initial commit 04d90e3|tree now under version control; the acme look.c dir-drill patch is the baseline
 2026-12-12T14:05 T|acme|closed runaway window 5 (3.75MB shell) via printf 'del' | 9p write 5/ctl; rc=0; index dropped 5|also: 'echo Delcol > /mnt/acme/12/ctl' is bogus (no /mnt/acme; 12 not open; no column route)
 2026-12-12T14:05 T|ai|catalog: added acme-del-window (window delete == the 'del col right' reflex); appended Delcol hypothesis to acme-layout-not-scriptable|ids must be read from index, never hardcoded
+2026-12-12T14:20 T|acme|del col right: closed the EMPTY right column via xdotool button-2 on its tag 'Delcol' (screenshot px 3724,64 -> mousemove 1862,69)|verified; row1 then showed only the global tag; two windows (3,9) left in one column
+2026-12-12T14:20 F|acme|earlier Delcol click "did nothing"|was a coord bug: xdotool mousemove takes LOGICAL px (physical/2 on this HiDPI/Xwayland); 'getmouselocation' shows 3724 for a 1862 request
+2026-12-12T14:20 T|ai|catalog: added acme-delcol (the external Delcol route + OCR/scale recipe); superseded the hypothesis note|layout still not scriptable over 9P; this is the X route
