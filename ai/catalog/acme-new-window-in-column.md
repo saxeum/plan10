@@ -21,3 +21,11 @@ The recipe (right column, this box scale 2):
 Acme mechanics (util.c makenewwindow): the target column is activecol; falls back
 to seltext->col, then t->col, then the LAST column (row.col[row.ncol-1]). Focusing
 the column first is what pins it.
+
+## Correction — blank window vs win terminal (2026-12-12)
+
+'write new/body' (this entry) creates a BLANK TEXT window: an idle file buffer,
+no shell, no Send. For a live TERMINAL use win(1) instead — see
+acme-win-terminal.md. Same column-targeting rule (focus the column first), but
+the two produce very different windows: one is a dead text box, the other a
+shell. If the request is 'win in new col', reach for win(1), not new/body.

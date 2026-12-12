@@ -8,3 +8,4 @@ acme-new-window-in-column      acme       2026-12-12   Put a NEW window into a S
 acme-new-window-write          acme       2026-12-12   Create a NEW acme window and put text in its body
 acme-read-index                acme       2026-12-12   Enumerate open windows and their ids/sizes
 acme-watch-log                 acme       2026-12-12   React to window create/zerox/delete events (an event
+acme-win-terminal              acme       2026-12-12   Open a win(1) TERMINAL (a live shell window), option

@@ -31,3 +31,6 @@
 2026-12-12T14:35 T|ai|catalog: added acme-newcol|Newcol = global tag word; makes a column + a new empty window; X route only
 2026-12-12T14:50 T|acme|win in new col: button-1 in the new RIGHT column body to set activecol, then 'write new/body' -> window 11|OCR: text at x~3119, second window-tag Del at x=3140 => right column; index order 3,9,10,11
 2026-12-12T14:50 T|ai|catalog: added acme-new-window-in-column|new windows target activecol; focus the column first, verify placement by OCR
+2026-12-12T15:05 F|acme|"win in new col" done with 'write new/body' -> window 11 was a BLANK text window, not a terminal|the user wanted a win(1) shell
+2026-12-12T15:05 T|acme|deleted window 11; focused right column; ran 'setsid win' -> window 12 = live shell (tag '... Look Send', body '~@archlinux > ')|right column; win(1) lands in activecol like any new window
+2026-12-12T15:05 T|ai|catalog: added acme-win-terminal; corrected acme-new-window-in-column (blank window != win(1) terminal)
