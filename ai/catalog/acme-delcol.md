@@ -27,3 +27,18 @@ Recipe (this box, scale 2):
 The mechanism (acme exec.c): button-2 runs the rune word under the click; `Delcol`
 -> delcol() -> rowclose(col, TRUE). Window-tag words (Del/Snarf/Look/Send) resolve
 to the window they sit in; column-tag words resolve to the column.
+
+## Refusal: a live win shell blocks Delcol (2026-12-12)
+
+Delcol-on-right FAILED while the column held a win(1) terminal: `delcol()`
+refuses any column where `nopen[QWevent/QWaddr/QWdata/QWxdata] > 0` (a window
+"running an external command") and writes to acme's `cons`:
+
+    can't delete column; <name> is running an external command
+
+That warning surfaces in a lazily-created "+Errors" window (id with a `+Errors`
+tag). The click did NOTHING but the warning appeared. Recovery: find the column's
+windows in `read index`, kill the win shell (`ps -ef | grep win`), then delete
+each window over the socket (`printf 'delete\n' | 9p -a "$A" write <id>/ctl`),
+and only THEN Delcol the now-empty column. (Deleting the shell's window over ctl
+works even for a busy win window; the COLUMN close is what is gated.)
