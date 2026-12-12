@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""rex-bridge — mirror a rex block, or a split window, into this terminal.
+
+  ./rex-bridge <session> [block]        # one block
+  ./rex-bridge --window <session>       # the session's active window, with its
+                                        # tiled vertical split composited
+
+Window mode keys:  Ctrl-o  switch focus between the two panes
+                   Ctrl-]  quit the bridge
+Input goes to the focused pane. Proof of concept; see poc-plan.md.
+"""
+import os, sys, time, signal, struct, fcntl, termios, tty, select, threading, re
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rexctl import Rex, RexError
+
+POLL_HZ = 20.0
+PREFIX = "\x1b[2J\x1b[H"
+ALT_ENTER = "\x1b[?1049h"
+ALT_LEAVE = "\x1b[?1049l\x1b[?25h\x1b[0m"
+CUP_RE = re.compile(r"\x1b\[(\d*)(?:;(\d*))?([Hf])")
+VPA_RE = re.compile(r"\x1b\[(\d*)d")
+
+
+def win_size(fd):
+    try:
+        h, w, _, _ = struct.unpack("HHHH", fcntl.ioctl(fd, termios.TIOCGWINSZ, b"\0" * 8))
+        return (w, h) if w and h else (80, 24)
+    except OSError:
+        return 80, 24
+
+
+def offset_rows(vt, dy):
+    """Add dy to absolute row addressing (CUP / VPA) so a vt made for a screen
+    with origin (1,1) can be pasted lower down."""
+    if dy == 0:
+        return vt
+    def cup(m):
+        row = int(m.group(1) or 1) + dy
+        col = m.group(2)
+        return "\x1b[%d;%s%s" % (row, col if col else 1, m.group(3))
+    vt = CUP_RE.sub(cup, vt)
+    vt = VPA_RE.sub(lambda m: "\x1b[%dd" % (int(m.group(1) or 1) + dy), vt)
+    return vt
+
+
+def last_cursor(vt):
+    """Return (row, col) of the last absolute cursor move, or None."""
+    r = c = None
+    for m in CUP_RE.finditer(vt):
+        r = int(m.group(1) or 1); c = int(m.group(2) or 1)
+    return (r, c) if r else None
+
+
+class Bridge:
+    def __init__(self, session_ref, block_ref=None, whole_window=False):
+        self.rex = Rex(name="rex-bridge")
+        self.rex.attach_all("all")
+        self.session_id = self.rex.find_session(session_ref)
+        self.rex.attach(self.session_id)
+        self.whole_window = whole_window
+        self.block_id = None
+        if not whole_window:
+            try:
+                self.block_id = self.rex.find_block(
+                    self.session_id, block_ref, flavor="com.superlogical.terminal.shell")
+            except KeyError:
+                bl = self.rex.blocks(self.session_id)
+                if not bl:
+                    raise SystemExit("bridge: session has no blocks")
+                self.block_id = bl[0]["block_id"]
+        self.panes = None         # (top_block, bottom_block) when split
+        self.focused = None       # rex's focused block_id, refreshed each frame
+        self.single = None        # block when no split (fallback)
+        self.last = None
+        self.running = True
+        self._lock = threading.Lock()
+
+    def push_size(self):
+        try:
+            with self._lock:
+                self.rex.resize(self.session_id, self.block_id, *win_size(sys.stdout.fileno()))
+        except (RexError, EOFError, TimeoutError):
+            pass
+
+    # --- discover the active window's shape --------------------------------
+    def _window_shape(self):
+        v = self.rex.call_payload("session.view", {"session_id": self.session_id})
+        wid = v.get("active_window_id")
+        for w in v.get("windows", []):
+            if w["window_id"] != wid:
+                continue
+            for L in w.get("layers", []):
+                if L.get("kind") != "tiled":
+                    continue
+                def leaves(n):
+                    if "split" in n:
+                        return leaves(n["split"]["before"]) + leaves(n["split"]["after"])
+                    return [n["block_id"]] if n.get("block_id") else []
+                lay = L["layout"]
+                self.focused = w.get("focused_block_id")
+                if "split" in lay and lay["split"].get("direction") == "vertical":
+                    b = leaves(lay)
+                    if len(b) >= 2:
+                        return ("split", b[0], b[1])
+                b = leaves(lay)
+                if b:
+                    return ("single", b[0], None)
+            return ("empty", None, None)
+        return ("empty", None, None)
+
+    # --- compose ------------------------------------------------------------
+    def _compose(self, C, R):
+        kind, a, b = self._window_shape()
+        if kind == "empty":
+            return None
+        if kind == "single":
+            self.panes, self.single = None, a
+            vt = self.rex.format(self.session_id, a, fmt="vt", extra_cursor=True)
+            cur = last_cursor(vt)
+            out = PREFIX + vt
+            return out if cur is None else out + "\x1b[%d;%dH" % cur
+        # vertical split: top pane rows 1..H-1, divider at H, bottom H+1..R
+        top_b, bot_b = a, b
+        self.panes, self.single = (top_b, bot_b), None
+        H = R // 2
+        topH, botH = max(1, H - 1), max(1, R - H)
+        self.rex.resize(self.session_id, top_b, C, topH)
+        self.rex.resize(self.session_id, bot_b, C, botH)
+        foc = self.focused if self.focused in (top_b, bot_b) else top_b
+        tv = self.rex.format(self.session_id, top_b, fmt="vt", extra_cursor=(foc == top_b))
+        bv = offset_rows(self.rex.format(self.session_id, bot_b, fmt="vt",
+                                         extra_cursor=(foc == bot_b)), H)
+        frame = (PREFIX
+                 + "\x1b[1;1H" + tv
+                 + "\x1b[%d;1H\x1b[0m" % H + "\u2500" * C
+                 + "\x1b[%d;1H" % (H + 1) + bv)
+        # place the cursor in the focused pane
+        fvt = tv if foc == top_b else bv
+        cur = last_cursor(fvt)
+        if cur:
+            frame += "\x1b[%d;%dH" % cur
+        return frame
+
+    def render_loop(self):
+        out = sys.stdout
+        interval = 1.0 / POLL_HZ
+        while self.running:
+            try:
+                if self.whole_window:
+                    C, R = win_size(out.fileno())
+                    frame = self._compose(C, R)
+                else:
+                    frame = PREFIX + self.rex.format(self.session_id, self.block_id,
+                                                     fmt="vt", extra_cursor=True)
+            except (RexError, EOFError, TimeoutError):
+                time.sleep(interval); continue
+            if frame is not None and frame != self.last:
+                self.last = frame
+                out.write("\x1b[?25l" + frame + "\x1b[?25h")
+                out.flush()
+            time.sleep(interval)
+
+    def _target(self):
+        if self.panes:
+            if self.focused in self.panes:
+                return self.focused
+            return self.panes[0]
+        return self.single or self.block_id
+
+    def run(self):
+        in_fd = sys.stdin.fileno()
+        old = termios.tcgetattr(in_fd)
+        signal.signal(signal.SIGWINCH, lambda *a: setattr(self, "last", None))
+        try:
+            tty.setraw(in_fd)
+            sys.stdout.write(ALT_ENTER); sys.stdout.flush()
+            if not self.whole_window:
+                self.push_size()
+            threading.Thread(target=self.render_loop, daemon=True).start()
+            while self.running:
+                r_, _, _ = select.select([in_fd], [], [], 0.2)
+                if not r_:
+                    continue
+                data = os.read(in_fd, 4096)
+                if not data:
+                    break
+                # intercept our control keys, forward the rest
+                if b"\x1d" in data:          # Ctrl-] -> quit
+                    break
+                while b"\x0f" in data:        # Ctrl-o -> rex focus_next_pane
+                    i = data.index(b"\x0f"); data = data[:i] + data[i+1:]
+                    try:
+                        with self._lock:
+                            self.rex.call_payload("session.focus_next_pane",
+                                                  {"session_id": self.session_id})
+                    except RexError:
+                        pass
+                    self.last = None
+                if not data:
+                    continue
+                target = self._target()
+                try:
+                    with self._lock:
+                        self.rex.write(self.session_id, target,
+                                       data.decode("utf-8", "surrogateescape"))
+                except RexError:
+                    pass                     # pane may have just closed; next frame adapts
+        finally:
+            self.running = False
+            sys.stdout.write(ALT_LEAVE); sys.stdout.flush()
+            termios.tcsetattr(in_fd, termios.TCSADRAIN, old)
+            self.rex.close()
+
+
+def main(argv):
+    whole, args = False, []
+    for a in argv[1:]:
+        if a == "--window":
+            whole = True
+        else:
+            args.append(a)
+    if not args:
+        print("usage: rex-bridge [--window] <session> [block]", file=sys.stderr)
+        return 2
+    Bridge(args[0], args[1] if len(args) > 1 else None, whole_window=whole).run()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

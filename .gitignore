@@ -1,3 +1,6 @@
 *.bak
 *.bak[0-9]
 _diagrams.html
+
+# Python bytecode
+__pycache__/
