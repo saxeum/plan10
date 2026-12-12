@@ -29,3 +29,5 @@
 2026-12-12T14:20 T|ai|catalog: added acme-delcol (the external Delcol route + OCR/scale recipe); superseded the hypothesis note|layout still not scriptable over 9P; this is the X route
 2026-12-12T14:35 T|acme|new col right: xdotool button-2 on global-tag 'Newcol' (px 288,10 -> mousemove 144,42)|new right column appeared with empty window id 10 (index '10 18 0 0 0'); left column kept windows 3,9
 2026-12-12T14:35 T|ai|catalog: added acme-newcol|Newcol = global tag word; makes a column + a new empty window; X route only
+2026-12-12T14:50 T|acme|win in new col: button-1 in the new RIGHT column body to set activecol, then 'write new/body' -> window 11|OCR: text at x~3119, second window-tag Del at x=3140 => right column; index order 3,9,10,11
+2026-12-12T14:50 T|ai|catalog: added acme-new-window-in-column|new windows target activecol; focus the column first, verify placement by OCR
