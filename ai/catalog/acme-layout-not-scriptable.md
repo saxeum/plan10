@@ -14,3 +14,13 @@ lock unlock addr dot etc. NONE of them move the window in the layout. acme
 decides layout when a window is created. If an AI layer needs 'open project
 below', it must either patch acme or spawn layout via a helper program invoked
 from a tag click — not via the file tree.
+
+## Column close — 2026-12-12 follow-up
+
+'Delcol' (delete column and all its windows) is an acme TAG command, executed
+by button-2 on the COLUMN tag. It has NO file-protocol route: there is no
+acme/ctl and no column object. Per-window `<id>/ctl 'del'` closes a window; the
+column vanishes only when it holds no more windows. An attempted button-2
+xdotool click on the Delcol tag was NOT confirmed (no index change observed), so
+the click route stays a HYPOTHESIS: the only verified way to remove a window is
+the socket ctl write above.
