@@ -78,6 +78,21 @@ got=$(for i in $(9p -a "$A" read index|awk '{print $1}'); do t=$(9p -a "$A" read
 eq "send executes" "$got" "JT_OK_42"
 delwin "$W"
 
+echo "[6b] primary-window workflow"
+[ -n "${winid:-}" ] || { echo "  (skipped: no primary \$winid)"; }
+if [ -n "${winid:-}" ]; then
+  "$JA" close-others >/dev/null
+  a=$("$JA" open wfA); b=$("$JA" open wfB)
+  eq "open returns id A" "$([ -n "$a" ] && echo ok)" "ok"
+  eq "open returns id B" "$([ -n "$b" ] && echo ok)" "ok"
+  "$JA" close "$winid" >/dev/null 2>&1; eq "close refuses primary" "$?" "1"
+  "$JA" close "$a" >/dev/null 2>&1;     eq "close task window"    "$?" "0"
+  eq "A gone" "$("$JA" list|awk -v w="$a" '$1==w{print $1}')" ""
+  eq "B still open" "$("$JA" list|awk -v w="$b" '$1==w{print $1}')" "$b"
+  "$JA" close-others >/dev/null
+  eq "close-others keeps primary" "$("$JA" list|awk '{print $1}'|tr '\n' ' ')" "$winid "
+fi
+
 echo "[7] literal text, unicode, targeting, errors"
 for txt in '$HOME' 'a%b' 'back\slash' 'a.b*c?d' 'a/b' 'x&y'; do
   W=$(fresh t7 "$txt"); eq "literal: $txt" "$(body "$W")" "$txt"; delwin "$W"

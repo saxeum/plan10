@@ -8,6 +8,22 @@ The point is *composition*: because each action is a process that reads and
 writes the same files the mouse does, you can drive acme from a script, a
 Makefile, or another acme window — no pointer required.
 
+## The workflow it exists for
+
+The agent (phlaude) runs in one primary `win(1)` window — `$winid` — which is
+never closed; closing it kills the agent. Every other window is ephemeral: open
+one to do a task, work it, close it.
+
+    id=$(jacme open scratch)      # open a task window, note its id
+    jacme -w "$id" insert 0 'hello'
+    jacme -w "$id" select '/hello/'
+    jacme close "$id"             # done
+
+`jacme close` and `jacme close-others` both refuse to touch the primary `$winid`,
+so you can clear the desk in one command without ending yourself:
+
+    jacme close-others            # keep $winid, close all the rest
+
 ## How it talks to acme
 
 acme serves its control files over 9P (see `acme(4)`), reached here through a
@@ -36,7 +52,8 @@ mount keeps both fids alive. Two quirks of the 9P files shaped the code:
 | button-2 execute (`Send` in a shell window) | `jacme send [ADDR]` |
 | a tag-menu word (`Del` `Snarf` `Undo` `Redo` `Put` `Get` `Look`) | `jacme run CMD` |
 | a window-tag block message (`name`, `clean`, `dirty`, …) | `jacme run name X`, `jacme run clean` |
-| open / close a window | `jacme win new [NAME]` / `jacme win del ID` |
+| open / close a window | `jacme open [NAME]` / `jacme close ID` |
+| close every task window | `jacme close-others` |
 | `index` (window inventory) | `jacme list` |
 
 The target window is `-w ID`, `$JACME_WIN`, or `$winid` (set for you inside a

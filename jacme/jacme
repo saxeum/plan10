@@ -120,7 +120,13 @@ usage: jacme [-w ID] VERB [args]
   send [ADDR]               execute ADDR (default: selection) in the window (button-2)
   run CMD...                issue a tag-menu command (Put, Get, Sort, Zerox, name X, ...)
   win list|new [NAME]|del ID|name NAME
+  open [NAME]               open a task window (alias of win new); prints its id
+  close [ID]                close a task window (never the primary, $winid)
+  close-others              close everything except the primary ($winid)
 Addresses are sam/acme button-3 syntax: 5, /re/, ,+10, $, 0,$, #12, /re/+
+
+The agent runs in one primary win(1) window ($winid) that is never closed;
+open/close-others manage the ephemeral windows used to do a task.
 EOF
 	exit 2
 }
@@ -210,6 +216,29 @@ main() {
 	               printf 'name %s\n' "$1" | wfile "$(pickwin)/ctl" ;;
 	         *) die "unknown win subcommand $sub" ;;
 	         esac ;;
+
+	open)    # alias for 'win new [NAME]': open an ephemeral task window
+	         nid=$(9p -a "$A" read new/ctl 2>/dev/null | awk '{print $1}')
+	         [ -n "$nid" ] || die "could not create window"
+	         [ -n "${1:-}" ] && printf 'name %s\n' "$1" | wfile "$J/$nid/ctl"
+	         echo "$nid" ;;
+
+	close)   # close a task window; never the primary (the agent's home)
+	         id=${1:-$(pickwin)}
+	         [ "$id" = "${winid:-}" ] && \
+	             die "refusing to close the primary window ($winid) - that kills the agent"
+	         printf 'delete\n' | wfile "$J/$id/ctl" ;;
+
+	close-others)
+	         # close every window except the primary; the common end-of-task step
+	         [ -n "${winid:-}" ] || \
+	             die "no primary window to keep: \$winid is unset (run inside the agent's win window)"
+	         n=0
+	         for oid in $(9p -a "$A" read index 2>/dev/null | awk '{print $1}'); do
+	             [ "$oid" = "$winid" ] && continue
+	             printf 'delete\n' | wfile "$J/$oid/ctl" && n=$((n+1))
+	         done
+	         echo "closed $n window(s), kept $winid" ;;
 
 	*) usage ;;
 	esac
