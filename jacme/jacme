@@ -1,0 +1,162 @@
+#!/bin/sh
+# jacme - drive acme from the keyboard, over its 9P service.
+#
+# The same operations as the mouse, issued as deterministic commands:
+#   button-3 address   find / print / replace / insert
+#   button-1 select    select / sel
+#   button-2 execute   send
+#   tag-menu commands  run
+#   window lifecycle   win new|del|name|list
+#
+# Speaks to acme's 9P files through a 9pfuse mount, so one invocation can hold
+# addr + data open together (9p(1) opens one file per call and cannot).
+#
+#   jacme [-w ID] VERB [args...]
+#   env: JACME_MNT (default /tmp/jacme-$USER), JACME_WIN, or $winid inside win(1)
+set -eu
+
+J=${JACME_MNT:-/tmp/jacme-${USER:-acme}}
+A=${NAMESPACE:-/tmp/ns.${USER:-acme}}/acme
+
+die() { echo "jacme: $*" >&2; exit 1; }
+
+mount() {
+	[ -d "$J" ] || mkdir -p "$J"
+	if [ -r "$J/index" ]; then return; fi
+	[ -S "$A" ] || die "no acme 9P service at $A (is acme running?)"
+	command -v 9pfuse >/dev/null || die "9pfuse not found"
+	[ -d "$J" ] && fusermount -u "$J" 2>/dev/null || true
+	9pfuse "$A" "$J" 2>/dev/null || die "cannot mount $A at $J"
+	[ -r "$J/index" ] || die "mounted, but $J/index unreadable"
+}
+
+pickwin() {
+	w=${WIN:-${JACME_WIN:-${winid:-}}}
+	[ -n "$w" ] || die "no window: pass -w ID, set JACME_WIN, or run in a win(1) window"
+	printf '%s' "$w"
+}
+
+# acme files are opened read-write: a plain `>` is O_WRONLY and 9pfuse gives
+# EACCES on those. wfile writes stdin to a file via a read-write open.
+wfile() { exec 8<>"$1"; cat >&8; exec 8>&-; }
+
+# resolve button-3 ADDR on window $1 -> prints "q0 q1".
+# Reading addr on the same fd it was written returns only the second offset,
+# so write it, then reopen and read it back.
+addr_of() {
+	id=$1; a=$2
+	# The address is read back on the SAME open fd it was written: a fresh
+	# open resets addr to 0, and `read <&fd` is unreliable over 9pfuse while
+	# `cat <&fd` returns both offsets.
+	exec 3<>"$J/$id/addr"
+	printf '%s' "$a" >&3
+	set -- $(cat <&3)
+	exec 3>&-
+	[ $# -ge 1 ] || die "cannot evaluate address '$a' (bad syntax or no match)"
+	printf '%s %s\n' "$1" "${2:-$1}"
+}
+
+# read body range [q0,q1) -> stdout. xdata stops at the address end; data
+# would read past it.
+read_range() {
+	printf '#%s,#%s' "$2" "$3" | wfile "$J/$1/addr"
+	cat "$J/$1/xdata"
+}
+
+# replace body range [q0,q1) with TEXT (q0=q1 => insert).
+write_range() {
+	printf '#%s,#%s' "$2" "$3" | wfile "$J/$1/addr"
+	printf '%s' "$4" | wfile "$J/$1/data"
+}
+
+usage() {
+	cat >&2 <<'EOF'
+usage: jacme [-w ID] VERB [args]
+  list                      windows: id tag body isdir modified tag-text
+  find ADDR                 evaluate a button-3 address; print "q0 q1"
+  print [ADDR]              read an address range (default whole body) to stdout
+  replace ADDR TEXT         replace the addressed text with TEXT
+  insert ADDR TEXT          insert TEXT at ADDR
+  select ADDR               set the user's selection to ADDR  (button-1)
+  sel                       print the current selection (rdsel)
+  send [ADDR]               execute ADDR (default: selection) in the window (button-2)
+  run CMD...                issue a tag-menu command (Put, Get, Sort, Zerox, name X, ...)
+  win list|new [NAME]|del ID|name NAME
+Addresses are sam/acme button-3 syntax: 5, /re/, ,+10, $, 0,$, #12, /re/+
+EOF
+	exit 2
+}
+
+main() {
+	[ $# -gt 0 ] || usage
+	while [ $# -gt 0 ]; do
+		case $1 in
+		-w) WIN=$2; shift 2 ;;
+		--) shift; break ;;
+		-*) die "unknown option $1" ;;
+		*) break ;;
+		esac
+	done
+	[ $# -gt 0 ] || usage
+	verb=$1; shift
+	mount
+
+	case $verb in
+	list)    cat "$J/index" ;;
+
+	find)    [ $# -ge 1 ] || die "find needs an address"
+	         addr_of "$(pickwin)" "$1" ;;
+
+	print)   id=$(pickwin); a=${1:-0,$}
+	         set -- $(addr_of "$id" "$a")
+	         read_range "$id" "$1" "$2" ;;
+
+	replace) id=$(pickwin); [ $# -ge 2 ] || die "replace needs ADDR TEXT"
+	         a=$1; shift; t=$*
+	         set -- $(addr_of "$id" "$a")
+	         write_range "$id" "$1" "$2" "$t" ;;
+
+	insert)  id=$(pickwin); [ $# -ge 2 ] || die "insert needs ADDR TEXT"
+	         a=$1; shift; t=$*
+	         set -- $(addr_of "$id" "$a")
+	         write_range "$id" "$1" "$1" "$t" ;;
+
+	select)  id=$(pickwin); [ $# -ge 1 ] || die "select needs an address"
+	         set -- $(addr_of "$id" "$1")
+	         printf '#%s,#%s' "$1" "$2" | wfile "$J/$id/addr"
+	         printf 'dot=addr\n' | wfile "$J/$id/ctl" ;;
+
+	sel)     id=$(pickwin); cat "$J/$id/rdsel" ;;
+
+	send)    id=$(pickwin); a=${1:-}
+	         if [ -z "$a" ]; then q0=0; q1=0
+	         else set -- $(addr_of "$id" "$a"); q0=$1; q1=$2; fi
+	         # event write format is <owner><type> q0 q1\n  (xfideventwrite);
+	         # MX = button-2 in the body. acme EXECUTES the range: for a plain
+	         # window the output goes to +Errors (this is acme's execute, not
+	         # the mouse's send-into-the-win-shell, which is internal-only).
+	         printf 'MX%s %s\n' "$q0" "$q1" | wfile "$J/$id/event" ;;
+
+	run)     id=$(pickwin); [ $# -ge 1 ] || die "run needs a command"
+	         printf '%s\n' "$*" | wfile "$J/$id/ctl" ;;
+
+	win)
+	         sub=${1:-list}; shift || true
+	         case $sub in
+	         list) cat "$J/index" ;;
+	         new)  nid=$(cat "$J/new/ctl" | awk '{print $1}')   # open new/ctl => new window
+	               [ -n "$nid" ] || die "could not create window"
+	               [ -n "${1:-}" ] && printf 'name %s\n' "$1" | wfile "$J/$nid/ctl"
+	               echo "$nid" ;;
+	         del)  [ $# -ge 1 ] || die "win del needs an ID"
+	               printf 'delete\n' | wfile "$J/$1/ctl" ;;
+	         name) [ $# -ge 1 ] || die "win name needs a NAME"
+	               printf 'name %s\n' "$1" | wfile "$(pickwin)/ctl" ;;
+	         *) die "unknown win subcommand $sub" ;;
+	         esac ;;
+
+	*) usage ;;
+	esac
+}
+
+main "$@"
