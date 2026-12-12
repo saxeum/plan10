@@ -3,6 +3,7 @@ acme-connect                   acme       2026-12-12   Locate and talk to the ac
 acme-delcol                    acme       2026-12-12   Close a whole COLUMN (acme's 'Delcol') from outside 
 acme-del-window                acme       2026-12-12   Close/delete an acme WINDOW by id over the 9P socket
 acme-layout-not-scriptable     acme       2026-12-12   do NOT try to script window LAYOUT (close col right 
+acme-newcol                    acme       2026-12-12   Open a new COLUMN (acme's 'Newcol') from outside — d
 acme-new-window-write          acme       2026-12-12   Create a NEW acme window and put text in its body
 acme-read-index                acme       2026-12-12   Enumerate open windows and their ids/sizes
 acme-watch-log                 acme       2026-12-12   React to window create/zerox/delete events (an event

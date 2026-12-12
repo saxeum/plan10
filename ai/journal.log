@@ -27,3 +27,5 @@
 2026-12-12T14:20 T|acme|del col right: closed the EMPTY right column via xdotool button-2 on its tag 'Delcol' (screenshot px 3724,64 -> mousemove 1862,69)|verified; row1 then showed only the global tag; two windows (3,9) left in one column
 2026-12-12T14:20 F|acme|earlier Delcol click "did nothing"|was a coord bug: xdotool mousemove takes LOGICAL px (physical/2 on this HiDPI/Xwayland); 'getmouselocation' shows 3724 for a 1862 request
 2026-12-12T14:20 T|ai|catalog: added acme-delcol (the external Delcol route + OCR/scale recipe); superseded the hypothesis note|layout still not scriptable over 9P; this is the X route
+2026-12-12T14:35 T|acme|new col right: xdotool button-2 on global-tag 'Newcol' (px 288,10 -> mousemove 144,42)|new right column appeared with empty window id 10 (index '10 18 0 0 0'); left column kept windows 3,9
+2026-12-12T14:35 T|ai|catalog: added acme-newcol|Newcol = global tag word; makes a column + a new empty window; X route only
